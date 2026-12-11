@@ -2172,7 +2172,11 @@ export class Live2DWebGLRenderer {
           break;
         }
         case PartRole.FACE_EXTRA: {
-          this.applyHeadTransformInPlace(x, y, 0.45, 0.38, 0.05);
+          if (part.meta.id.includes('glasses')) {
+            this.applyHeadTransformInPlace(x, y, 0.88, 0.78, 0.055);
+          } else {
+            this.applyHeadTransformInPlace(x, y, 0.45, 0.38, 0.05);
+          }
           x = this.tmpX;
           y = this.tmpY;
           break;

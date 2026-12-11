@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "maia",
+  "order": -1,
+  "accent": "#4B8EF5",
+  "assetBase": "./characters/maia",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": ["avatar.png", "parts/face_base.png"],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 8.5
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "Maia",
+      "studioTitle": "Maia Studio",
+      "tagline": "温柔开朗的针织开衫少女 · 44 件精模",
+      "featureHint": "银框圆眼镜、星星耳坠、果冻蓝眼与飘逸长发联动",
+      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "Maia",
+      "studioTitle": "Maia Studio",
+      "tagline": "溫柔開朗的針織開衫少女 · 44 件精模",
+      "featureHint": "銀框圓眼鏡、星星耳墜、果凍藍眼與飄逸長髮聯動",
+      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 換角色 switch character"
+    },
+    "en": {
+      "name": "Maia",
+      "studioTitle": "Maia Studio",
+      "tagline": "Cheerful & Kind-Hearted · 44 Parts",
+      "featureHint": "Round silver glasses, star earrings, sapphire jelly eyes & flowing hair physics",
+      "keywords": "maia cheerful kind glasses cardigan plaid skirt starry switch character"
+    },
+    "ja": {
+      "name": "Maia",
+      "studioTitle": "Maia Studio",
+      "tagline": "明るく優しいカーディガン少女 · 44パーツ",
+      "featureHint": "丸メガネ・星ピアス・サファイア瞳と揺れるロングヘア物理",
+      "keywords": "maia マイア メガネ カーディガン チェック柄スカート キャラ切替"
+    },
+    "ko": {
+      "name": "Maia",
+      "studioTitle": "Maia Studio",
+      "tagline": "밝고 상냥한 가디건 소녀 · 44파츠",
+      "featureHint": "둥근 은테 안경·별 귀걸이·사파이어 눈동자와 긴 머리 물리 연동",
+      "keywords": "maia 마이아 안경 가디건 체크 스커트 캐릭터 전환"
+    }
+  }
+}
