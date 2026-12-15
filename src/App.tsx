@@ -1440,6 +1440,52 @@ export function App() {
     [activePack.props, extras.propsTitle, extras.toastPropsAllOff, extras.toastPropsAllOn, pushHistory, pushSharedControl, showToast]
   );
 
+  const handleSelectHairstyle = useCallback(
+    (styleId: string) => {
+      const style = activePack.hairstyles.find((s) => s.id === styleId);
+      if (!style) return;
+      pushHistory('Hairstyle');
+      const visPatch: Record<string, boolean> = {};
+      setPartStates((prev) => {
+        const next = { ...prev };
+        for (const id of style.showParts) {
+          next[id] = { ...(next[id] ?? { visible: true, opacity: 1 }), visible: true };
+          visPatch[id] = true;
+        }
+        for (const id of style.hideParts) {
+          next[id] = { ...(next[id] ?? { visible: false, opacity: 1 }), visible: false };
+          visPatch[id] = false;
+        }
+        return next;
+      });
+      pushSharedControl({ partVisibility: visPatch });
+    },
+    [activePack.hairstyles, pushHistory, pushSharedControl]
+  );
+
+  const handleSelectOutfit = useCallback(
+    (outfitId: string) => {
+      const outfit = activePack.outfits.find((o) => o.id === outfitId);
+      if (!outfit) return;
+      pushHistory('Outfit');
+      const visPatch: Record<string, boolean> = {};
+      setPartStates((prev) => {
+        const next = { ...prev };
+        for (const id of outfit.showParts) {
+          next[id] = { ...(next[id] ?? { visible: true, opacity: 1 }), visible: true };
+          visPatch[id] = true;
+        }
+        for (const id of outfit.hideParts) {
+          next[id] = { ...(next[id] ?? { visible: false, opacity: 1 }), visible: false };
+          visPatch[id] = false;
+        }
+        return next;
+      });
+      pushSharedControl({ partVisibility: visPatch });
+    },
+    [activePack.outfits, pushHistory, pushSharedControl]
+  );
+
   const handleResetParts = useCallback(() => {
     if (!manifest) return;
     pushHistory(extras.resetLayers);
@@ -2625,6 +2671,10 @@ export function App() {
             activeVowelId={activeVowelId}
             onSelectVowel={handleSelectVowel}
             characterProps={activePack.props}
+            hairstyles={activePack.hairstyles}
+            onSelectHairstyle={handleSelectHairstyle}
+            outfits={activePack.outfits}
+            onSelectOutfit={handleSelectOutfit}
             partStates={partStates}
             onToggleProp={handleToggleProp}
             onToggleAllProps={handleToggleAllProps}
@@ -2702,6 +2752,10 @@ export function App() {
           characterLoading={isSwitchingCharacter}
           capabilities={capabilities}
           characterProps={activePack.props}
+          hairstyles={activePack.hairstyles}
+          onSelectHairstyle={handleSelectHairstyle}
+          outfits={activePack.outfits}
+          onSelectOutfit={handleSelectOutfit}
           onToggleProp={handleToggleProp}
           onToggleAllProps={handleToggleAllProps}
           activeSheet={mobileSheet}

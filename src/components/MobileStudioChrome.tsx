@@ -50,8 +50,8 @@ import {
   type TrackingTelemetry,
   type VowelPreset,
 } from '../types/live2d';
-import type { CharacterPropSpec } from '../characters/types';
-import { resolvePropLabel } from '../characters/registry';
+import type { CharacterHairstyleSpec, CharacterPropSpec } from '../characters/types';
+import { resolveHairstyleLabel, resolvePropLabel } from '../characters/registry';
 import { CharacterSwitcher } from './CharacterSwitcher';
 import { useStudioExtras } from './studioI18nExtras';
 import { filterParamDefinitionsForCapabilities } from './studioPanelModel';
@@ -92,6 +92,10 @@ interface MobileStudioChromeProps {
   characterLoading?: boolean;
   capabilities: RigCapabilities;
   characterProps: readonly CharacterPropSpec[];
+  hairstyles: readonly CharacterHairstyleSpec[];
+  onSelectHairstyle: (styleId: string) => void;
+  outfits: readonly CharacterHairstyleSpec[];
+  onSelectOutfit: (outfitId: string) => void;
   onToggleProp: (propId: string) => void;
   onToggleAllProps: (visible: boolean) => void;
   activeSheet: MobileSheetId;
@@ -183,6 +187,10 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   characterLoading = false,
   capabilities,
   characterProps,
+  hairstyles,
+  onSelectHairstyle,
+  outfits,
+  onSelectOutfit,
   onToggleProp,
   onToggleAllProps,
   activeSheet,
@@ -836,6 +844,76 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                     })}
                   </div>
                 </div>
+
+                {/* Declarative Hairstyles */}
+                {hairstyles.length > 0 && (
+                  <div className="pt-2.5 border-t" style={{ borderColor: 'var(--hig-separator)' }}>
+                    <div className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)] mb-1.5">
+                      {locale === 'zh-CN' ? '发型' : locale === 'zh-TW' ? '髮型' : locale === 'ja' ? 'ヘアスタイル' : locale === 'ko' ? '헤어스타일' : 'Hairstyle'}
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {hairstyles.map((style) => {
+                        const active = style.showParts.length > 0 && style.showParts.every((id) => partStates[id]?.visible);
+                        return (
+                          <button
+                            key={style.id}
+                            type="button"
+                            onClick={() => onSelectHairstyle(style.id)}
+                            className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
+                            style={{
+                              background: active
+                                ? 'var(--md-sys-color-primary-container)'
+                                : 'var(--md-sys-color-surface-container)',
+                              color: active
+                                ? 'var(--md-sys-color-on-primary-container)'
+                                : 'var(--md-sys-color-on-surface)',
+                              border: active
+                                ? '1px solid var(--md-sys-color-primary)'
+                                : '1px solid var(--md-sys-color-outline-variant)',
+                            }}
+                          >
+                            {resolveHairstyleLabel(style, locale)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Declarative Outfits */}
+                {outfits.length > 0 && (
+                  <div className="pt-2.5 border-t" style={{ borderColor: 'var(--hig-separator)' }}>
+                    <div className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)] mb-1.5">
+                      {locale === 'zh-CN' ? '服装' : locale === 'zh-TW' ? '服裝' : locale === 'ja' ? '衣装' : locale === 'ko' ? '의상' : 'Outfit'}
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {outfits.map((outfit) => {
+                        const active = outfit.showParts.length > 0 && outfit.showParts.every((id) => partStates[id]?.visible);
+                        return (
+                          <button
+                            key={outfit.id}
+                            type="button"
+                            onClick={() => onSelectOutfit(outfit.id)}
+                            className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
+                            style={{
+                              background: active
+                                ? 'var(--md-sys-color-primary-container)'
+                                : 'var(--md-sys-color-surface-container)',
+                              color: active
+                                ? 'var(--md-sys-color-on-primary-container)'
+                                : 'var(--md-sys-color-on-surface)',
+                              border: active
+                                ? '1px solid var(--md-sys-color-primary)'
+                                : '1px solid var(--md-sys-color-outline-variant)',
+                            }}
+                          >
+                            {resolveHairstyleLabel(outfit, locale)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 {characterProps.length > 0 && (() => {
                   const activeCount = characterProps.filter((p) => partStates[p.id]?.visible).length;

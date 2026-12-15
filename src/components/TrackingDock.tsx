@@ -29,8 +29,8 @@ import {
 } from '../types/live2d';
 import { StudioSlider } from './StudioSlider';
 import { useI18n } from '../i18n/translations';
-import type { CharacterPropSpec } from '../characters/types';
-import { resolvePropLabel } from '../characters/registry';
+import type { CharacterHairstyleSpec, CharacterPropSpec } from '../characters/types';
+import { resolveHairstyleLabel, resolvePropLabel } from '../characters/registry';
 import { useStudioExtras } from './studioI18nExtras';
 
 interface TrackingDockProps {
@@ -39,6 +39,10 @@ interface TrackingDockProps {
   activeVowelId: VowelPreset['id'] | null;
   onSelectVowel: (vowel: VowelPreset) => void;
   characterProps: readonly CharacterPropSpec[];
+  hairstyles: readonly CharacterHairstyleSpec[];
+  onSelectHairstyle: (styleId: string) => void;
+  outfits: readonly CharacterHairstyleSpec[];
+  onSelectOutfit: (outfitId: string) => void;
   partStates: Record<string, { visible: boolean; opacity: number }>;
   onToggleProp: (propId: string) => void;
   onToggleAllProps: (visible: boolean) => void;
@@ -71,6 +75,10 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   activeVowelId,
   onSelectVowel,
   characterProps,
+  hairstyles,
+  onSelectHairstyle,
+  outfits,
+  onSelectOutfit,
   partStates,
   onToggleProp,
   onToggleAllProps,
@@ -187,6 +195,82 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             })}
           </div>
         </div>
+
+        {/* Declarative Hairstyles (progressive disclosure — hidden when pack declares none) */}
+        {hairstyles.length > 0 && (
+          <div
+            className="pt-2 border-t flex flex-col gap-1.5"
+            style={{ borderColor: 'var(--hig-separator)' }}
+          >
+            <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
+              {locale === 'zh-CN' ? '发型' : locale === 'zh-TW' ? '髮型' : locale === 'ja' ? 'ヘアスタイル' : locale === 'ko' ? '헤어스타일' : 'Hairstyle'}
+            </span>
+            <div className="grid grid-cols-2 gap-1.5">
+              {hairstyles.map((style) => {
+                const active = style.showParts.length > 0 && style.showParts.every((id) => partStates[id]?.visible);
+                return (
+                  <button
+                    key={style.id}
+                    type="button"
+                    onClick={() => onSelectHairstyle(style.id)}
+                    className="md3-interactive h-8 px-2.5 rounded-[11px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
+                    style={{
+                      background: active
+                        ? 'var(--md-sys-color-primary-container)'
+                        : 'var(--md-sys-color-surface-container)',
+                      color: active
+                        ? 'var(--md-sys-color-on-primary-container)'
+                        : 'var(--md-sys-color-on-surface)',
+                      border: active
+                        ? '1px solid var(--md-sys-color-primary)'
+                        : '1px solid var(--md-sys-color-outline-variant)',
+                    }}
+                  >
+                    {resolveHairstyleLabel(style, locale)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Declarative Outfits (progressive disclosure — hidden when pack declares none) */}
+        {outfits.length > 0 && (
+          <div
+            className="pt-2 border-t flex flex-col gap-1.5"
+            style={{ borderColor: 'var(--hig-separator)' }}
+          >
+            <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
+              {locale === 'zh-CN' ? '服装' : locale === 'zh-TW' ? '服裝' : locale === 'ja' ? '衣装' : locale === 'ko' ? '의상' : 'Outfit'}
+            </span>
+            <div className="grid grid-cols-2 gap-1.5">
+              {outfits.map((outfit) => {
+                const active = outfit.showParts.length > 0 && outfit.showParts.every((id) => partStates[id]?.visible);
+                return (
+                  <button
+                    key={outfit.id}
+                    type="button"
+                    onClick={() => onSelectOutfit(outfit.id)}
+                    className="md3-interactive h-8 px-2.5 rounded-[11px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
+                    style={{
+                      background: active
+                        ? 'var(--md-sys-color-primary-container)'
+                        : 'var(--md-sys-color-surface-container)',
+                      color: active
+                        ? 'var(--md-sys-color-on-primary-container)'
+                        : 'var(--md-sys-color-on-surface)',
+                      border: active
+                        ? '1px solid var(--md-sys-color-primary)'
+                        : '1px solid var(--md-sys-color-outline-variant)',
+                    }}
+                  >
+                    {resolveHairstyleLabel(outfit, locale)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Declarative Character Props (progressive disclosure — hidden when pack declares none) */}
         {characterProps.length > 0 && (() => {

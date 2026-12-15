@@ -15,6 +15,82 @@
       "offsetY": 8.5
     }
   },
+  "hairstyles": [
+    {
+      "id": "long",
+      "label": {
+        "zh-CN": "长卷发",
+        "zh-TW": "長捲髮",
+        "en": "Long Wavy",
+        "ja": "ロング",
+        "ko": "긴 웨이브"
+      },
+      "showParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L"],
+      "hideParts": ["back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde"]
+    },
+    {
+      "id": "bondol",
+      "label": {
+        "zh-CN": "波波头短发",
+        "zh-TW": "波波頭短髮",
+        "en": "Bondol",
+        "ja": "ボブショート",
+        "ko": "단발 보브"
+      },
+      "showParts": ["back_hair_bondol", "hair_bangs_bondol"],
+      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_konde", "hair_bangs_konde"]
+    },
+    {
+      "id": "konde",
+      "label": {
+        "zh-CN": "传统盘发",
+        "zh-TW": "傳統盤髮",
+        "en": "Konde",
+        "ja": "コンデ（まとめ髪）",
+        "ko": "콘데 올림머리"
+      },
+      "showParts": ["back_hair_konde", "hair_bangs_konde"],
+      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol"]
+    }
+  ],
+  "outfits": [
+    {
+      "id": "cardigan",
+      "label": {
+        "zh-CN": "针织开衫",
+        "zh-TW": "針織開衫",
+        "en": "Cardigan",
+        "ja": "カーディガン",
+        "ko": "가디건"
+      },
+      "showParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow"],
+      "hideParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"]
+    },
+    {
+      "id": "casual",
+      "label": {
+        "zh-CN": "休闲白T",
+        "zh-TW": "休閒白T",
+        "en": "Casual Tee",
+        "ja": "カジュアルT",
+        "ko": "캐주얼 티"
+      },
+      "showParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual"],
+      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"]
+    },
+    {
+      "id": "kebaya",
+      "label": {
+        "zh-CN": "传统可巴雅",
+        "zh-TW": "傳統可巴雅",
+        "en": "Kebaya",
+        "ja": "ケバヤ",
+        "ko": "케바야"
+      },
+      "showParts": ["body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"],
+      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual"]
+    }
+  ],
   "license": "CC-BY-NC-ND-4.0",
   "i18n": {
     "zh-CN": {

@@ -36,6 +36,15 @@ const REQUIRED_SHEETS = [
   'sheet_eyes_brows.png',
   'sheet_glasses_ears.png',
   'sheet_expr_happy.png',
+  'sheet_back_hair_bondol.png',
+  'sheet_front_hair_bondol.png',
+  'sheet_body_inner_casual.png',
+  'sheet_arms_casual.png',
+  'sheet_flannel_casual.png',
+  'sheet_back_hair_konde.png',
+  'sheet_front_hair_konde.png',
+  'sheet_body_inner_kebaya.png',
+  'sheet_arms_kebaya.png',
 ];
 
 assertSourcesExist(SRC_DIR, REQUIRED_SHEETS);
@@ -494,6 +503,54 @@ const sideHair = loadNative('sheet_side_hair.png');
 const eyesBrows = loadNative('sheet_eyes_brows.png');
 const glassesEars = loadNative('sheet_glasses_ears.png');
 const exprHappy = loadNative('sheet_expr_happy.png');
+const backHairBondol = loadNative('sheet_back_hair_bondol.png');
+const frontHairBondol = loadNative('sheet_front_hair_bondol.png');
+const bodyInnerCasual = loadNative('sheet_body_inner_casual.png');
+const armsCasualSheet = loadNative('sheet_arms_casual.png');
+const flannelCasualRaw = loadNative('sheet_flannel_casual.png');
+const backHairKonde = loadNative('sheet_back_hair_konde.png');
+const frontHairKonde = loadNative('sheet_front_hair_konde.png');
+const bodyInnerKebaya = loadNative('sheet_body_inner_kebaya.png');
+const armsKebayaSheet = loadNative('sheet_arms_kebaya.png');
+
+function transformPng(src, cx, cy, scaleX, scaleY, shiftX, shiftY) {
+  const out = createEmpty(W, H);
+  for (let y = 0; y < H; y++) {
+    const sy = (y - cy - shiftY) / scaleY + cy;
+    const sy0 = Math.floor(sy);
+    if (sy0 < 0 || sy0 >= H - 1) continue;
+    const fy = sy - sy0;
+    for (let x = 0; x < W; x++) {
+      const sx = (x - cx - shiftX) / scaleX + cx;
+      const sx0 = Math.floor(sx);
+      if (sx0 < 0 || sx0 >= W - 1) continue;
+      const fx = sx - sx0;
+      const i00 = (sy0 * W + sx0) * 4;
+      const i10 = i00 + 4;
+      const i01 = i00 + W * 4;
+      const i11 = i01 + 4;
+      const w00 = (1 - fx) * (1 - fy);
+      const w10 = fx * (1 - fy);
+      const w01 = (1 - fx) * fy;
+      const w11 = fx * fy;
+      const a = src.data[i00 + 3] * w00 + src.data[i10 + 3] * w10 + src.data[i01 + 3] * w01 + src.data[i11 + 3] * w11;
+      if (a < 1) continue;
+      const di = (y * W + x) * 4;
+      out.data[di] = Math.round((src.data[i00] * src.data[i00 + 3] * w00 + src.data[i10] * src.data[i10 + 3] * w10 + src.data[i01] * src.data[i01 + 3] * w01 + src.data[i11] * src.data[i11 + 3] * w11) / a);
+      out.data[di + 1] = Math.round((src.data[i00 + 1] * src.data[i00 + 3] * w00 + src.data[i10 + 1] * src.data[i10 + 3] * w10 + src.data[i01 + 1] * src.data[i01 + 3] * w01 + src.data[i11 + 1] * src.data[i11 + 3] * w11) / a);
+      out.data[di + 2] = Math.round((src.data[i00 + 2] * src.data[i00 + 3] * w00 + src.data[i10 + 2] * src.data[i10 + 3] * w10 + src.data[i01 + 2] * src.data[i01 + 3] * w01 + src.data[i11 + 2] * src.data[i11 + 3] * w11) / a);
+      out.data[di + 3] = Math.round(a);
+    }
+  }
+  return out;
+}
+
+const armRCasual = copyFiltered(armsCasualSheet, (x) => x < 432);
+const armLCasual = copyFiltered(armsCasualSheet, (x) => x >= 432);
+const armRKebaya = copyFiltered(armsKebayaSheet, (x) => x < 432);
+const armLKebaya = copyFiltered(armsKebayaSheet, (x) => x >= 432);
+// Align waist flannel knot cleanly onto the white pants waistband (~y=650)
+const flannelCasual = transformPng(flannelCasualRaw, 431, 600, 0.84, 0.84, 0, 102);
 
 // Split arms L/R
 const armR = copyFiltered(armsSheet, (x) => x < 432);
@@ -540,13 +597,21 @@ const { earR, earL, earringR, earringL, glasses } = extractGlassesAndEars(glasse
 const writer = createAtomicPackWriter(TARGET_DIR, PACK_ID, W, H);
 
 try {
-  // 0: Back hair
+  // 0: Back hair (long default + bondol short bob variant)
   writer.registerPart({
-    id: 'back_hair', name: 'Back Hair', nameZh: '后发（三段摆锤）', group: 'hair',
+    id: 'back_hair', name: 'Back Hair (Long)', nameZh: '后发（长卷发）', group: 'hair',
     png: backHair, pivotPx: [431, 180], meshCols: 16, meshRows: 14,
   });
+  writer.registerPart({
+    id: 'back_hair_bondol', name: 'Back Hair (Bondol)', nameZh: '后发（波波头短发）', group: 'hair',
+    png: backHairBondol, pivotPx: [431, 180], meshCols: 14, meshRows: 12, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'back_hair_konde', name: 'Back Hair (Konde & Hibiscus)', nameZh: '后发（传统发髻与扶桑花）', group: 'hair',
+    png: backHairKonde, pivotPx: [431, 180], meshCols: 12, meshRows: 12, visible: false, includeInSanity: false,
+  });
 
-  // 1-2: Arms
+  // 1-2: Arms (cardigan default + casual tee variant)
   writer.registerPart({
     id: 'arm_R', name: 'Right Arm & Cardigan Sleeve', nameZh: '右臂与针织袖', group: 'body',
     png: armR, pivotPx: [318, 392], meshCols: 10, meshRows: 14,
@@ -555,21 +620,49 @@ try {
     id: 'arm_L', name: 'Left Arm & Cardigan Sleeve', nameZh: '左臂与针织袖', group: 'body',
     png: armL, pivotPx: [546, 392], meshCols: 10, meshRows: 14,
   });
+  writer.registerPart({
+    id: 'arm_R_casual', name: 'Right Arm (Casual Tee)', nameZh: '右臂（白T恤）', group: 'body',
+    png: armRCasual, pivotPx: [318, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'arm_L_casual', name: 'Left Arm (Casual Tee)', nameZh: '左臂（白T恤）', group: 'body',
+    png: armLCasual, pivotPx: [546, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'arm_R_kebaya', name: 'Right Arm (Kebaya)', nameZh: '右臂（巴迪克可巴雅）', group: 'body',
+    png: armRKebaya, pivotPx: [318, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'arm_L_kebaya', name: 'Left Arm (Kebaya)', nameZh: '左臂（巴迪克可巴雅）', group: 'body',
+    png: armLKebaya, pivotPx: [546, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+  });
 
-  // 3-4: Inner body & neck shadow
+  // 3-4: Inner body & neck shadow (cardigan default + casual tee variant)
   writer.registerPart({
     id: 'body_inner', name: 'Inner Camisole, Neck & Stockings', nameZh: '内搭躯干、颈部与过膝袜', group: 'body',
     png: bodyInner, pivotPx: [431, 610], meshCols: 16, meshRows: 36,
+  });
+  writer.registerPart({
+    id: 'body_casual_inner', name: 'Casual White Tee & Wide Pants', nameZh: '休闲白T恤与白阔腿裤', group: 'body',
+    png: bodyInnerCasual, pivotPx: [431, 610], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'body_kebaya_inner', name: 'Maroon Kebaya & Batik Skirt', nameZh: '酒红刺绣可巴雅与巴迪克裙', group: 'body',
+    png: bodyInnerKebaya, pivotPx: [431, 610], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
   });
   writer.registerPart({
     id: 'neck_shadow', name: 'Neck Jaw Shadow', nameZh: '下颌投影', group: 'body',
     png: neckShadow, pivotPx: [431, 324], meshCols: 6, meshRows: 4, clipBy: 'body_inner',
   });
 
-  // 5-6: Plaid skirt & cream cardigan torso
+  // 5-6: Plaid skirt, waist flannel & cream cardigan torso
   writer.registerPart({
     id: 'skirt_pleated', name: 'Plaid Pleated Skirt & Belt', nameZh: '格纹百褶裙与皮带', group: 'body',
     png: skirtSheet, pivotPx: [431, 650], meshCols: 16, meshRows: 14,
+  });
+  writer.registerPart({
+    id: 'skirt_flannel_casual', name: 'Waist-Tied Plaid Flannel', nameZh: '系腰格纹法兰绒衬衫', group: 'body',
+    png: flannelCasual, pivotPx: [431, 650], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
   });
   writer.registerPart({
     id: 'jacket_torso', name: 'Cable-Knit Cardigan Panels', nameZh: '米白麻花针织开衫', group: 'body',
@@ -732,6 +825,14 @@ try {
   writer.registerPart({
     id: 'hair_bangs', name: 'Front Bangs & Hairpins', nameZh: '前刘海与星形发饰', group: 'hair',
     png: hairBangs, pivotPx: [431, 130], meshCols: 14, meshRows: 12,
+  });
+  writer.registerPart({
+    id: 'hair_bangs_bondol', name: 'Front Bangs (Bondol)', nameZh: '短发波波头刘海', group: 'hair',
+    png: frontHairBondol, pivotPx: [431, 130], meshCols: 14, meshRows: 12, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'hair_bangs_konde', name: 'Front Hairline (Konde)', nameZh: '中分盘发前发', group: 'hair',
+    png: frontHairKonde, pivotPx: [431, 130], meshCols: 12, meshRows: 10, visible: false, includeInSanity: false,
   });
   writer.registerPart({
     id: 'bow_head_L', name: 'Temple Braid Ribbon', nameZh: '侧辫蝴蝶结丝带', group: 'accessory',

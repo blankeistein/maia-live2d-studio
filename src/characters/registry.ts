@@ -1,4 +1,5 @@
 import type {
+  CharacterHairstyleSpec,
   CharacterId,
   CharacterPack,
   CharacterPackCopy,
@@ -65,6 +66,28 @@ function parsePropSpec(raw: unknown, field: string): CharacterPropSpec {
   }
   const keywords = typeof raw.keywords === 'string' ? raw.keywords : id;
   return { id, icon, attach: attachRaw, label, keywords };
+}
+
+function parseHairstyleSpec(raw: unknown, field: string): CharacterHairstyleSpec {
+  if (!isRecord(raw)) throw new Error(`Invalid hairstyle spec "${field}"`);
+  const id = asNonEmptyString(raw.id, `${field}.id`);
+  if (!isRecord(raw.label)) throw new Error(`Missing hairstyle label in ${field}`);
+  const label: Partial<Record<PackLocale, string>> & { 'zh-CN': string; en: string } = {
+    'zh-CN': asNonEmptyString(raw.label['zh-CN'], `${field}.label.zh-CN`),
+    en: asNonEmptyString(raw.label.en, `${field}.label.en`),
+  };
+  for (const loc of ['zh-TW', 'ja', 'ko'] as const) {
+    if (typeof raw.label[loc] === 'string' && raw.label[loc].trim().length > 0) {
+      label[loc] = raw.label[loc];
+    }
+  }
+  const showParts = Array.isArray(raw.showParts)
+    ? raw.showParts.map((s, i) => asNonEmptyString(s, `${field}.showParts[${i}]`))
+    : [];
+  const hideParts = Array.isArray(raw.hideParts)
+    ? raw.hideParts.map((s, i) => asNonEmptyString(s, `${field}.hideParts[${i}]`))
+    : [];
+  return { id, label, showParts, hideParts };
 }
 
 function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
@@ -136,6 +159,12 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
   const props: CharacterPropSpec[] = Array.isArray(raw.props)
     ? raw.props.map((item, idx) => parsePropSpec(item, `${sourcePath}.props[${idx}]`))
     : [];
+  const hairstyles: CharacterHairstyleSpec[] = Array.isArray(raw.hairstyles)
+    ? raw.hairstyles.map((item, idx) => parseHairstyleSpec(item, `${sourcePath}.hairstyles[${idx}]`))
+    : [];
+  const outfits: CharacterHairstyleSpec[] = Array.isArray(raw.outfits)
+    ? raw.outfits.map((item, idx) => parseHairstyleSpec(item, `${sourcePath}.outfits[${idx}]`))
+    : [];
 
   return {
     schema: 1,
@@ -147,6 +176,8 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
     avatar: { candidates, badgeStyle },
     render: { bangsShadow, eyeGaze },
     props,
+    hairstyles,
+    outfits,
     license,
     i18n,
   };
@@ -217,4 +248,8 @@ export function resolvePackCopy(pack: CharacterPack, locale: PackLocale): Charac
 
 export function resolvePropLabel(prop: CharacterPropSpec, locale: PackLocale): string {
   return prop.label[locale] ?? prop.label.en ?? prop.label['zh-CN'];
+}
+
+export function resolveHairstyleLabel(style: CharacterHairstyleSpec, locale: PackLocale): string {
+  return style.label[locale] ?? style.label.en ?? style.label['zh-CN'];
 }

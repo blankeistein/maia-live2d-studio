@@ -54,6 +54,16 @@ export interface CharacterPropSpec {
   readonly keywords: string;
 }
 
+export interface CharacterHairstyleSpec {
+  readonly id: string;
+  readonly label: Partial<Record<PackLocale, string>> & {
+    readonly 'zh-CN': string;
+    readonly en: string;
+  };
+  readonly showParts: readonly string[];
+  readonly hideParts: readonly string[];
+}
+
 export interface CharacterPack {
   readonly schema: 1;
   readonly id: CharacterId;
@@ -64,6 +74,8 @@ export interface CharacterPack {
   readonly avatar: CharacterAvatarConfig;
   readonly render: CharacterRenderConfig;
   readonly props: readonly CharacterPropSpec[];
+  readonly hairstyles: readonly CharacterHairstyleSpec[];
+  readonly outfits: readonly CharacterHairstyleSpec[];
   readonly license: string;
   readonly i18n: Partial<Record<PackLocale, CharacterPackCopy>> & {
     readonly 'zh-CN': CharacterPackCopy;
