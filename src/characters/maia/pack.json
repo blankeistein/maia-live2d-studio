@@ -64,7 +64,7 @@
         "ko": "가디건"
       },
       "showParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow"],
-      "hideParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"]
+      "hideParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"]
     },
     {
       "id": "casual",
@@ -76,7 +76,7 @@
         "ko": "캐주얼 티"
       },
       "showParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual"],
-      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"]
+      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"]
     },
     {
       "id": "kebaya",
@@ -88,7 +88,19 @@
         "ko": "케바야"
       },
       "showParts": ["body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"],
-      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual"]
+      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"]
+    },
+    {
+      "id": "streetwear",
+      "label": {
+        "zh-CN": "街头卫衣",
+        "zh-TW": "街頭衛衣",
+        "en": "Streetwear Hoodie",
+        "ja": "ストリートパーカー",
+        "ko": "스트릿 후디"
+      },
+      "showParts": ["body_inner", "neck_shadow", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"],
+      "hideParts": ["arm_R", "arm_L", "skirt_pleated", "jacket_torso", "body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"]
     }
   ],
   "license": "CC-BY-NC-ND-4.0",
