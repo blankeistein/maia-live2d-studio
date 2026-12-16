@@ -14,8 +14,8 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
   const steps = useMemo(
     () =>
       (isMobile
-        ? (['header', 'stage', 'hud', 'tabs', 'workshop'] as const)
-        : (['header', 'dock', 'stage', 'inspector', 'hud', 'workshop'] as const)
+        ? (['header', 'stage', 'hud', 'tabs'] as const)
+        : (['header', 'dock', 'stage', 'inspector', 'hud'] as const)
       ).map((id) => ({
         id,
         title:
@@ -29,9 +29,7 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
                   ? t.tourInspectorTitle
                   : id === 'hud'
                     ? t.tourHudTitle
-                    : id === 'tabs'
-                      ? t.tourTabsTitle
-                      : t.tourWorkshopTitle,
+                    : t.tourTabsTitle,
         body:
           id === 'header'
             ? t.tourHeaderBody
@@ -43,9 +41,7 @@ export const StudioTour: React.FC<StudioTourProps> = ({ open, isMobile, onClose 
                   ? t.tourInspectorBody
                   : id === 'hud'
                     ? t.tourHudBody
-                    : id === 'tabs'
-                      ? t.tourTabsBody
-                      : t.tourWorkshopBody,
+                    : t.tourTabsBody,
       })),
     [isMobile, t],
   );

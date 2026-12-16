@@ -201,6 +201,9 @@ interface LoadedPart {
   needsDeform: boolean;
   bufferDirty: boolean;
   lastMetaOpacity: number;
+  offsetX: number;
+  offsetY: number;
+  scale: number;
 }
 
 interface CachedRigEntry {
@@ -399,7 +402,7 @@ function classifyPartRole(meta: Live2DPartMeta): {
 
   // 0. Declarative interactive props (prop_*)
   if (id.startsWith('prop_')) {
-    if (id.includes('hat') || id.includes('helmet')) {
+    if (id.includes('hat') || id.includes('helmet') || id.includes('head')) {
       return { role: PartRole.PROP_HEAD, sideSign: 0, isExactId: true };
     }
     if (id.includes('rice') || id.includes('basin') || id.includes('hand')) {
@@ -1271,6 +1274,9 @@ export class Live2DWebGLRenderer {
           needsDeform: true,
           bufferDirty: true,
           lastMetaOpacity: meta.opacity,
+          offsetX: 0,
+          offsetY: 0,
+          scale: 1,
         };
         newParts.push(loaded);
         newPartMap.set(meta.id, loaded);
@@ -1330,7 +1336,9 @@ export class Live2DWebGLRenderer {
     this.activateRigEntry(newEntry, manifest);
   }
 
-  public updatePartState(partStates: Record<string, { visible: boolean; opacity: number }>): void {
+  public updatePartState(
+    partStates: Record<string, { visible: boolean; opacity: number; offsetX?: number; offsetY?: number; scale?: number }>
+  ): void {
     let anyAnimProp = false;
     for (const p of this.parts) {
       const st = partStates[p.meta.id];
@@ -1341,6 +1349,15 @@ export class Live2DWebGLRenderer {
         }
         if (p.meta.opacity !== st.opacity) {
           p.meta.opacity = st.opacity;
+          p.needsDeform = true;
+        }
+        const nextOffX = st.offsetX ?? 0;
+        const nextOffY = st.offsetY ?? 0;
+        const nextScale = st.scale ?? 1;
+        if (p.offsetX !== nextOffX || p.offsetY !== nextOffY || p.scale !== nextScale) {
+          p.offsetX = nextOffX;
+          p.offsetY = nextOffY;
+          p.scale = nextScale;
           p.needsDeform = true;
         }
       }
@@ -1826,6 +1843,10 @@ export class Live2DWebGLRenderer {
       bustRigidDy = (this.tmpY - part.bustAnchorY) * 0.8;
     }
 
+    const partOffX = part.offsetX;
+    const partOffY = part.offsetY;
+    const partScale = part.scale;
+
     for (let i = 0; i < base.length; i += 2) {
       const bx0 = base[i];
       const by0 = base[i + 1];
@@ -1834,6 +1855,14 @@ export class Live2DWebGLRenderer {
 
       let x = bx0;
       let y = by0;
+      if (partScale !== 1) {
+        x = rootX + (x - rootX) * partScale;
+        y = rootY + (y - rootY) * partScale;
+      }
+      if (partOffX !== 0 || partOffY !== 0) {
+        x += partOffX;
+        y += partOffY;
+      }
       if (bustSoft) {
         this.applyBustFieldInPlace(bx0, by0);
         x = this.tmpX;

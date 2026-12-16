@@ -42,6 +42,12 @@ export interface StudioExtrasDict {
   toastPropDisabled: string;
   toastPropsAllOn: string;
   toastPropsAllOff: string;
+  wardrobeTitle: string;
+  adjustAccessory: string;
+  offsetX: string;
+  offsetY: string;
+  scaleLabel: string;
+  resetPosition: string;
 }
 
 const EXTRAS: Record<Locale, StudioExtrasDict> = {
@@ -97,13 +103,19 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     toggleGroupVisibility: '切换整组显示/隐藏',
     toastGroupHidden: '已隐藏分组',
     toastGroupShown: '已显示分组',
-    propsTitle: '小道具 / 梗件',
+    propsTitle: '配饰 / 道具',
     propsAllOn: '一键全开',
     propsAllOff: '全部收起',
     toastPropEnabled: '已装备道具',
     toastPropDisabled: '已收起道具',
     toastPropsAllOn: '全部梗道具已拉满！',
     toastPropsAllOff: '已收起全部道具',
+    wardrobeTitle: '造型穿搭',
+    adjustAccessory: '微调位置',
+    offsetX: '左右 (X)',
+    offsetY: '上下 (Y)',
+    scaleLabel: '缩放',
+    resetPosition: '复位',
   },
   'zh-TW': {
     advancedTuning: '進階微調',
@@ -157,13 +169,19 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     toggleGroupVisibility: '切換整組顯示/隱藏',
     toastGroupHidden: '已隱藏分組',
     toastGroupShown: '已顯示分組',
-    propsTitle: '小道具 / 梗件',
+    propsTitle: '配飾 / 道具',
     propsAllOn: '一鍵全開',
     propsAllOff: '全部收起',
     toastPropEnabled: '已裝備道具',
     toastPropDisabled: '已收起道具',
     toastPropsAllOn: '全部梗道具已拉滿！',
     toastPropsAllOff: '已收起全部道具',
+    wardrobeTitle: '造型穿搭',
+    adjustAccessory: '微調位置',
+    offsetX: '左右 (X)',
+    offsetY: '上下 (Y)',
+    scaleLabel: '縮放',
+    resetPosition: '復位',
   },
   en: {
     advancedTuning: 'Advanced Tuning',
@@ -217,13 +235,19 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     toggleGroupVisibility: 'Toggle group visibility',
     toastGroupHidden: 'Hidden group',
     toastGroupShown: 'Shown group',
-    propsTitle: 'Props & Memes',
+    propsTitle: 'Accessories',
     propsAllOn: 'All On',
     propsAllOff: 'Clear',
     toastPropEnabled: 'Equipped prop',
     toastPropDisabled: 'Removed prop',
     toastPropsAllOn: 'All props equipped!',
     toastPropsAllOff: 'Cleared all props',
+    wardrobeTitle: 'Wardrobe',
+    adjustAccessory: 'Adjust position',
+    offsetX: 'Offset X',
+    offsetY: 'Offset Y',
+    scaleLabel: 'Scale',
+    resetPosition: 'Reset',
   },
   ja: {
     advancedTuning: '詳細調整',
@@ -277,13 +301,19 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     toggleGroupVisibility: 'グループ表示を切替',
     toastGroupHidden: 'グループを非表示にしました',
     toastGroupShown: 'グループを表示しました',
-    propsTitle: '小物・ネタ道具',
+    propsTitle: 'アクセサリー',
     propsAllOn: '全部ON',
     propsAllOff: '全部OFF',
     toastPropEnabled: '小物を装備しました',
     toastPropDisabled: '小物を外しました',
     toastPropsAllOn: '小物を全装備しました！',
     toastPropsAllOff: '小物をすべて外しました',
+    wardrobeTitle: 'スタイル',
+    adjustAccessory: '位置調整',
+    offsetX: '左右 (X)',
+    offsetY: '上下 (Y)',
+    scaleLabel: 'サイズ',
+    resetPosition: 'リセット',
   },
   ko: {
     advancedTuning: '고급 미세 조정',
@@ -337,13 +367,19 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     toggleGroupVisibility: '그룹 표시/숨김 전환',
     toastGroupHidden: '그룹 숨김',
     toastGroupShown: '그룹 표시',
-    propsTitle: '소품 · 밈 아이템',
+    propsTitle: '액세서리',
     propsAllOn: '모두 켜기',
     propsAllOff: '모두 끄기',
     toastPropEnabled: '소품 장착',
     toastPropDisabled: '소품 해제',
     toastPropsAllOn: '모든 소품을 장착했습니다!',
     toastPropsAllOff: '모든 소품을 해제했습니다',
+    wardrobeTitle: '스타일',
+    adjustAccessory: '위치 조정',
+    offsetX: '좌우 (X)',
+    offsetY: '상하 (Y)',
+    scaleLabel: '크기',
+    resetPosition: '초기화',
   },
 };
 

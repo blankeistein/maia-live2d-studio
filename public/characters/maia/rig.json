@@ -107,11 +107,55 @@
       "opacity": 1
     },
     {
+      "id": "back_hair_braids",
+      "name": "Back Hair (Twin Braids)",
+      "nameZh": "后发（双麻花辫）",
+      "group": "hair",
+      "zIndex": 3,
+      "pivot": [
+        431,
+        180
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/maia/parts/back_hair_braids.png",
+      "bounds": {
+        "x": 263,
+        "y": 38,
+        "w": 338,
+        "h": 704
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair_ponytail",
+      "name": "Back Hair (High Ponytail)",
+      "nameZh": "后发（高马尾）",
+      "group": "hair",
+      "zIndex": 4,
+      "pivot": [
+        431,
+        180
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/maia/parts/back_hair_ponytail.png",
+      "bounds": {
+        "x": 146,
+        "y": 8,
+        "w": 572,
+        "h": 722
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
       "id": "body_hood_back_streetwear",
       "name": "Hoodie Back Collar",
       "nameZh": "卫衣后领",
       "group": "body",
-      "zIndex": 3,
+      "zIndex": 5,
       "pivot": [
         431,
         355
@@ -133,7 +177,7 @@
       "name": "Right Arm & Cardigan Sleeve",
       "nameZh": "右臂与针织袖",
       "group": "body",
-      "zIndex": 4,
+      "zIndex": 6,
       "pivot": [
         318,
         392
@@ -155,7 +199,7 @@
       "name": "Left Arm & Cardigan Sleeve",
       "nameZh": "左臂与针织袖",
       "group": "body",
-      "zIndex": 5,
+      "zIndex": 7,
       "pivot": [
         546,
         392
@@ -177,7 +221,7 @@
       "name": "Right Arm (Casual Tee)",
       "nameZh": "右臂（白T恤）",
       "group": "body",
-      "zIndex": 6,
+      "zIndex": 8,
       "pivot": [
         318,
         392
@@ -199,7 +243,7 @@
       "name": "Left Arm (Casual Tee)",
       "nameZh": "左臂（白T恤）",
       "group": "body",
-      "zIndex": 7,
+      "zIndex": 9,
       "pivot": [
         546,
         392
@@ -221,7 +265,7 @@
       "name": "Right Arm (Kebaya)",
       "nameZh": "右臂（巴迪克可巴雅）",
       "group": "body",
-      "zIndex": 8,
+      "zIndex": 10,
       "pivot": [
         318,
         392
@@ -243,7 +287,7 @@
       "name": "Left Arm (Kebaya)",
       "nameZh": "左臂（巴迪克可巴雅）",
       "group": "body",
-      "zIndex": 9,
+      "zIndex": 11,
       "pivot": [
         546,
         392
@@ -265,7 +309,7 @@
       "name": "Inner Camisole, Neck & Stockings",
       "nameZh": "内搭躯干、颈部与过膝袜",
       "group": "body",
-      "zIndex": 10,
+      "zIndex": 12,
       "pivot": [
         431,
         610
@@ -287,7 +331,7 @@
       "name": "Casual White Tee & Wide Pants",
       "nameZh": "休闲白T恤与白阔腿裤",
       "group": "body",
-      "zIndex": 11,
+      "zIndex": 13,
       "pivot": [
         431,
         610
@@ -309,7 +353,7 @@
       "name": "Maroon Kebaya & Batik Skirt",
       "nameZh": "酒红刺绣可巴雅与巴迪克裙",
       "group": "body",
-      "zIndex": 12,
+      "zIndex": 14,
       "pivot": [
         431,
         610
@@ -331,7 +375,7 @@
       "name": "Neck Jaw Shadow",
       "nameZh": "下颌投影",
       "group": "body",
-      "zIndex": 13,
+      "zIndex": 15,
       "pivot": [
         431,
         324
@@ -354,7 +398,7 @@
       "name": "Right Arm & Hoodie Sleeve",
       "nameZh": "右臂与卫衣袖",
       "group": "body",
-      "zIndex": 14,
+      "zIndex": 16,
       "pivot": [
         318,
         392
@@ -376,7 +420,7 @@
       "name": "Left Arm & Hoodie Sleeve",
       "nameZh": "左臂与卫衣袖",
       "group": "body",
-      "zIndex": 15,
+      "zIndex": 17,
       "pivot": [
         546,
         392
@@ -398,7 +442,7 @@
       "name": "Plaid Pleated Skirt & Belt",
       "nameZh": "格纹百褶裙与皮带",
       "group": "body",
-      "zIndex": 16,
+      "zIndex": 18,
       "pivot": [
         431,
         650
@@ -420,7 +464,7 @@
       "name": "Waist-Tied Plaid Flannel",
       "nameZh": "系腰格纹法兰绒衬衫",
       "group": "body",
-      "zIndex": 17,
+      "zIndex": 19,
       "pivot": [
         431,
         650
@@ -442,7 +486,7 @@
       "name": "Streetwear Pleated Mini Skirt",
       "nameZh": "街头百褶短裙",
       "group": "body",
-      "zIndex": 18,
+      "zIndex": 20,
       "pivot": [
         431,
         840
@@ -464,7 +508,7 @@
       "name": "Cable-Knit Cardigan Panels",
       "nameZh": "米白麻花针织开衫",
       "group": "body",
-      "zIndex": 19,
+      "zIndex": 21,
       "pivot": [
         431,
         470
@@ -486,7 +530,7 @@
       "name": "Oversized Streetwear Hoodie",
       "nameZh": "宽松街头卫衣",
       "group": "body",
-      "zIndex": 20,
+      "zIndex": 22,
       "pivot": [
         431,
         470
@@ -508,7 +552,7 @@
       "name": "Right Ear & Star Earring",
       "nameZh": "右耳与星星耳坠",
       "group": "head",
-      "zIndex": 21,
+      "zIndex": 23,
       "pivot": [
         352,
         236
@@ -530,7 +574,7 @@
       "name": "Left Ear & Star Earring",
       "nameZh": "左耳与星星耳坠",
       "group": "head",
-      "zIndex": 22,
+      "zIndex": 24,
       "pivot": [
         510,
         236
@@ -552,7 +596,7 @@
       "name": "Face Base",
       "nameZh": "无耳脸底",
       "group": "head",
-      "zIndex": 23,
+      "zIndex": 25,
       "pivot": [
         431,
         240
@@ -574,7 +618,7 @@
       "name": "Nose",
       "nameZh": "鼻尖",
       "group": "face",
-      "zIndex": 24,
+      "zIndex": 26,
       "pivot": [
         431,
         254
@@ -596,7 +640,7 @@
       "name": "Right Eye Sclera",
       "nameZh": "右眼眼白",
       "group": "face",
-      "zIndex": 25,
+      "zIndex": 27,
       "pivot": [
         387,
         221.5
@@ -618,7 +662,7 @@
       "name": "Left Eye Sclera",
       "nameZh": "左眼眼白",
       "group": "face",
-      "zIndex": 26,
+      "zIndex": 28,
       "pivot": [
         475,
         221.5
@@ -640,7 +684,7 @@
       "name": "Right Eye Iris",
       "nameZh": "右眼蓝宝石虹膜",
       "group": "face",
-      "zIndex": 27,
+      "zIndex": 29,
       "pivot": [
         387,
         221.5
@@ -663,7 +707,7 @@
       "name": "Left Eye Iris",
       "nameZh": "左眼蓝宝石虹膜",
       "group": "face",
-      "zIndex": 28,
+      "zIndex": 30,
       "pivot": [
         475,
         221.5
@@ -686,7 +730,7 @@
       "name": "Right Eye Sub Highlight",
       "nameZh": "右眼副高光",
       "group": "face",
-      "zIndex": 29,
+      "zIndex": 31,
       "pivot": [
         387,
         221.5
@@ -709,7 +753,7 @@
       "name": "Left Eye Sub Highlight",
       "nameZh": "左眼副高光",
       "group": "face",
-      "zIndex": 30,
+      "zIndex": 32,
       "pivot": [
         475,
         221.5
@@ -732,7 +776,7 @@
       "name": "Right Eye Main Highlight",
       "nameZh": "右眼主高光",
       "group": "face",
-      "zIndex": 31,
+      "zIndex": 33,
       "pivot": [
         387,
         221.5
@@ -755,7 +799,7 @@
       "name": "Left Eye Main Highlight",
       "nameZh": "左眼主高光",
       "group": "face",
-      "zIndex": 32,
+      "zIndex": 34,
       "pivot": [
         475,
         221.5
@@ -778,7 +822,7 @@
       "name": "Right Eye Starry Overlay",
       "nameZh": "右眼星芒高光",
       "group": "face",
-      "zIndex": 33,
+      "zIndex": 35,
       "pivot": [
         387,
         221.5
@@ -801,7 +845,7 @@
       "name": "Left Eye Starry Overlay",
       "nameZh": "左眼星芒高光",
       "group": "face",
-      "zIndex": 34,
+      "zIndex": 36,
       "pivot": [
         475,
         221.5
@@ -824,7 +868,7 @@
       "name": "Right Lower Lashes",
       "nameZh": "右眼下睫毛",
       "group": "face",
-      "zIndex": 35,
+      "zIndex": 37,
       "pivot": [
         387,
         221.5
@@ -846,7 +890,7 @@
       "name": "Left Lower Lashes",
       "nameZh": "左眼下睫毛",
       "group": "face",
-      "zIndex": 36,
+      "zIndex": 38,
       "pivot": [
         475,
         221.5
@@ -868,7 +912,7 @@
       "name": "Right Upper Lashes",
       "nameZh": "右眼上睫毛",
       "group": "face",
-      "zIndex": 37,
+      "zIndex": 39,
       "pivot": [
         387,
         221.5
@@ -890,7 +934,7 @@
       "name": "Left Upper Lashes",
       "nameZh": "左眼上睫毛",
       "group": "face",
-      "zIndex": 38,
+      "zIndex": 40,
       "pivot": [
         475,
         221.5
@@ -912,7 +956,7 @@
       "name": "Right Eyelid Crease",
       "nameZh": "右眼双眼皮",
       "group": "face",
-      "zIndex": 39,
+      "zIndex": 41,
       "pivot": [
         387,
         221.5
@@ -934,7 +978,7 @@
       "name": "Left Eyelid Crease",
       "nameZh": "左眼双眼皮",
       "group": "face",
-      "zIndex": 40,
+      "zIndex": 42,
       "pivot": [
         475,
         221.5
@@ -956,7 +1000,7 @@
       "name": "Right Closed Happy Eye",
       "nameZh": "右眼笑眯眼",
       "group": "face",
-      "zIndex": 41,
+      "zIndex": 43,
       "pivot": [
         387,
         221.5
@@ -978,7 +1022,7 @@
       "name": "Left Closed Happy Eye",
       "nameZh": "左眼笑眯眼",
       "group": "face",
-      "zIndex": 42,
+      "zIndex": 44,
       "pivot": [
         475,
         221.5
@@ -1000,7 +1044,7 @@
       "name": "Mouth Cavity",
       "nameZh": "口腔内壁",
       "group": "face",
-      "zIndex": 43,
+      "zIndex": 45,
       "pivot": [
         431,
         281.5
@@ -1022,7 +1066,7 @@
       "name": "Mouth Tongue",
       "nameZh": "舌头",
       "group": "face",
-      "zIndex": 44,
+      "zIndex": 46,
       "pivot": [
         431,
         281.5
@@ -1045,7 +1089,7 @@
       "name": "Mouth Upper Teeth",
       "nameZh": "上排牙齿",
       "group": "face",
-      "zIndex": 45,
+      "zIndex": 47,
       "pivot": [
         431,
         281.5
@@ -1068,7 +1112,7 @@
       "name": "Open Mouth Outline",
       "nameZh": "张嘴唇线",
       "group": "face",
-      "zIndex": 46,
+      "zIndex": 48,
       "pivot": [
         431,
         281.5
@@ -1090,7 +1134,7 @@
       "name": "Pout O/U Mouth",
       "nameZh": "嘟嘴 O/U 口型",
       "group": "face",
-      "zIndex": 47,
+      "zIndex": 49,
       "pivot": [
         431,
         281.5
@@ -1112,7 +1156,7 @@
       "name": "Closed Gentle Smile",
       "nameZh": "温柔微笑闭口",
       "group": "face",
-      "zIndex": 48,
+      "zIndex": 50,
       "pivot": [
         431,
         281.5
@@ -1134,7 +1178,7 @@
       "name": "Right Eyebrow",
       "nameZh": "右眉（透眉）",
       "group": "face",
-      "zIndex": 49,
+      "zIndex": 51,
       "pivot": [
         384,
         178
@@ -1156,7 +1200,7 @@
       "name": "Left Eyebrow",
       "nameZh": "左眉（透眉）",
       "group": "face",
-      "zIndex": 50,
+      "zIndex": 52,
       "pivot": [
         478,
         178
@@ -1178,7 +1222,7 @@
       "name": "Round Silver Glasses",
       "nameZh": "银框圆眼镜",
       "group": "face",
-      "zIndex": 51,
+      "zIndex": 53,
       "pivot": [
         431,
         222
@@ -1196,11 +1240,55 @@
       "opacity": 1
     },
     {
+      "id": "prop_head_headphones",
+      "name": "Wireless Headphones",
+      "nameZh": "头戴耳机",
+      "group": "accessory",
+      "zIndex": 54,
+      "pivot": [
+        431,
+        170
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/maia/parts/prop_head_headphones.png",
+      "bounds": {
+        "x": 284,
+        "y": 44,
+        "w": 296,
+        "h": 270
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_head_cat_ears",
+      "name": "Cat Ears Headband",
+      "nameZh": "猫耳发箍",
+      "group": "accessory",
+      "zIndex": 55,
+      "pivot": [
+        431,
+        120
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/maia/parts/prop_head_cat_ears.png",
+      "bounds": {
+        "x": 293,
+        "y": 25,
+        "w": 277,
+        "h": 179
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
       "id": "hair_side_R",
       "name": "Right Side Hair Lock",
       "nameZh": "右侧鬓发",
       "group": "hair",
-      "zIndex": 52,
+      "zIndex": 56,
       "pivot": [
         345,
         190
@@ -1222,7 +1310,7 @@
       "name": "Left Side Hair Lock",
       "nameZh": "左侧鬓发",
       "group": "hair",
-      "zIndex": 53,
+      "zIndex": 57,
       "pivot": [
         518,
         190
@@ -1244,7 +1332,7 @@
       "name": "Right Star Drop Earring",
       "nameZh": "右星星耳坠",
       "group": "accessory",
-      "zIndex": 54,
+      "zIndex": 58,
       "pivot": [
         358,
         256
@@ -1266,7 +1354,7 @@
       "name": "Left Star Drop Earring",
       "nameZh": "左星星耳坠",
       "group": "accessory",
-      "zIndex": 55,
+      "zIndex": 59,
       "pivot": [
         505,
         256
@@ -1288,7 +1376,7 @@
       "name": "Front Bangs & Hairpins",
       "nameZh": "前刘海与星形发饰",
       "group": "hair",
-      "zIndex": 56,
+      "zIndex": 60,
       "pivot": [
         431,
         130
@@ -1310,7 +1398,7 @@
       "name": "Front Bangs (Bondol)",
       "nameZh": "短发波波头刘海",
       "group": "hair",
-      "zIndex": 57,
+      "zIndex": 61,
       "pivot": [
         431,
         130
@@ -1332,7 +1420,7 @@
       "name": "Front Hairline (Konde)",
       "nameZh": "中分盘发前发",
       "group": "hair",
-      "zIndex": 58,
+      "zIndex": 62,
       "pivot": [
         431,
         130
@@ -1350,11 +1438,55 @@
       "opacity": 1
     },
     {
+      "id": "hair_bangs_braids",
+      "name": "Front Bangs (Twin Braids)",
+      "nameZh": "前刘海（双麻花辫）",
+      "group": "hair",
+      "zIndex": 63,
+      "pivot": [
+        431,
+        130
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/maia/parts/hair_bangs_braids.png",
+      "bounds": {
+        "x": 285,
+        "y": 39,
+        "w": 276,
+        "h": 247
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs_ponytail",
+      "name": "Front Bangs (High Ponytail)",
+      "nameZh": "前刘海（高马尾）",
+      "group": "hair",
+      "zIndex": 64,
+      "pivot": [
+        431,
+        130
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/maia/parts/hair_bangs_ponytail.png",
+      "bounds": {
+        "x": 308,
+        "y": 37,
+        "w": 247,
+        "h": 249
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
       "id": "bow_head_L",
       "name": "Temple Braid Ribbon",
       "nameZh": "侧辫蝴蝶结丝带",
       "group": "accessory",
-      "zIndex": 59,
+      "zIndex": 65,
       "pivot": [
         552,
         192
@@ -1369,6 +1501,50 @@
         "h": 96
       },
       "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "prop_hat_beret",
+      "name": "Star Beret",
+      "nameZh": "星星贝雷帽",
+      "group": "accessory",
+      "zIndex": 66,
+      "pivot": [
+        431,
+        115
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/maia/parts/prop_hat_beret.png",
+      "bounds": {
+        "x": 291,
+        "y": 20,
+        "w": 289,
+        "h": 181
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_hat_beanie",
+      "name": "Streetwear Beanie",
+      "nameZh": "针织冷帽",
+      "group": "accessory",
+      "zIndex": 67,
+      "pivot": [
+        431,
+        120
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/maia/parts/prop_hat_beanie.png",
+      "bounds": {
+        "x": 303,
+        "y": 20,
+        "w": 259,
+        "h": 216
+      },
+      "visible": false,
       "opacity": 1
     }
   ]

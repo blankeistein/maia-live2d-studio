@@ -65,7 +65,6 @@ import { TrackingDock } from './components/TrackingDock';
 import { InspectorPanel, type InspectorTab } from './components/InspectorPanel';
 import { MiniStagePipView } from './components/MiniStagePipView';
 import { MobileStudioChrome, type MobileSheetId } from './components/MobileStudioChrome';
-import { WorkshopShelf } from './components/WorkshopShelf';
 import { CommandPalette } from './components/CommandPalette';
 import { ShortcutHelpModal } from './components/ShortcutHelpModal';
 import { REGION_FEEDBACK_COPY, RegionFeedback } from './components/RegionFeedback';
@@ -136,12 +135,59 @@ const speechEngine = getSpeechEngine();
 const speechMouth: MouthShape = { open: 0, form: 0.25, funnel: 0, pucker: 0 };
 const petSpeechMouth: MouthShape = { open: 0, form: 0.25, funnel: 0, pucker: 0 };
 
+interface PartStateEntry {
+  visible: boolean;
+  opacity: number;
+  offsetX?: number;
+  offsetY?: number;
+  scale?: number;
+}
+
+interface PartTransformPatch {
+  offsetX?: number;
+  offsetY?: number;
+  scale?: number;
+}
+
+function loadSavedPropTransforms(packId: string): Record<string, PartTransformPatch> {
+  try {
+    const raw = window.localStorage.getItem(`live2d-studio-prop-transforms:${packId}`);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return {};
+    return parsed as Record<string, PartTransformPatch>;
+  } catch {
+    return {};
+  }
+}
+
+function savePropTransforms(packId: string, states: Record<string, PartStateEntry>): void {
+  try {
+    const payload: Record<string, PartTransformPatch> = {};
+    for (const [id, st] of Object.entries(states)) {
+      const ox = st.offsetX ?? 0;
+      const oy = st.offsetY ?? 0;
+      const sc = st.scale ?? 1;
+      if (ox !== 0 || oy !== 0 || sc !== 1) {
+        payload[id] = { offsetX: ox, offsetY: oy, scale: sc };
+      }
+    }
+    if (Object.keys(payload).length === 0) {
+      window.localStorage.removeItem(`live2d-studio-prop-transforms:${packId}`);
+    } else {
+      window.localStorage.setItem(`live2d-studio-prop-transforms:${packId}`, JSON.stringify(payload));
+    }
+  } catch {
+    // ignore quota/private-mode storage errors
+  }
+}
+
 interface HistorySnapshot {
   label: string;
   params: ParamValues;
   activeExpressionId: string;
   activeVowelId: VowelPreset['id'] | null;
-  partStates: Record<string, { visible: boolean; opacity: number }>;
+  partStates: Record<string, PartStateEntry>;
   physicsConfig: PhysicsConfig;
 }
 
@@ -223,11 +269,17 @@ function isLocalBridgeHost(): boolean {
 }
 
 function clonePartStates(
-  src: Record<string, { visible: boolean; opacity: number }>
-): Record<string, { visible: boolean; opacity: number }> {
-  const out: Record<string, { visible: boolean; opacity: number }> = {};
+  src: Record<string, PartStateEntry>
+): Record<string, PartStateEntry> {
+  const out: Record<string, PartStateEntry> = {};
   for (const [k, v] of Object.entries(src)) {
-    out[k] = { visible: v.visible, opacity: v.opacity };
+    out[k] = {
+      visible: v.visible,
+      opacity: v.opacity,
+      ...(v.offsetX !== undefined ? { offsetX: v.offsetX } : {}),
+      ...(v.offsetY !== undefined ? { offsetY: v.offsetY } : {}),
+      ...(v.scale !== undefined ? { scale: v.scale } : {}),
+    };
   }
   return out;
 }
@@ -429,7 +481,7 @@ export function App() {
     audioLipSync: false,
   });
 
-  const [partStates, setPartStates] = useState<Record<string, { visible: boolean; opacity: number }>>({});
+  const [partStates, setPartStates] = useState<Record<string, PartStateEntry>>({});
   const [uiParams, setUiParams] = useState<ParamValues>(() => createDefaultParams());
   const [cameraStarting, setCameraStarting] = useState(false);
   const [gyroActive, setGyroActive] = useState(false);
@@ -866,9 +918,17 @@ export function App() {
         const data = parseRigManifest(rawJson, pack.id);
         if (cancelled) return;
 
-        const initialParts: Record<string, { visible: boolean; opacity: number }> = {};
+        const savedTransforms = loadSavedPropTransforms(pack.id);
+        const initialParts: Record<string, PartStateEntry> = {};
         for (const p of data.parts) {
-          initialParts[p.id] = { visible: p.visible, opacity: p.opacity };
+          const saved = savedTransforms[p.id];
+          initialParts[p.id] = {
+            visible: p.visible,
+            opacity: p.opacity,
+            ...(saved?.offsetX ? { offsetX: saved.offsetX } : {}),
+            ...(saved?.offsetY ? { offsetY: saved.offsetY } : {}),
+            ...(saved?.scale && saved.scale !== 1 ? { scale: saved.scale } : {}),
+          };
         }
         if (isObsMode && syncedControlRef.current?.partVisibility) {
           for (const [partId, visible] of Object.entries(syncedControlRef.current.partVisibility)) {
@@ -1419,6 +1479,42 @@ export function App() {
       );
     },
     [activePack.props, extras.toastPropDisabled, extras.toastPropEnabled, locale, pushHistory, pushSharedControl, showToast]
+  );
+
+  const handleChangePropTransform = useCallback(
+    (propId: string, patch: PartTransformPatch) => {
+      setPartStates((prev) => {
+        const cur = prev[propId] ?? { visible: true, opacity: 1 };
+        const next: Record<string, PartStateEntry> = {
+          ...prev,
+          [propId]: {
+            ...cur,
+            ...(patch.offsetX !== undefined ? { offsetX: patch.offsetX } : {}),
+            ...(patch.offsetY !== undefined ? { offsetY: patch.offsetY } : {}),
+            ...(patch.scale !== undefined ? { scale: patch.scale } : {}),
+          },
+        };
+        savePropTransforms(activePack.id, next);
+        return next;
+      });
+    },
+    [activePack.id]
+  );
+
+  const handleResetPropTransform = useCallback(
+    (propId: string) => {
+      setPartStates((prev) => {
+        const cur = prev[propId];
+        if (!cur) return prev;
+        const next: Record<string, PartStateEntry> = {
+          ...prev,
+          [propId]: { visible: cur.visible, opacity: cur.opacity, offsetX: 0, offsetY: 0, scale: 1 },
+        };
+        savePropTransforms(activePack.id, next);
+        return next;
+      });
+    },
+    [activePack.id]
   );
 
   const handleToggleAllProps = useCallback(
@@ -2678,6 +2774,8 @@ export function App() {
             partStates={partStates}
             onToggleProp={handleToggleProp}
             onToggleAllProps={handleToggleAllProps}
+            onChangePropTransform={handleChangePropTransform}
+            onResetPropTransform={handleResetPropTransform}
             trackingConfig={trackingConfig}
             onChangeTrackingConfig={handleChangeTrackingConfig}
             telemetry={telemetry}
@@ -2720,8 +2818,6 @@ export function App() {
             onResetPhysics={handleResetPhysics}
             onExportRigJson={handleExportRigJson}
           />
-
-          <WorkshopShelf placement="desktop" />
         </>
         </div>
       )}
@@ -2758,6 +2854,8 @@ export function App() {
           onSelectOutfit={handleSelectOutfit}
           onToggleProp={handleToggleProp}
           onToggleAllProps={handleToggleAllProps}
+          onChangePropTransform={handleChangePropTransform}
+          onResetPropTransform={handleResetPropTransform}
           activeSheet={mobileSheet}
           onChangeSheet={setMobileSheet}
           trackingMode={trackingMode}

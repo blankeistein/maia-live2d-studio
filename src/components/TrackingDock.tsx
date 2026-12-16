@@ -17,6 +17,9 @@ import {
   Copy,
   Wifi,
   WifiOff,
+  Shirt,
+  SlidersHorizontal,
+  RotateCcw,
 } from 'lucide-react';
 import {
   EXPRESSION_PRESETS,
@@ -43,9 +46,11 @@ interface TrackingDockProps {
   onSelectHairstyle: (styleId: string) => void;
   outfits: readonly CharacterHairstyleSpec[];
   onSelectOutfit: (outfitId: string) => void;
-  partStates: Record<string, { visible: boolean; opacity: number }>;
+  partStates: Record<string, { visible: boolean; opacity: number; offsetX?: number; offsetY?: number; scale?: number }>;
   onToggleProp: (propId: string) => void;
   onToggleAllProps: (visible: boolean) => void;
+  onChangePropTransform?: (propId: string, patch: { offsetX?: number; offsetY?: number; scale?: number }) => void;
+  onResetPropTransform?: (propId: string) => void;
   trackingConfig: FaceTrackingConfig;
   onChangeTrackingConfig: (patch: Partial<FaceTrackingConfig>) => void;
   telemetry: TrackingTelemetry;
@@ -82,6 +87,8 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   partStates,
   onToggleProp,
   onToggleAllProps,
+  onChangePropTransform,
+  onResetPropTransform,
   trackingConfig,
   onChangeTrackingConfig,
   telemetry,
@@ -107,14 +114,24 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   const { locale, t } = useI18n();
   const extras = useStudioExtras(locale);
   const [expressionsOpen, setExpressionsOpen] = useState(true);
+  const [wardrobeOpen, setWardrobeOpen] = useState(true);
   const [trackingOpen, setTrackingOpen] = useState(true);
+  const [adjustPropsOpen, setAdjustPropsOpen] = useState(false);
+  const [selectedPropId, setSelectedPropId] = useState<string | null>(null);
   const expressionName = t.exprNames[activeExpressionId] ?? activeExpressionId;
   const trackingOn = telemetry.active;
+  const hasWardrobe = hairstyles.length > 0 || outfits.length > 0 || characterProps.length > 0;
+  const activeOutfitObj = outfits.find((o) => o.showParts.length > 0 && o.showParts.every((id) => partStates[id]?.visible));
+  const activeHairObj = hairstyles.find((h) => h.showParts.length > 0 && h.showParts.every((id) => partStates[id]?.visible));
+  const wardrobeSummary = [
+    activeOutfitObj ? resolveHairstyleLabel(activeOutfitObj, locale) : null,
+    activeHairObj ? resolveHairstyleLabel(activeHairObj, locale) : null,
+  ].filter(Boolean).join(' · ');
 
   return (
     <aside
       data-tour="dock"
-      className="fixed top-[76px] bottom-[76px] left-3 z-20 w-[264px] max-w-[calc(100vw-1.5rem)] flex flex-col gap-2.5 pointer-events-none"
+      className="fixed top-[76px] bottom-3 left-3 z-20 w-[264px] max-w-[calc(100vw-1.5rem)] flex flex-col gap-2.5 pointer-events-none overflow-y-auto studio-scroll pr-0.5"
     >
       {expressionsOpen ? (
       <section className="pointer-events-auto rounded-[20px] hig-material p-3 flex flex-col gap-2.5">
@@ -195,13 +212,45 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             })}
           </div>
         </div>
+      </section>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setExpressionsOpen(true)}
+          aria-label={t.expressions}
+          className="pointer-events-auto w-full h-11 px-3 rounded-[16px] hig-material flex items-center gap-2 cursor-pointer text-left shrink-0"
+          style={{ color: 'var(--md-sys-color-on-surface)' }}
+        >
+          <Smile className="w-3.5 h-3.5 shrink-0 text-[var(--md-sys-color-primary)]" />
+          <span className="text-[12px] font-semibold shrink-0">{t.expressions}</span>
+          <span className="text-[11px] truncate" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
+            {expressionName}
+          </span>
+          <ChevronDown className="w-3.5 h-3.5 ml-auto shrink-0" />
+        </button>
+      )}
 
-        {/* Declarative Hairstyles (progressive disclosure — hidden when pack declares none) */}
-        {hairstyles.length > 0 && (
-          <div
-            className="pt-2 border-t flex flex-col gap-1.5"
-            style={{ borderColor: 'var(--hig-separator)' }}
+      {/* Dedicated Wardrobe Card: Hairstyles, Outfits & Accessories/Props */}
+      {hasWardrobe && (wardrobeOpen ? (
+      <section className="pointer-events-auto rounded-[20px] hig-material p-3 flex flex-col gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5">
+          <Shirt className="w-3.5 h-3.5 text-[var(--md-sys-color-primary)]" />
+          <h2 className="text-[12.5px] font-semibold tracking-[-0.01em] flex-1">{extras.wardrobeTitle}</h2>
+          <button
+            type="button"
+            onClick={() => setWardrobeOpen(false)}
+            aria-label={extras.wardrobeTitle}
+            title={extras.wardrobeTitle}
+            className="md3-interactive w-6 h-6 rounded-full flex items-center justify-center cursor-pointer shrink-0"
+            style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
           >
+            <ChevronUp className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Declarative Hairstyles */}
+        {hairstyles.length > 0 && (
+          <div className="flex flex-col gap-1.5">
             <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
               {locale === 'zh-CN' ? '发型' : locale === 'zh-TW' ? '髮型' : locale === 'ja' ? 'ヘアスタイル' : locale === 'ko' ? '헤어스타일' : 'Hairstyle'}
             </span>
@@ -234,11 +283,11 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           </div>
         )}
 
-        {/* Declarative Outfits (progressive disclosure — hidden when pack declares none) */}
+        {/* Declarative Outfits */}
         {outfits.length > 0 && (
           <div
-            className="pt-2 border-t flex flex-col gap-1.5"
-            style={{ borderColor: 'var(--hig-separator)' }}
+            className={hairstyles.length > 0 ? 'pt-2 border-t flex flex-col gap-1.5' : 'flex flex-col gap-1.5'}
+            style={hairstyles.length > 0 ? { borderColor: 'var(--hig-separator)' } : undefined}
           >
             <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
               {locale === 'zh-CN' ? '服装' : locale === 'zh-TW' ? '服裝' : locale === 'ja' ? '衣装' : locale === 'ko' ? '의상' : 'Outfit'}
@@ -272,35 +321,68 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           </div>
         )}
 
-        {/* Declarative Character Props (progressive disclosure — hidden when pack declares none) */}
+        {/* Declarative Character Props / Accessories */}
         {characterProps.length > 0 && (() => {
-          const activeCount = characterProps.filter((p) => partStates[p.id]?.visible).length;
+          const activeProps = characterProps.filter((p) => partStates[p.id]?.visible);
+          const activeCount = activeProps.length;
           const allOn = activeCount === characterProps.length;
+          const hasAbove = hairstyles.length > 0 || outfits.length > 0;
+          const targetProp =
+            activeProps.find((p) => p.id === selectedPropId) ?? activeProps[0] ?? null;
+          const targetState = targetProp ? partStates[targetProp.id] : undefined;
+          const curOffX = targetState?.offsetX ?? 0;
+          const curOffY = targetState?.offsetY ?? 0;
+          const curScale = targetState?.scale ?? 1;
+          const hasCustomTransform = curOffX !== 0 || curOffY !== 0 || Math.abs(curScale - 1) > 0.001;
           return (
             <div
-              className="pt-2 border-t flex flex-col gap-1.5"
-              style={{ borderColor: 'var(--hig-separator)' }}
+              className={hasAbove ? 'pt-2 border-t flex flex-col gap-1.5' : 'flex flex-col gap-1.5'}
+              style={hasAbove ? { borderColor: 'var(--hig-separator)' } : undefined}
             >
               <div className="flex items-center justify-between gap-1">
                 <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
                   {extras.propsTitle}
                   {activeCount > 0 ? ` (${activeCount}/${characterProps.length})` : ''}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => onToggleAllProps(!allOn)}
-                  className="md3-interactive px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer"
-                  style={{
-                    background: allOn
-                      ? 'var(--md-sys-color-secondary-container)'
-                      : 'var(--md-sys-color-primary-container)',
-                    color: allOn
-                      ? 'var(--md-sys-color-on-secondary-container)'
-                      : 'var(--md-sys-color-on-primary-container)',
-                  }}
-                >
-                  {allOn ? extras.propsAllOff : extras.propsAllOn}
-                </button>
+                <div className="flex items-center gap-1">
+                  {onChangePropTransform && activeCount > 0 && (
+                    <button
+                      type="button"
+                      aria-pressed={adjustPropsOpen}
+                      onClick={() => setAdjustPropsOpen((v) => !v)}
+                      title={extras.adjustAccessory}
+                      className="md3-interactive w-6 h-5 rounded-full flex items-center justify-center cursor-pointer"
+                      style={{
+                        background: adjustPropsOpen
+                          ? 'var(--md-sys-color-primary-container)'
+                          : 'var(--md-sys-color-surface-container)',
+                        color: adjustPropsOpen
+                          ? 'var(--md-sys-color-on-primary-container)'
+                          : 'var(--md-sys-color-on-surface-variant)',
+                        border: adjustPropsOpen
+                          ? '1px solid var(--md-sys-color-primary)'
+                          : '1px solid var(--md-sys-color-outline-variant)',
+                      }}
+                    >
+                      <SlidersHorizontal className="w-3 h-3" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onToggleAllProps(!allOn)}
+                    className="md3-interactive px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer"
+                    style={{
+                      background: allOn
+                        ? 'var(--md-sys-color-secondary-container)'
+                        : 'var(--md-sys-color-primary-container)',
+                      color: allOn
+                        ? 'var(--md-sys-color-on-secondary-container)'
+                        : 'var(--md-sys-color-on-primary-container)',
+                    }}
+                  >
+                    {allOn ? extras.propsAllOff : extras.propsAllOn}
+                  </button>
+                </div>
               </div>
               <div className="grid grid-cols-2 gap-1.5">
                 {characterProps.map((prop) => {
@@ -311,7 +393,10 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                       key={prop.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => onToggleProp(prop.id)}
+                      onClick={() => {
+                        if (!active) setSelectedPropId(prop.id);
+                        onToggleProp(prop.id);
+                      }}
                       title={label}
                       className="md3-interactive h-7.5 px-2 rounded-[10px] text-[11px] font-medium cursor-pointer flex items-center gap-1.5 truncate"
                       style={{
@@ -334,6 +419,97 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                   );
                 })}
               </div>
+
+              {adjustPropsOpen && targetProp && onChangePropTransform && (
+                <div
+                  className="mt-0.5 p-2 rounded-[12px] flex flex-col gap-2"
+                  style={{
+                    background: 'var(--md-sys-color-surface-container-low)',
+                    border: '1px solid var(--md-sys-color-outline-variant)',
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10.5px] font-semibold text-[var(--md-sys-color-on-surface-variant)] truncate">
+                      {extras.adjustAccessory}
+                    </span>
+                    {onResetPropTransform && hasCustomTransform && (
+                      <button
+                        type="button"
+                        onClick={() => onResetPropTransform(targetProp.id)}
+                        className="md3-interactive px-1.5 py-0.5 rounded-full text-[10px] font-medium flex items-center gap-1 cursor-pointer"
+                        style={{
+                          color: 'var(--md-sys-color-primary)',
+                          background: 'var(--md-sys-color-primary-container)',
+                        }}
+                      >
+                        <RotateCcw className="w-2.5 h-2.5" />
+                        {extras.resetPosition}
+                      </button>
+                    )}
+                  </div>
+
+                  {activeProps.length > 1 && (
+                    <div className="flex flex-wrap gap-1">
+                      {activeProps.map((ap) => {
+                        const isSel = ap.id === targetProp.id;
+                        return (
+                          <button
+                            key={ap.id}
+                            type="button"
+                            onClick={() => setSelectedPropId(ap.id)}
+                            className="md3-interactive px-2 py-0.5 rounded-full text-[10px] font-medium cursor-pointer flex items-center gap-1"
+                            style={{
+                              background: isSel
+                                ? 'var(--md-sys-color-primary-container)'
+                                : 'var(--md-sys-color-surface-container)',
+                              color: isSel
+                                ? 'var(--md-sys-color-on-primary-container)'
+                                : 'var(--md-sys-color-on-surface-variant)',
+                              border: isSel
+                                ? '1px solid var(--md-sys-color-primary)'
+                                : '1px solid var(--md-sys-color-outline-variant)',
+                            }}
+                          >
+                            <span>{ap.icon}</span>
+                            <span>{resolvePropLabel(ap, locale)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <StudioSlider
+                    label={extras.offsetX}
+                    value={curOffX}
+                    min={-60}
+                    max={60}
+                    step={1}
+                    defaultValue={0}
+                    unit="px"
+                    onChange={(v) => onChangePropTransform(targetProp.id, { offsetX: v })}
+                  />
+                  <StudioSlider
+                    label={extras.offsetY}
+                    value={curOffY}
+                    min={-60}
+                    max={60}
+                    step={1}
+                    defaultValue={0}
+                    unit="px"
+                    onChange={(v) => onChangePropTransform(targetProp.id, { offsetY: v })}
+                  />
+                  <StudioSlider
+                    label={extras.scaleLabel}
+                    value={curScale}
+                    min={0.6}
+                    max={1.5}
+                    step={0.02}
+                    defaultValue={1}
+                    unit="x"
+                    onChange={(v) => onChangePropTransform(targetProp.id, { scale: v })}
+                  />
+                </div>
+              )}
             </div>
           );
         })()}
@@ -341,19 +517,21 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
       ) : (
         <button
           type="button"
-          onClick={() => setExpressionsOpen(true)}
-          aria-label={t.expressions}
+          onClick={() => setWardrobeOpen(true)}
+          aria-label={extras.wardrobeTitle}
           className="pointer-events-auto w-full h-11 px-3 rounded-[16px] hig-material flex items-center gap-2 cursor-pointer text-left shrink-0"
           style={{ color: 'var(--md-sys-color-on-surface)' }}
         >
-          <Smile className="w-3.5 h-3.5 shrink-0 text-[var(--md-sys-color-primary)]" />
-          <span className="text-[12px] font-semibold shrink-0">{t.expressions}</span>
-          <span className="text-[11px] truncate" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
-            {expressionName}
-          </span>
+          <Shirt className="w-3.5 h-3.5 shrink-0 text-[var(--md-sys-color-primary)]" />
+          <span className="text-[12px] font-semibold shrink-0">{extras.wardrobeTitle}</span>
+          {wardrobeSummary && (
+            <span className="text-[11px] truncate" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
+              {wardrobeSummary}
+            </span>
+          )}
           <ChevronDown className="w-3.5 h-3.5 ml-auto shrink-0" />
         </button>
-      )}
+      ))}
 
       {trackingOpen ? (
       <section className="pointer-events-auto flex-1 min-h-0 rounded-[20px] hig-material p-3 flex flex-col gap-2 overflow-y-auto studio-scroll">

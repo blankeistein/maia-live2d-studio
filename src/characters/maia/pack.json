@@ -26,7 +26,7 @@
         "ko": "긴 웨이브"
       },
       "showParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L"],
-      "hideParts": ["back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde"]
+      "hideParts": ["back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde", "back_hair_braids", "hair_bangs_braids", "back_hair_ponytail", "hair_bangs_ponytail"]
     },
     {
       "id": "bondol",
@@ -38,7 +38,7 @@
         "ko": "단발 보브"
       },
       "showParts": ["back_hair_bondol", "hair_bangs_bondol"],
-      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_konde", "hair_bangs_konde"]
+      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_konde", "hair_bangs_konde", "back_hair_braids", "hair_bangs_braids", "back_hair_ponytail", "hair_bangs_ponytail"]
     },
     {
       "id": "konde",
@@ -50,7 +50,98 @@
         "ko": "콘데 올림머리"
       },
       "showParts": ["back_hair_konde", "hair_bangs_konde"],
-      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol"]
+      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol", "back_hair_braids", "hair_bangs_braids", "back_hair_ponytail", "hair_bangs_ponytail"]
+    },
+    {
+      "id": "braids",
+      "label": {
+        "zh-CN": "双麻花辫",
+        "zh-TW": "雙麻花辮",
+        "en": "Kepang",
+        "ja": "ツイン三つ編み",
+        "ko": "양갈래 땋기"
+      },
+      "showParts": ["back_hair_braids", "hair_bangs_braids"],
+      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde", "back_hair_ponytail", "hair_bangs_ponytail"]
+    },
+    {
+      "id": "ponytail",
+      "label": {
+        "zh-CN": "高马尾",
+        "zh-TW": "高馬尾",
+        "en": "Ponytail",
+        "ja": "ポニーテール",
+        "ko": "포니테일"
+      },
+      "showParts": ["back_hair_ponytail", "hair_bangs_ponytail"],
+      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde", "back_hair_braids", "hair_bangs_braids"]
+    }
+  ],
+  "props": [
+    {
+      "id": "face_glasses",
+      "icon": "👓",
+      "attach": "head",
+      "label": {
+        "zh-CN": "银框眼镜",
+        "zh-TW": "銀框眼鏡",
+        "en": "Glasses",
+        "ja": "丸メガネ",
+        "ko": "은테 안경"
+      },
+      "keywords": "glasses kacamata 眼镜 メガネ 안경"
+    },
+    {
+      "id": "prop_head_headphones",
+      "icon": "🎧",
+      "attach": "head",
+      "label": {
+        "zh-CN": "头戴耳机",
+        "zh-TW": "頭戴耳機",
+        "en": "Headphones",
+        "ja": "ヘッドホン",
+        "ko": "헤드폰"
+      },
+      "keywords": "headphones headset 耳机 ヘッドホン 헤드폰"
+    },
+    {
+      "id": "prop_head_cat_ears",
+      "icon": "🐱",
+      "attach": "head",
+      "label": {
+        "zh-CN": "猫耳发箍",
+        "zh-TW": "貓耳髮箍",
+        "en": "Cat Ears",
+        "ja": "猫耳カチューシャ",
+        "ko": "고양이 귀"
+      },
+      "keywords": "cat ears bando kucing 猫耳 ねこみみ 고양이 귀"
+    },
+    {
+      "id": "prop_hat_beret",
+      "icon": "🎨",
+      "attach": "head",
+      "label": {
+        "zh-CN": "星星贝雷帽",
+        "zh-TW": "星星貝雷帽",
+        "en": "Star Beret",
+        "ja": "ベレー帽",
+        "ko": "베레모"
+      },
+      "keywords": "beret hat topi 贝雷帽 ベレー帽 베레모"
+    },
+    {
+      "id": "prop_hat_beanie",
+      "icon": "🧶",
+      "attach": "head",
+      "label": {
+        "zh-CN": "针织冷帽",
+        "zh-TW": "針織冷帽",
+        "en": "Beanie",
+        "ja": "ニット帽",
+        "ko": "비니"
+      },
+      "keywords": "beanie kupluk topi 冷帽 ニット帽 비니"
     }
   ],
   "outfits": [

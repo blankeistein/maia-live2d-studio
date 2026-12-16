@@ -19,6 +19,7 @@ import {
   Moon,
   RotateCcw,
   Shield,
+  Shirt,
   Sliders,
   SlidersHorizontal,
   Smile,
@@ -73,7 +74,6 @@ import {
   X_POST_URL,
 } from './BrandLinkWithGuide';
 import { PartPreviewModal } from './PartPreviewModal';
-import { WorkshopShelf } from './WorkshopShelf';
 import { OptionMenu, type MusicChoice } from './OptionMenu';
 
 export type MobileSheetId =
@@ -98,6 +98,8 @@ interface MobileStudioChromeProps {
   onSelectOutfit: (outfitId: string) => void;
   onToggleProp: (propId: string) => void;
   onToggleAllProps: (visible: boolean) => void;
+  onChangePropTransform?: (propId: string, patch: { offsetX?: number; offsetY?: number; scale?: number }) => void;
+  onResetPropTransform?: (propId: string) => void;
   activeSheet: MobileSheetId;
   onChangeSheet: (sheet: MobileSheetId) => void;
   trackingMode: TrackingMode;
@@ -137,7 +139,7 @@ interface MobileStudioChromeProps {
   onChangeParam: (id: ParamId, value: number) => void;
   onResetParams: () => void;
   manifest: RigManifest | null;
-  partStates: Record<string, { visible: boolean; opacity: number }>;
+  partStates: Record<string, { visible: boolean; opacity: number; offsetX?: number; offsetY?: number; scale?: number }>;
   onChangePartState: (id: string, patch: { visible?: boolean; opacity?: number }) => void;
   physicsConfig: PhysicsConfig;
   onChangePhysics: (patch: Partial<PhysicsConfig>) => void;
@@ -193,6 +195,8 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onSelectOutfit,
   onToggleProp,
   onToggleAllProps,
+  onChangePropTransform,
+  onResetPropTransform,
   activeSheet,
   onChangeSheet,
   trackingMode,
@@ -241,6 +245,8 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   const extras = useStudioExtras(locale);
   const [paramGroup, setParamGroup] = useState<ParamGroupId>('head');
   const [partFilter, setPartFilter] = useState<PartFilter>('all');
+  const [adjustPropsOpen, setAdjustPropsOpen] = useState(false);
+  const [selectedPropId, setSelectedPropId] = useState<string | null>(null);
   const [previewPartId, setPreviewPartId] = useState<string | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement | null>(null);
@@ -628,10 +634,6 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
         )}
       </div>
 
-      {!activeSheet && (
-        <WorkshopShelf placement="mobile" />
-      )}
-
       {/* 3. Quick Floating Mode Switcher Pill (visible when no bottom sheet is open) */}
       {!activeSheet && (
         <div
@@ -845,136 +847,288 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                   </div>
                 </div>
 
-                {/* Declarative Hairstyles */}
-                {hairstyles.length > 0 && (
-                  <div className="pt-2.5 border-t" style={{ borderColor: 'var(--hig-separator)' }}>
-                    <div className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)] mb-1.5">
-                      {locale === 'zh-CN' ? '发型' : locale === 'zh-TW' ? '髮型' : locale === 'ja' ? 'ヘアスタイル' : locale === 'ko' ? '헤어스타일' : 'Hairstyle'}
+                {/* Dedicated Wardrobe Card: Hairstyles, Outfits & Accessories/Props */}
+                {(hairstyles.length > 0 || outfits.length > 0 || characterProps.length > 0) && (
+                  <div
+                    className="rounded-[16px] p-2.5 flex flex-col gap-2.5"
+                    style={{
+                      background: 'var(--md-sys-color-surface-container-low)',
+                      border: '1px solid var(--md-sys-color-outline-variant)',
+                    }}
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <Shirt className="w-3.5 h-3.5 text-[var(--md-sys-color-primary)]" />
+                      <span className="text-[12px] font-semibold tracking-[-0.01em]">
+                        {extras.wardrobeTitle}
+                      </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {hairstyles.map((style) => {
-                        const active = style.showParts.length > 0 && style.showParts.every((id) => partStates[id]?.visible);
-                        return (
-                          <button
-                            key={style.id}
-                            type="button"
-                            onClick={() => onSelectHairstyle(style.id)}
-                            className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
-                            style={{
-                              background: active
-                                ? 'var(--md-sys-color-primary-container)'
-                                : 'var(--md-sys-color-surface-container)',
-                              color: active
-                                ? 'var(--md-sys-color-on-primary-container)'
-                                : 'var(--md-sys-color-on-surface)',
-                              border: active
-                                ? '1px solid var(--md-sys-color-primary)'
-                                : '1px solid var(--md-sys-color-outline-variant)',
-                            }}
-                          >
-                            {resolveHairstyleLabel(style, locale)}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
 
-                {/* Declarative Outfits */}
-                {outfits.length > 0 && (
-                  <div className="pt-2.5 border-t" style={{ borderColor: 'var(--hig-separator)' }}>
-                    <div className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)] mb-1.5">
-                      {locale === 'zh-CN' ? '服装' : locale === 'zh-TW' ? '服裝' : locale === 'ja' ? '衣装' : locale === 'ko' ? '의상' : 'Outfit'}
-                    </div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {outfits.map((outfit) => {
-                        const active = outfit.showParts.length > 0 && outfit.showParts.every((id) => partStates[id]?.visible);
-                        return (
-                          <button
-                            key={outfit.id}
-                            type="button"
-                            onClick={() => onSelectOutfit(outfit.id)}
-                            className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
-                            style={{
-                              background: active
-                                ? 'var(--md-sys-color-primary-container)'
-                                : 'var(--md-sys-color-surface-container)',
-                              color: active
-                                ? 'var(--md-sys-color-on-primary-container)'
-                                : 'var(--md-sys-color-on-surface)',
-                              border: active
-                                ? '1px solid var(--md-sys-color-primary)'
-                                : '1px solid var(--md-sys-color-outline-variant)',
-                            }}
-                          >
-                            {resolveHairstyleLabel(outfit, locale)}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {characterProps.length > 0 && (() => {
-                  const activeCount = characterProps.filter((p) => partStates[p.id]?.visible).length;
-                  const allOn = activeCount === characterProps.length;
-                  return (
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
-                          {extras.propsTitle}
-                          {activeCount > 0 ? ` (${activeCount}/${characterProps.length})` : ''}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onToggleAllProps(!allOn)}
-                          className="md3-interactive px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold cursor-pointer"
-                          style={{
-                            background: allOn
-                              ? 'var(--md-sys-color-secondary-container)'
-                              : 'var(--md-sys-color-primary-container)',
-                            color: allOn
-                              ? 'var(--md-sys-color-on-secondary-container)'
-                              : 'var(--md-sys-color-on-primary-container)',
-                          }}
-                        >
-                          {allOn ? extras.propsAllOff : extras.propsAllOn}
-                        </button>
+                    {/* Declarative Hairstyles */}
+                    {hairstyles.length > 0 && (
+                      <div className="flex flex-col gap-1.5">
+                        <div className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
+                          {locale === 'zh-CN' ? '发型' : locale === 'zh-TW' ? '髮型' : locale === 'ja' ? 'ヘアスタイル' : locale === 'ko' ? '헤어스타일' : 'Hairstyle'}
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {hairstyles.map((style) => {
+                            const active = style.showParts.length > 0 && style.showParts.every((id) => partStates[id]?.visible);
+                            return (
+                              <button
+                                key={style.id}
+                                type="button"
+                                onClick={() => onSelectHairstyle(style.id)}
+                                className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
+                                style={{
+                                  background: active
+                                    ? 'var(--md-sys-color-primary-container)'
+                                    : 'var(--md-sys-color-surface-container)',
+                                  color: active
+                                    ? 'var(--md-sys-color-on-primary-container)'
+                                    : 'var(--md-sys-color-on-surface)',
+                                  border: active
+                                    ? '1px solid var(--md-sys-color-primary)'
+                                    : '1px solid var(--md-sys-color-outline-variant)',
+                                }}
+                              >
+                                {resolveHairstyleLabel(style, locale)}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {characterProps.map((prop) => {
-                          const active = !!partStates[prop.id]?.visible;
-                          const label = resolvePropLabel(prop, locale);
-                          return (
-                            <button
-                              key={prop.id}
-                              type="button"
-                              aria-pressed={active}
-                              onClick={() => onToggleProp(prop.id)}
-                              className="md3-interactive h-9 px-2.5 rounded-[11px] text-[11.5px] font-medium cursor-pointer flex items-center gap-1.5 truncate"
+                    )}
+
+                    {/* Declarative Outfits */}
+                    {outfits.length > 0 && (
+                      <div
+                        className={hairstyles.length > 0 ? 'pt-2 border-t flex flex-col gap-1.5' : 'flex flex-col gap-1.5'}
+                        style={hairstyles.length > 0 ? { borderColor: 'var(--hig-separator)' } : undefined}
+                      >
+                        <div className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
+                          {locale === 'zh-CN' ? '服装' : locale === 'zh-TW' ? '服裝' : locale === 'ja' ? '衣装' : locale === 'ko' ? '의상' : 'Outfit'}
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {outfits.map((outfit) => {
+                            const active = outfit.showParts.length > 0 && outfit.showParts.every((id) => partStates[id]?.visible);
+                            return (
+                              <button
+                                key={outfit.id}
+                                type="button"
+                                onClick={() => onSelectOutfit(outfit.id)}
+                                className="md3-interactive h-9 px-2.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
+                                style={{
+                                  background: active
+                                    ? 'var(--md-sys-color-primary-container)'
+                                    : 'var(--md-sys-color-surface-container)',
+                                  color: active
+                                    ? 'var(--md-sys-color-on-primary-container)'
+                                    : 'var(--md-sys-color-on-surface)',
+                                  border: active
+                                    ? '1px solid var(--md-sys-color-primary)'
+                                    : '1px solid var(--md-sys-color-outline-variant)',
+                                }}
+                              >
+                                {resolveHairstyleLabel(outfit, locale)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {characterProps.length > 0 && (() => {
+                      const activeProps = characterProps.filter((p) => partStates[p.id]?.visible);
+                      const activeCount = activeProps.length;
+                      const allOn = activeCount === characterProps.length;
+                      const hasAbove = hairstyles.length > 0 || outfits.length > 0;
+                      const targetProp =
+                        activeProps.find((p) => p.id === selectedPropId) ?? activeProps[0] ?? null;
+                      const targetState = targetProp ? partStates[targetProp.id] : undefined;
+                      const curOffX = targetState?.offsetX ?? 0;
+                      const curOffY = targetState?.offsetY ?? 0;
+                      const curScale = targetState?.scale ?? 1;
+                      const hasCustomTransform =
+                        curOffX !== 0 || curOffY !== 0 || Math.abs(curScale - 1) > 0.001;
+                      return (
+                        <div
+                          className={hasAbove ? 'pt-2 border-t flex flex-col gap-1.5' : 'flex flex-col gap-1.5'}
+                          style={hasAbove ? { borderColor: 'var(--hig-separator)' } : undefined}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
+                              {extras.propsTitle}
+                              {activeCount > 0 ? ` (${activeCount}/${characterProps.length})` : ''}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              {onChangePropTransform && activeCount > 0 && (
+                                <button
+                                  type="button"
+                                  aria-pressed={adjustPropsOpen}
+                                  onClick={() => setAdjustPropsOpen((v) => !v)}
+                                  title={extras.adjustAccessory}
+                                  className="md3-interactive w-7 h-6 rounded-full flex items-center justify-center cursor-pointer"
+                                  style={{
+                                    background: adjustPropsOpen
+                                      ? 'var(--md-sys-color-primary-container)'
+                                      : 'var(--md-sys-color-surface-container)',
+                                    color: adjustPropsOpen
+                                      ? 'var(--md-sys-color-on-primary-container)'
+                                      : 'var(--md-sys-color-on-surface-variant)',
+                                    border: adjustPropsOpen
+                                      ? '1px solid var(--md-sys-color-primary)'
+                                      : '1px solid var(--md-sys-color-outline-variant)',
+                                  }}
+                                >
+                                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => onToggleAllProps(!allOn)}
+                                className="md3-interactive px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold cursor-pointer"
+                                style={{
+                                  background: allOn
+                                    ? 'var(--md-sys-color-secondary-container)'
+                                    : 'var(--md-sys-color-primary-container)',
+                                  color: allOn
+                                    ? 'var(--md-sys-color-on-secondary-container)'
+                                    : 'var(--md-sys-color-on-primary-container)',
+                                }}
+                              >
+                                {allOn ? extras.propsAllOff : extras.propsAllOn}
+                              </button>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {characterProps.map((prop) => {
+                              const active = !!partStates[prop.id]?.visible;
+                              const label = resolvePropLabel(prop, locale);
+                              return (
+                                <button
+                                  key={prop.id}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => {
+                                    if (!active) setSelectedPropId(prop.id);
+                                    onToggleProp(prop.id);
+                                  }}
+                                  className="md3-interactive h-9 px-2.5 rounded-[11px] text-[11.5px] font-medium cursor-pointer flex items-center gap-1.5 truncate"
+                                  style={{
+                                    background: active
+                                      ? 'var(--md-sys-color-tertiary-container)'
+                                      : 'var(--md-sys-color-surface-container)',
+                                    color: active
+                                      ? 'var(--md-sys-color-on-tertiary-container)'
+                                      : 'var(--md-sys-color-on-surface)',
+                                    border: active
+                                      ? '1px solid var(--md-sys-color-tertiary)'
+                                      : '1px solid var(--md-sys-color-outline-variant)',
+                                  }}
+                                >
+                                  <span className="text-[13px] leading-none shrink-0" aria-hidden="true">
+                                    {prop.icon}
+                                  </span>
+                                  <span className="truncate">{label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {adjustPropsOpen && targetProp && onChangePropTransform && (
+                            <div
+                              className="mt-1 p-2.5 rounded-[12px] flex flex-col gap-2"
                               style={{
-                                background: active
-                                  ? 'var(--md-sys-color-tertiary-container)'
-                                  : 'var(--md-sys-color-surface-container)',
-                                color: active
-                                  ? 'var(--md-sys-color-on-tertiary-container)'
-                                  : 'var(--md-sys-color-on-surface)',
-                                border: active
-                                  ? '1px solid var(--md-sys-color-tertiary)'
-                                  : '1px solid var(--md-sys-color-outline-variant)',
+                                background: 'var(--md-sys-color-surface-container)',
+                                border: '1px solid var(--md-sys-color-outline-variant)',
                               }}
                             >
-                              <span className="text-[13px] leading-none shrink-0" aria-hidden="true">
-                                {prop.icon}
-                              </span>
-                              <span className="truncate">{label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })()}
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)]">
+                                  {extras.adjustAccessory}
+                                </span>
+                                {onResetPropTransform && hasCustomTransform && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onResetPropTransform(targetProp.id)}
+                                    className="md3-interactive px-2 py-0.5 rounded-full text-[10.5px] font-medium flex items-center gap-1 cursor-pointer"
+                                    style={{
+                                      color: 'var(--md-sys-color-primary)',
+                                      background: 'var(--md-sys-color-primary-container)',
+                                    }}
+                                  >
+                                    <RotateCcw className="w-3 h-3" />
+                                    {extras.resetPosition}
+                                  </button>
+                                )}
+                              </div>
+
+                              {activeProps.length > 1 && (
+                                <div className="flex flex-wrap gap-1">
+                                  {activeProps.map((ap) => {
+                                    const isSel = ap.id === targetProp.id;
+                                    return (
+                                      <button
+                                        key={ap.id}
+                                        type="button"
+                                        onClick={() => setSelectedPropId(ap.id)}
+                                        className="md3-interactive px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer flex items-center gap-1"
+                                        style={{
+                                          background: isSel
+                                            ? 'var(--md-sys-color-primary-container)'
+                                            : 'var(--md-sys-color-surface-container-low)',
+                                          color: isSel
+                                            ? 'var(--md-sys-color-on-primary-container)'
+                                            : 'var(--md-sys-color-on-surface-variant)',
+                                          border: isSel
+                                            ? '1px solid var(--md-sys-color-primary)'
+                                            : '1px solid var(--md-sys-color-outline-variant)',
+                                        }}
+                                      >
+                                        <span>{ap.icon}</span>
+                                        <span>{resolvePropLabel(ap, locale)}</span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              )}
+
+                              <StudioSlider
+                                label={extras.offsetX}
+                                value={curOffX}
+                                min={-60}
+                                max={60}
+                                step={1}
+                                defaultValue={0}
+                                unit="px"
+                                onChange={(v) => onChangePropTransform(targetProp.id, { offsetX: v })}
+                              />
+                              <StudioSlider
+                                label={extras.offsetY}
+                                value={curOffY}
+                                min={-60}
+                                max={60}
+                                step={1}
+                                defaultValue={0}
+                                unit="px"
+                                onChange={(v) => onChangePropTransform(targetProp.id, { offsetY: v })}
+                              />
+                              <StudioSlider
+                                label={extras.scaleLabel}
+                                value={curScale}
+                                min={0.6}
+                                max={1.5}
+                                step={0.02}
+                                defaultValue={1}
+                                unit="x"
+                                onChange={(v) => onChangePropTransform(targetProp.id, { scale: v })}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+                  </div>
+                )}
               </div>
             )}
 
