@@ -142,6 +142,7 @@ interface MobileStudioChromeProps {
   onResetParts: () => void;
   onTogglePartGroup: (label: string, partIds: string[], visible: boolean) => void;
   onResetPhysics: () => void;
+  onTestBustBounce?: () => void;
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -243,6 +244,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onResetParts,
   onTogglePartGroup,
   onResetPhysics,
+  onTestBustBounce,
   canUndo,
   canRedo,
   onUndo,
@@ -1263,6 +1265,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 physicsConfig={physicsConfig}
                 onChangePhysics={onChangePhysics}
                 onResetPhysics={onResetPhysics}
+                onTestBustBounce={onTestBustBounce}
               />
             )}
           </div>

@@ -49,6 +49,7 @@ interface InspectorPanelProps {
   physicsConfig: PhysicsConfig;
   onChangePhysics: (patch: Partial<PhysicsConfig>) => void;
   onResetPhysics: () => void;
+  onTestBustBounce?: () => void;
   onExportRigJson: () => void;
   onExportCubism: () => void;
   cubismExportBusy: boolean;
@@ -104,6 +105,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
     physicsConfig,
     onChangePhysics,
     onResetPhysics,
+    onTestBustBounce,
     onExportRigJson,
     onExportCubism,
     cubismExportBusy,
@@ -312,6 +314,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
                 physicsConfig={physicsConfig}
                 onChangePhysics={onChangePhysics}
                 onResetPhysics={onResetPhysics}
+                onTestBustBounce={onTestBustBounce}
               />
             )}
 

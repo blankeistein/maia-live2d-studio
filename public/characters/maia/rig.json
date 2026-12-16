@@ -27,18 +27,18 @@
   },
   "bust": {
     "left": [
-      460,
-      368
+      462,
+      380
     ],
     "right": [
-      392,
-      368
+      391,
+      380
     ],
     "radius": [
-      40,
-      34
+      46,
+      48
     ],
-    "amount": 0.7
+    "amount": 1.25
   },
   "canvasWidth": 864,
   "canvasHeight": 1152,
@@ -1036,7 +1036,7 @@
       "src": "./characters/maia/parts/eye_R_closed.png",
       "bounds": {
         "x": 376,
-        "y": 191,
+        "y": 193,
         "w": 39,
         "h": 15
       },
@@ -1058,7 +1058,7 @@
       "src": "./characters/maia/parts/eye_L_closed.png",
       "bounds": {
         "x": 438,
-        "y": 191,
+        "y": 193,
         "w": 39,
         "h": 15
       },

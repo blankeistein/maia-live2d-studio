@@ -18,7 +18,7 @@
       "alpha": 0.14,
       "offsetY": 6.5
     },
-    "lashBend": true,
+    "lashBend": false,
     "mouthLine": true,
     "eyeGaze": {
       "irisX": 4.8,

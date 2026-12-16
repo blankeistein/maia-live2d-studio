@@ -413,10 +413,11 @@ interface PhysicsEditorProps {
   physicsConfig: PhysicsConfig;
   onChangePhysics: (patch: Partial<PhysicsConfig>) => void;
   onResetPhysics: () => void;
+  onTestBustBounce?: () => void;
 }
 
 export const PhysicsEditor: React.FC<PhysicsEditorProps> = React.memo(
-  ({ capabilities, physicsConfig, onChangePhysics, onResetPhysics }) => {
+  ({ capabilities, physicsConfig, onChangePhysics, onResetPhysics, onTestBustBounce }) => {
     const { locale, t } = useI18n();
     const extras = useStudioExtras(locale);
     const physicsToggles = useMemo(
@@ -556,28 +557,79 @@ export const PhysicsEditor: React.FC<PhysicsEditorProps> = React.memo(
             defaultValue={1.1}
             onChange={(v) => onChangePhysics({ earBounce: v })}
           />
-          {capabilities.bust && (
-            <>
-              <StudioSlider
-                label={t.bustIntensity}
-                value={physicsConfig.bustIntensity}
-                min={0}
-                max={2.0}
-                step={0.05}
-                defaultValue={1.0}
-                onChange={(v) => onChangePhysics({ bustIntensity: v })}
-              />
-              <StudioSlider
-                label={t.bustSoftness}
-                value={physicsConfig.bustSoftness}
-                min={0.5}
-                max={1.8}
-                step={0.05}
-                defaultValue={1.0}
-                onChange={(v) => onChangePhysics({ bustSoftness: v })}
-              />
-            </>
-          )}
+          {capabilities.bust && (() => {
+            const isNatural =
+              Math.abs(physicsConfig.bustIntensity - 1.0) < 0.08 &&
+              Math.abs(physicsConfig.bustSoftness - 1.1) < 0.08;
+            const isExtra =
+              Math.abs(physicsConfig.bustIntensity - 1.75) < 0.08 &&
+              Math.abs(physicsConfig.bustSoftness - 1.55) < 0.08;
+            const pillStyle = (active: boolean): React.CSSProperties => ({
+              background: active
+                ? 'var(--md-sys-color-primary-container)'
+                : 'var(--md-sys-color-surface-container-low)',
+              color: active
+                ? 'var(--md-sys-color-on-primary-container)'
+                : 'var(--md-sys-color-on-surface-variant)',
+              border: `1px solid ${
+                active ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-outline-variant)'
+              }`,
+            });
+            return (
+              <>
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => onChangePhysics({ bustIntensity: 1.0, bustSoftness: 1.1 })}
+                    className="rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer"
+                    style={pillStyle(isNatural)}
+                  >
+                    {t.bustPresetNatural}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChangePhysics({ bustIntensity: 1.75, bustSoftness: 1.55 })}
+                    className="rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer"
+                    style={pillStyle(isExtra)}
+                  >
+                    {t.bustPresetExtra}
+                  </button>
+                  {onTestBustBounce && (
+                    <button
+                      type="button"
+                      onClick={onTestBustBounce}
+                      className="rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ml-auto cursor-pointer"
+                      style={{
+                        background: 'var(--md-sys-color-surface-container-low)',
+                        color: 'var(--md-sys-color-on-surface)',
+                        border: '1px solid var(--md-sys-color-outline-variant)',
+                      }}
+                    >
+                      {t.bustTestBounce}
+                    </button>
+                  )}
+                </div>
+                <StudioSlider
+                  label={t.bustIntensity}
+                  value={physicsConfig.bustIntensity}
+                  min={0}
+                  max={2.5}
+                  step={0.05}
+                  defaultValue={1.0}
+                  onChange={(v) => onChangePhysics({ bustIntensity: v })}
+                />
+                <StudioSlider
+                  label={t.bustSoftness}
+                  value={physicsConfig.bustSoftness}
+                  min={0.5}
+                  max={2.0}
+                  step={0.05}
+                  defaultValue={1.1}
+                  onChange={(v) => onChangePhysics({ bustSoftness: v })}
+                />
+              </>
+            );
+          })()}
           <StudioSlider
             label={t.breathSpeed}
             value={physicsConfig.breathSpeed}

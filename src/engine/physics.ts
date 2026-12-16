@@ -78,6 +78,11 @@ export class Live2DPhysicsEngine {
   private bustVX = 0;
   private bustY = 0;
   private bustVY = 0;
+  private bustPullActive = false;
+  private bustPullX = 0;
+  private bustPullY = 0;
+  private bustPendingImpX = 0;
+  private bustPendingImpY = 0;
   private prevBodyY = 0;
   private prevBreath = 0.5;
 
@@ -116,9 +121,42 @@ export class Live2DPhysicsEngine {
     this.bustVX = 0;
     this.bustY = 0;
     this.bustVY = 0;
+    this.bustPullActive = false;
+    this.bustPullX = 0;
+    this.bustPullY = 0;
+    this.bustPendingImpX = 0;
+    this.bustPendingImpY = 0;
     this.prevInitialized = false;
     this.blinkPhase = -1;
     this.blinkTimer = 2.2;
+  }
+
+  /** Inject an instantaneous bounded bounce kick (used by tap-on-chest or Test Bounce button). */
+  public nudgeBust(impulseX: number, impulseY: number): void {
+    const ix = Number.isFinite(impulseX) ? Math.max(-18, Math.min(18, impulseX)) : 0;
+    const iy = Number.isFinite(impulseY) ? Math.max(-22, Math.min(22, impulseY)) : 0;
+    this.bustPendingImpX = Math.max(-22, Math.min(22, this.bustPendingImpX + ix));
+    this.bustPendingImpY = Math.max(-26, Math.min(26, this.bustPendingImpY + iy));
+  }
+
+  /** Hold an elastic drag pull on the bust spring (normalized offsets in [-1.25, 1.25]). */
+  public setBustPull(dx: number, dy: number): void {
+    this.bustPullActive = true;
+    this.bustPullX = Number.isFinite(dx) ? Math.max(-1.25, Math.min(1.25, dx)) : 0;
+    this.bustPullY = Number.isFinite(dy) ? Math.max(-1.25, Math.min(1.25, dy)) : 0;
+  }
+
+  /** Release an active bust drag pull, launching a natural damped recoil oscillation. */
+  public releaseBustPull(releaseVx = 0, releaseVy = 0): void {
+    if (!this.bustPullActive) return;
+    const px = this.bustPullX;
+    const py = this.bustPullY;
+    this.bustPullActive = false;
+    this.bustPullX = 0;
+    this.bustPullY = 0;
+    const rvx = Number.isFinite(releaseVx) ? Math.max(-10, Math.min(10, releaseVx)) : 0;
+    const rvy = Number.isFinite(releaseVy) ? Math.max(-10, Math.min(10, releaseVy)) : 0;
+    this.nudgeBust(-px * 4.5 + rvx, -py * 5.2 + rvy);
   }
 
   public update(
@@ -360,10 +398,13 @@ export class Live2DPhysicsEngine {
       );
       out.ParamTailSway = Math.max(-1.2, Math.min(1.2, this.stageScratch[2]));
 
-      this.stepBust(dt, out, config, vx, vy, vbx, vbz, vpx, vpy, vpz, extGravX, extGravY, extImpX, extImpY);
+      this.stepBust(dt, out, config, vx, vy, vz, vbx, vbz, vpx, vpy, vpz, extGravX, extGravY, extImpX, extImpY);
     } else {
       // Drop the spring state too, so re-enabling starts from rest instead of a frozen jolt.
       this.bustX = this.bustVX = this.bustY = this.bustVY = 0;
+      this.bustPullActive = false;
+      this.bustPullX = this.bustPullY = 0;
+      this.bustPendingImpX = this.bustPendingImpY = 0;
       out.ParamBustX = 0;
       out.ParamBustY = 0;
     }
@@ -399,6 +440,7 @@ export class Live2DPhysicsEngine {
     config: PhysicsConfig,
     vx: number,
     vy: number,
+    vz: number,
     vbx: number,
     vbz: number,
     vpx = 0,
@@ -412,6 +454,7 @@ export class Live2DPhysicsEngine {
     const intensity = Number.isFinite(config.bustIntensity) ? Math.max(0, config.bustIntensity) : 1;
     if (intensity <= 0.0001) {
       this.bustX = this.bustVX = this.bustY = this.bustVY = 0;
+      this.bustPendingImpX = this.bustPendingImpY = 0;
       out.ParamBustX = 0;
       out.ParamBustY = 0;
       return;
@@ -422,43 +465,70 @@ export class Live2DPhysicsEngine {
     const vby = (out.ParamBodyAngleY - this.prevBodyY) / dt;
     const vBreath = (out.ParamBreath - this.prevBreath) / dt;
 
-    const kY = 150 / (soft * soft);
-    const kX = 118 / (soft * soft);
-    const c = 5.2 / soft;
+    if (this.bustPendingImpX !== 0 || this.bustPendingImpY !== 0) {
+      this.bustVX += this.bustPendingImpX;
+      this.bustVY += this.bustPendingImpY;
+      this.bustPendingImpX = 0;
+      this.bustPendingImpY = 0;
+    }
 
-    // Chest rises with BodyAngleY / BodyPosY / inhale → tissue lags downward (+Y).
-    let fy = vby * 2.7 + vBreath * 13 + vy * 0.3 + vpy * 18 + vpz * 11 + extImpY * 22;
-    // Chest swings toward +X with BodyAngleX / BodyPosX / +roll → tissue lags toward −X.
-    let fx = -vbx * 1.45 - vbz * 1.8 - vx * 0.25 - vpx * 16 - extImpX * 18;
+    const kY = 165 / (soft * soft);
+    const kX = 122 / (soft * soft);
+    const c = 3.6 / soft;
+
+    // Chest rises with BodyAngleY / BodyPosY / inhale / head pitch → tissue lags downward (+Y).
+    let fy =
+      vby * 3.4 +
+      vBreath * 20 +
+      vy * 0.75 +
+      Math.abs(vz) * 0.35 +
+      vpy * 22 +
+      vpz * 14 +
+      extImpY * 26;
+    // Chest swings toward +X with BodyAngleX / BodyPosX / +roll / head yaw → tissue lags toward −X.
+    let fx =
+      -vbx * 1.9 -
+      vbz * 2.3 -
+      vx * 0.55 -
+      vz * 0.45 -
+      vpx * 19 -
+      extImpX * 22;
+    // Subtle cross-axis bob: sudden sideways turn also excites a gentle vertical bounce.
+    fy += Math.min(kY * 0.32, Math.abs(fx) * 0.14);
     // Clamp tracker spikes so a single noisy frame can't fling the mesh.
-    const fyMax = kY * 1.4;
-    const fxMax = kX * 1.4;
+    const fyMax = kY * 1.45;
+    const fxMax = kX * 1.45;
     fy = fy > fyMax ? fyMax : fy < -fyMax ? -fyMax : fy;
     fx = fx > fxMax ? fxMax : fx < -fxMax ? -fxMax : fx;
 
     // Static gravity sag in the rolled body frame (local gravity gains a +X component).
-    const targetX = (out.ParamBodyAngleZ / 12) * 0.22 + extGravX * 0.26;
-    const targetY = extGravY * 0.16;
+    const targetX = this.bustPullActive
+      ? this.bustPullX
+      : (out.ParamBodyAngleZ / 12) * 0.22 + extGravX * 0.26;
+    const targetY = this.bustPullActive ? this.bustPullY : extGravY * 0.16;
 
     const steps = dt > 0.025 ? 2 : 1;
     const h = dt / steps;
-    const decay = Math.exp(-c * h);
+    const activeKY = this.bustPullActive ? 260 : kY;
+    const activeKX = this.bustPullActive ? 260 : kX;
+    const activeC = this.bustPullActive ? 22 : c;
+    const decay = Math.exp(-activeC * h);
     for (let i = 0; i < steps; i++) {
-      this.bustVY += (fy + (targetY - this.bustY) * kY) * h;
+      this.bustVY += ((this.bustPullActive ? 0 : fy) + (targetY - this.bustY) * activeKY) * h;
       this.bustVY *= decay;
       this.bustY += this.bustVY * h;
-      this.bustVX += (fx + (targetX - this.bustX) * kX) * h;
+      this.bustVX += ((this.bustPullActive ? 0 : fx) + (targetX - this.bustX) * activeKX) * h;
       this.bustVX *= decay;
       this.bustX += this.bustVX * h;
     }
-    const lim = 1.6;
-    if (this.bustY > lim) { this.bustY = lim; this.bustVY *= -0.3; }
-    else if (this.bustY < -lim) { this.bustY = -lim; this.bustVY *= -0.3; }
-    if (this.bustX > lim) { this.bustX = lim; this.bustVX *= -0.3; }
-    else if (this.bustX < -lim) { this.bustX = -lim; this.bustVX *= -0.3; }
+    const lim = 1.65;
+    if (this.bustY > lim) { this.bustY = lim; this.bustVY *= -0.35; }
+    else if (this.bustY < -lim) { this.bustY = -lim; this.bustVY *= -0.35; }
+    if (this.bustX > lim) { this.bustX = lim; this.bustVX *= -0.35; }
+    else if (this.bustX < -lim) { this.bustX = -lim; this.bustVX *= -0.35; }
 
-    // Pendulum arc: a sideways swing also lifts the tissue a little.
-    const yArc = this.bustY - 0.12 * this.bustX * this.bustX;
+    // Pendulum arc: a sideways swing also lifts the tissue slightly.
+    const yArc = this.bustY - 0.14 * this.bustX * this.bustX;
     out.ParamBustX = Math.tanh(this.bustX * intensity);
     out.ParamBustY = Math.tanh(yArc * intensity);
   }

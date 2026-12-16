@@ -243,6 +243,9 @@ export interface TranslationDict {
   earBounce: string;
   bustIntensity: string;
   bustSoftness: string;
+  bustPresetNatural: string;
+  bustPresetExtra: string;
+  bustTestBounce: string;
   breathSpeed: string;
   blinkInterval: string;
   maskBadge: string;
@@ -623,6 +626,9 @@ const ZH_CN: TranslationDict = {
   earBounce: '头饰弹性',
   bustIntensity: '乳摇强度',
   bustSoftness: '乳摇柔软度',
+  bustPresetNatural: '自然',
+  bustPresetExtra: '超弹',
+  bustTestBounce: '弹一下',
   breathSpeed: '呼吸速率',
   blinkInterval: '眨眼间隔',
   maskBadge: '蒙版',
@@ -1065,6 +1071,9 @@ const ZH_TW: TranslationDict = {
   earBounce: '頭飾彈性',
   bustIntensity: '乳搖強度',
   bustSoftness: '乳搖柔軟度',
+  bustPresetNatural: '自然',
+  bustPresetExtra: '超彈',
+  bustTestBounce: '彈一下',
   breathSpeed: '呼吸速率',
   blinkInterval: '眨眼間隔',
   maskBadge: '遮罩',
@@ -1507,6 +1516,9 @@ const EN: TranslationDict = {
   earBounce: 'Acc Bounce',
   bustIntensity: 'Bust Physics',
   bustSoftness: 'Bust Softness',
+  bustPresetNatural: 'Natural',
+  bustPresetExtra: 'Extra Bouncy',
+  bustTestBounce: 'Test Bounce',
   breathSpeed: 'Breath Rate',
   blinkInterval: 'Blink Interval',
   maskBadge: 'Mask',
@@ -1949,6 +1961,9 @@ const JA: TranslationDict = {
   earBounce: '装飾の弾み',
   bustIntensity: '胸揺れの強さ',
   bustSoftness: '胸揺れの柔らかさ',
+  bustPresetNatural: 'ナチュラル',
+  bustPresetExtra: 'ぷるん',
+  bustTestBounce: '揺らす',
   breathSpeed: '呼吸速度',
   blinkInterval: 'まばたき間隔',
   maskBadge: 'マスク',
@@ -2391,6 +2406,9 @@ const KO: TranslationDict = {
   earBounce: '장식 탄성',
   bustIntensity: '가슴 흔들림 강도',
   bustSoftness: '가슴 흔들림 부드러움',
+  bustPresetNatural: '내추럴',
+  bustPresetExtra: '탄력 UP',
+  bustTestBounce: '흔들기',
   breathSpeed: '호흡 속도',
   blinkInterval: '깜박임 간격',
   maskBadge: '마스크',

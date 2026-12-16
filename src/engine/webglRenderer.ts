@@ -2354,8 +2354,10 @@ export class Live2DWebGLRenderer {
       const t = tRaw <= 0 ? 0 : tRaw >= 1 ? 1 : tRaw;
       const hang = 0.35 + 0.65 * t * t * (3 - 2 * t);
       const wh = w * hang;
-      sdx += this.fBustDX * wh - lx * this.fBustRx * this.fBustSquash * 0.5 * wh;
-      sdy += this.fBustDY * wh + ly * this.fBustRy * this.fBustSquash * wh;
+      // Subtle twin-volume asymmetry during lateral sway so L/R feel organically independent.
+      const sideDip = (side === 0 ? 1 : -1) * this.fBustDX * 0.14;
+      sdx += this.fBustDX * wh - lx * this.fBustRx * this.fBustSquash * 0.55 * wh;
+      sdy += (this.fBustDY + sideDip) * wh + ly * this.fBustRy * this.fBustSquash * wh;
       wsum += w;
     }
     if (wsum > 1) {
@@ -2985,9 +2987,9 @@ export class Live2DWebGLRenderer {
       this.fBustRy = bust.radius[1];
       this.fBustInvRx = 1 / bust.radius[0];
       this.fBustInvRy = 1 / bust.radius[1];
-      this.fBustDX = bustX * bust.radius[0] * 0.2 * amt;
-      this.fBustDY = bustY * bust.radius[1] * 0.26 * amt;
-      this.fBustSquash = bustY * 0.09 * amt;
+      this.fBustDX = bustX * bust.radius[0] * 0.23 * amt;
+      this.fBustDY = bustY * bust.radius[1] * 0.30 * amt;
+      this.fBustSquash = bustY * 0.14 * amt;
     } else {
       this.fBustActive = false;
     }
@@ -4973,6 +4975,58 @@ export class Live2DWebGLRenderer {
       radiusX: Math.max(160, Math.min(geom.rectWidth * 0.34, geom.modelWpx * 0.55)),
       radiusY: Math.max(140, Math.min(geom.rectHeight * 0.32, geom.modelHpx * 0.35)),
     };
+  }
+
+  /**
+   * Hit-test a client pointer against the active rig's live bust ellipses (accounting for zoom,
+   * pan, aspect fit, and current 6DoF body offset). Returns screen-space radius for drag scaling.
+   */
+  public hitTestBust(
+    clientX: number,
+    clientY: number
+  ): { hit: boolean; side: -1 | 1; radiusClientX: number; radiusClientY: number } | null {
+    const m = this.manifest;
+    if (!m || !m.bust || m.bust.amount <= 0 || this.disposed) return null;
+    const r = this.getCachedClientRect();
+    if (!r) return null;
+    const modelAspect = m.canvasWidth / m.canvasHeight;
+    const viewAspect = r.width / r.height;
+    const sx = viewAspect > modelAspect ? modelAspect / viewAspect : 1;
+    const sy = viewAspect > modelAspect ? 1 : viewAspect / modelAspect;
+    const zoom = Number.isFinite(this.cachedZoom) ? this.cachedZoom : 1;
+    const panX = Number.isFinite(this.cachedPanX) ? this.cachedPanX : 0;
+    const panY = Number.isFinite(this.cachedPanY) ? this.cachedPanY : 0;
+    const scaleX = sx * zoom;
+    const scaleY = sy * zoom;
+    if (scaleX <= 1e-4 || scaleY <= 1e-4) return null;
+
+    const clipX = ((clientX - r.left) / r.width) * 2 - 1;
+    const clipY = 1 - ((clientY - r.top) / r.height) * 2;
+    const normX = (clipX - panX) / scaleX;
+    const normY = (clipY - panY) / scaleY;
+    const modelX = (normX + 1) * 0.5 * m.canvasWidth;
+    const modelY = (1 - normY) * 0.5 * m.canvasHeight;
+
+    const b = m.bust;
+    const hitRx = b.radius[0] * 1.15;
+    const hitRy = b.radius[1] * 1.15;
+    const radiusClientX = Math.max(18, (b.radius[0] / m.canvasWidth) * scaleX * r.width);
+    const radiusClientY = Math.max(18, (b.radius[1] / m.canvasHeight) * scaleY * r.height);
+
+    // Transform rest bust centers through current body kinematics so hit-test tracks Body Pos/Angle
+    this.evalBodyPointInPlace(b.left[0], b.left[1], 1.0, true);
+    const lx = this.tmpX;
+    const ly = this.tmpY;
+    this.evalBodyPointInPlace(b.right[0], b.right[1], 1.0, true);
+    const rx = this.tmpX;
+    const ry = this.tmpY;
+
+    const dl = ((modelX - lx) / hitRx) ** 2 + ((modelY - ly) / hitRy) ** 2;
+    const dr = ((modelX - rx) / hitRx) ** 2 + ((modelY - ry) / hitRy) ** 2;
+    if (dl <= 1 || dr <= 1) {
+      return { hit: true, side: dl <= dr ? 1 : -1, radiusClientX, radiusClientY };
+    }
+    return { hit: false, side: modelX >= (lx + rx) * 0.5 ? 1 : -1, radiusClientX, radiusClientY };
   }
 
   public captureSnapshot(): string {

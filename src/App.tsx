@@ -295,7 +295,7 @@ const DEFAULT_PHYSICS_CONFIG: PhysicsConfig = {
   clothIntensity: 1.15,
   earBounce: 1.1,
   bustIntensity: 1.0,
-  bustSoftness: 1.0,
+  bustSoftness: 1.1,
   breathEnabled: true,
   breathSpeed: 1.0,
   breathAmp: 1.0,
@@ -980,6 +980,33 @@ export function App() {
   const cursorEyeSmoothRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const isDraggingRef = useRef(false);
   const dragStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
+  const bustDragRef = useRef<{
+    active: boolean;
+    moved: boolean;
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastY: number;
+    lastT: number;
+    vx: number;
+    vy: number;
+    side: -1 | 1;
+    radX: number;
+    radY: number;
+  }>({
+    active: false,
+    moved: false,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    lastT: 0,
+    vx: 0,
+    vy: 0,
+    side: 1,
+    radX: 48,
+    radY: 48,
+  });
   const touchGestureRef = useRef<{
     mode: 'none' | 'single' | 'pinch';
     startX: number;
@@ -3193,6 +3220,16 @@ export function App() {
     showToast(extras.toastPhysicsReset, { canUndo: true });
   }, [extras.resetPhysics, extras.toastPhysicsReset, physicsRef, pushHistory, showToast]);
 
+  const handleTestBustBounce = useCallback(() => {
+    const cfg = physicsConfigRef.current;
+    if (!cfg.enabled) {
+      setPhysicsConfig((prev) => ({ ...prev, enabled: true }));
+    } else if (cfg.bustIntensity <= 0.05) {
+      setPhysicsConfig((prev) => ({ ...prev, bustIntensity: 1.0 }));
+    }
+    physicsRef.current.nudgeBust(3.6, 14.5);
+  }, []);
+
   const handleChangeTrackingSource = useCallback(
     (src: TrackingSource) => {
       trackingSourceRef.current = src;
@@ -5039,9 +5076,31 @@ export function App() {
     return () => stage.removeEventListener('wheel', onWheel);
   }, []);
 
-  // Desktop drag pan (guarded strictly to canvas clicks so HUD buttons inside <main> never start drags)
+  // Desktop drag pan + interactive bust tap/drag bounce (guarded strictly to canvas clicks)
   const handleStageMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0 || e.target !== canvasRef.current) return;
+    const cfg = physicsConfigRef.current;
+    if (cfg.enabled && cfg.bustIntensity > 0.01) {
+      const hit = rendererRef.current?.hitTestBust(e.clientX, e.clientY);
+      if (hit?.hit) {
+        const now = performance.now();
+        bustDragRef.current = {
+          active: true,
+          moved: false,
+          startX: e.clientX,
+          startY: e.clientY,
+          lastX: e.clientX,
+          lastY: e.clientY,
+          lastT: now,
+          vx: 0,
+          vy: 0,
+          side: hit.side,
+          radX: hit.radiusClientX,
+          radY: hit.radiusClientY,
+        };
+        return;
+      }
+    }
     isDraggingRef.current = true;
     dragStartRef.current = {
       x: e.clientX,
@@ -5052,6 +5111,27 @@ export function App() {
   };
 
   const handleStageMouseMove = (e: React.MouseEvent) => {
+    const bd = bustDragRef.current;
+    if (bd.active) {
+      const now = performance.now();
+      const dtSec = Math.max(0.008, (now - bd.lastT) / 1000);
+      const dxPx = e.clientX - bd.startX;
+      const dyPx = e.clientY - bd.startY;
+      if (!bd.moved && Math.hypot(dxPx, dyPx) > 4) {
+        bd.moved = true;
+      }
+      if (bd.moved) {
+        const pullX = (dxPx / bd.radX) * 0.95;
+        const pullY = (dyPx / bd.radY) * 0.95;
+        bd.vx = ((e.clientX - bd.lastX) / bd.radX) / dtSec * 0.35;
+        bd.vy = ((e.clientY - bd.lastY) / bd.radY) / dtSec * 0.35;
+        physicsRef.current.setBustPull(pullX, pullY);
+      }
+      bd.lastX = e.clientX;
+      bd.lastY = e.clientY;
+      bd.lastT = now;
+      return;
+    }
     if (!isDraggingRef.current) return;
     const dx = ((e.clientX - dragStartRef.current.x) / window.innerWidth) * 2;
     const dy = -((e.clientY - dragStartRef.current.y) / window.innerHeight) * 2;
@@ -5063,20 +5143,59 @@ export function App() {
   };
 
   const handleStageMouseUp = () => {
+    const bd = bustDragRef.current;
+    if (bd.active) {
+      bd.active = false;
+      if (bd.moved) {
+        physicsRef.current.releaseBustPull(bd.vx, bd.vy);
+      } else {
+        // Quick tap on chest -> instant juicy damped bounce
+        physicsRef.current.nudgeBust(-bd.side * 3.8, 13.5);
+      }
+      return;
+    }
     isDraggingRef.current = false;
   };
 
   const handleStageDoubleClick = (e: React.MouseEvent) => {
     if (e.target !== canvasRef.current) return;
+    const cfg = physicsConfigRef.current;
+    if (cfg.enabled && cfg.bustIntensity > 0.01 && rendererRef.current?.hitTestBust(e.clientX, e.clientY)?.hit) {
+      return;
+    }
     handleResetView();
   };
 
-  // Mobile native multi-touch gestures: 1-finger follow/pan, 2-finger pinch-zoom & pan, double-tap reset
+  // Mobile native multi-touch gestures: 1-finger bust tap/drag or follow/pan, 2-finger pinch-zoom & pan, double-tap reset
   const handleStageTouchStart = (e: React.TouchEvent) => {
     if (e.target !== canvasRef.current) return;
     const g = touchGestureRef.current;
     if (e.touches.length === 1) {
       const touch = e.touches[0];
+      const cfg = physicsConfigRef.current;
+      if (cfg.enabled && cfg.bustIntensity > 0.01) {
+        const hit = rendererRef.current?.hitTestBust(touch.clientX, touch.clientY);
+        if (hit?.hit) {
+          const now = performance.now();
+          bustDragRef.current = {
+            active: true,
+            moved: false,
+            startX: touch.clientX,
+            startY: touch.clientY,
+            lastX: touch.clientX,
+            lastY: touch.clientY,
+            lastT: now,
+            vx: 0,
+            vy: 0,
+            side: hit.side,
+            radX: hit.radiusClientX,
+            radY: hit.radiusClientY,
+          };
+          g.lastTapTime = 0;
+          g.mode = 'none';
+          return;
+        }
+      }
       const now = Date.now();
       if (now - g.lastTapTime < 280 && Math.hypot(touch.clientX - g.startX, touch.clientY - g.startY) < 24) {
         handleResetView();
@@ -5101,6 +5220,10 @@ export function App() {
         };
       }
     } else if (e.touches.length === 2) {
+      if (bustDragRef.current.active) {
+        bustDragRef.current.active = false;
+        physicsRef.current.releaseBustPull(0, 0);
+      }
       const [t0, t1] = [e.touches[0], e.touches[1]];
       const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
       g.lastTapTime = 0;
@@ -5115,6 +5238,28 @@ export function App() {
   };
 
   const handleStageTouchMove = (e: React.TouchEvent) => {
+    const bd = bustDragRef.current;
+    if (bd.active && e.touches.length === 1) {
+      const touch = e.touches[0];
+      const now = performance.now();
+      const dtSec = Math.max(0.008, (now - bd.lastT) / 1000);
+      const dxPx = touch.clientX - bd.startX;
+      const dyPx = touch.clientY - bd.startY;
+      if (!bd.moved && Math.hypot(dxPx, dyPx) > 6) {
+        bd.moved = true;
+      }
+      if (bd.moved) {
+        const pullX = (dxPx / bd.radX) * 0.95;
+        const pullY = (dyPx / bd.radY) * 0.95;
+        bd.vx = ((touch.clientX - bd.lastX) / bd.radX) / dtSec * 0.35;
+        bd.vy = ((touch.clientY - bd.lastY) / bd.radY) / dtSec * 0.35;
+        physicsRef.current.setBustPull(pullX, pullY);
+      }
+      bd.lastX = touch.clientX;
+      bd.lastY = touch.clientY;
+      bd.lastT = now;
+      return;
+    }
     const g = touchGestureRef.current;
     if (g.mode === 'single' && e.touches.length === 1) {
       const touch = e.touches[0];
@@ -5156,6 +5301,15 @@ export function App() {
   };
 
   const handleStageTouchEnd = (e: React.TouchEvent) => {
+    const bd = bustDragRef.current;
+    if (bd.active && e.touches.length === 0) {
+      bd.active = false;
+      if (bd.moved) {
+        physicsRef.current.releaseBustPull(bd.vx, bd.vy);
+      } else {
+        physicsRef.current.nudgeBust(-bd.side * 3.8, 13.5);
+      }
+    }
     if (e.touches.length === 0) {
       touchGestureRef.current.mode = 'none';
     }
@@ -5584,6 +5738,7 @@ export function App() {
                 physicsConfig={physicsConfig}
                 onChangePhysics={handleChangePhysics}
                 onResetPhysics={handleResetPhysics}
+                onTestBustBounce={handleTestBustBounce}
                 onExportRigJson={handleExportRigJson}
                 onExportCubism={handleExportCubism}
                 cubismExportBusy={cubismExportBusy}
@@ -5663,6 +5818,7 @@ export function App() {
           onResetParts={handleResetParts}
           onTogglePartGroup={handleTogglePartGroup}
           onResetPhysics={handleResetPhysics}
+          onTestBustBounce={handleTestBustBounce}
           canUndo={historyMeta.canUndo}
           canRedo={historyMeta.canRedo}
           onUndo={handleUndo}

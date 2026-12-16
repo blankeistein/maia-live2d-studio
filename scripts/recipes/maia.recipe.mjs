@@ -697,11 +697,53 @@ const hairBangs = copyFiltered(frontHairRaw, (x, y, r, g, b, a) => {
   return [r, g, b, a];
 });
 
-// Split eyebrows & happy closed eyes from 1024x1024 crops (mid x=480)
+// Split eyebrows & happy closed eyes from 1024x1024 crops (mid x=480).
+// Strip the redundant thin eyelid crease painted above the closed lash arch (eye_*_crease already owns it!)
+// and shift down +2px in canvas space so the closed/wink arc sits centered inside the glasses lenses.
+function isDuplicateClosedCrease(x, y, side) {
+  if (side === 'R') {
+    const dx = (x - 332) / 66;
+    return y < 310 + dx * dx * 18 && x >= 278 && x <= 398;
+  }
+  const dx = (x - 610) / 66;
+  return y < 310 + dx * dx * 18 && x >= 544 && x <= 664;
+}
+function shiftPngY(src, dy) {
+  const out = createEmpty(src.width, src.height);
+  for (let y = 0; y < src.height; y++) {
+    const ny = y + dy;
+    if (ny < 0 || ny >= src.height) continue;
+    for (let x = 0; x < src.width; x++) {
+      const si = (y * src.width + x) * 4;
+      const di = (ny * src.width + x) * 4;
+      out.data[di] = src.data[si];
+      out.data[di + 1] = src.data[si + 1];
+      out.data[di + 2] = src.data[si + 2];
+      out.data[di + 3] = src.data[si + 3];
+    }
+  }
+  return out;
+}
 const browR = placeCropOnCanvas(copyFiltered(cropEyesBrows, (x, y) => x < 480 && y < 245));
 const browL = placeCropOnCanvas(copyFiltered(cropEyesBrows, (x, y) => x >= 480 && y < 245));
-const eyeRClosed = placeCropOnCanvas(copyFiltered(cropClosedEyes, (x) => x < 480));
-const eyeLClosed = placeCropOnCanvas(copyFiltered(cropClosedEyes, (x) => x >= 480));
+const eyeRClosed = shiftPngY(
+  placeCropOnCanvas(
+    copyFiltered(cropClosedEyes, (x, y, r, g, b, a) => {
+      if (x >= 480 || isDuplicateClosedCrease(x, y, 'R')) return false;
+      return [r, g, b, Math.min(255, Math.round(a * 1.12))];
+    })
+  ),
+  2
+);
+const eyeLClosed = shiftPngY(
+  placeCropOnCanvas(
+    copyFiltered(cropClosedEyes, (x, y, r, g, b, a) => {
+      if (x < 480 || isDuplicateClosedCrease(x, y, 'L')) return false;
+      return [r, g, b, Math.min(255, Math.round(a * 1.12))];
+    })
+  ),
+  2
+);
 
 const eyeR = extractHighResEye(cropEyesBrows, 'R');
 const eyeL = extractHighResEye(cropEyesBrows, 'L');
@@ -1020,10 +1062,10 @@ try {
         chinHeight,
       },
       bust: {
-        left: [460, 368],
-        right: [392, 368],
-        radius: [40, 34],
-        amount: 0.70,
+        left: [462, 380],
+        right: [391, 380],
+        radius: [46, 48],
+        amount: 1.25,
       },
     },
     SANITY_OUT
