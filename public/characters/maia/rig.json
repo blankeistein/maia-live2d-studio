@@ -614,11 +614,33 @@
       "opacity": 1
     },
     {
+      "id": "face_mole",
+      "name": "Beauty Mark",
+      "nameZh": "唇下美人痣",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        412,
+        294
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/maia/parts/face_mole.png",
+      "bounds": {
+        "x": 402,
+        "y": 284,
+        "w": 21,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
       "id": "nose",
       "name": "Nose",
       "nameZh": "鼻尖",
       "group": "face",
-      "zIndex": 26,
+      "zIndex": 27,
       "pivot": [
         431,
         254
@@ -640,7 +662,7 @@
       "name": "Right Eye Sclera",
       "nameZh": "右眼眼白",
       "group": "face",
-      "zIndex": 27,
+      "zIndex": 28,
       "pivot": [
         387,
         221.5
@@ -662,7 +684,7 @@
       "name": "Left Eye Sclera",
       "nameZh": "左眼眼白",
       "group": "face",
-      "zIndex": 28,
+      "zIndex": 29,
       "pivot": [
         475,
         221.5
@@ -684,7 +706,7 @@
       "name": "Right Eye Iris",
       "nameZh": "右眼蓝宝石虹膜",
       "group": "face",
-      "zIndex": 29,
+      "zIndex": 30,
       "pivot": [
         387,
         221.5
@@ -707,7 +729,7 @@
       "name": "Left Eye Iris",
       "nameZh": "左眼蓝宝石虹膜",
       "group": "face",
-      "zIndex": 30,
+      "zIndex": 31,
       "pivot": [
         475,
         221.5
@@ -730,7 +752,7 @@
       "name": "Right Eye Sub Highlight",
       "nameZh": "右眼副高光",
       "group": "face",
-      "zIndex": 31,
+      "zIndex": 32,
       "pivot": [
         387,
         221.5
@@ -753,7 +775,7 @@
       "name": "Left Eye Sub Highlight",
       "nameZh": "左眼副高光",
       "group": "face",
-      "zIndex": 32,
+      "zIndex": 33,
       "pivot": [
         475,
         221.5
@@ -776,7 +798,7 @@
       "name": "Right Eye Main Highlight",
       "nameZh": "右眼主高光",
       "group": "face",
-      "zIndex": 33,
+      "zIndex": 34,
       "pivot": [
         387,
         221.5
@@ -799,7 +821,7 @@
       "name": "Left Eye Main Highlight",
       "nameZh": "左眼主高光",
       "group": "face",
-      "zIndex": 34,
+      "zIndex": 35,
       "pivot": [
         475,
         221.5
@@ -822,7 +844,7 @@
       "name": "Right Eye Starry Overlay",
       "nameZh": "右眼星芒高光",
       "group": "face",
-      "zIndex": 35,
+      "zIndex": 36,
       "pivot": [
         387,
         221.5
@@ -845,7 +867,7 @@
       "name": "Left Eye Starry Overlay",
       "nameZh": "左眼星芒高光",
       "group": "face",
-      "zIndex": 36,
+      "zIndex": 37,
       "pivot": [
         475,
         221.5
@@ -868,7 +890,7 @@
       "name": "Right Lower Lashes",
       "nameZh": "右眼下睫毛",
       "group": "face",
-      "zIndex": 37,
+      "zIndex": 38,
       "pivot": [
         387,
         221.5
@@ -890,7 +912,7 @@
       "name": "Left Lower Lashes",
       "nameZh": "左眼下睫毛",
       "group": "face",
-      "zIndex": 38,
+      "zIndex": 39,
       "pivot": [
         475,
         221.5
@@ -912,7 +934,7 @@
       "name": "Right Upper Lashes",
       "nameZh": "右眼上睫毛",
       "group": "face",
-      "zIndex": 39,
+      "zIndex": 40,
       "pivot": [
         387,
         221.5
@@ -934,7 +956,7 @@
       "name": "Left Upper Lashes",
       "nameZh": "左眼上睫毛",
       "group": "face",
-      "zIndex": 40,
+      "zIndex": 41,
       "pivot": [
         475,
         221.5
@@ -956,7 +978,7 @@
       "name": "Right Eyelid Crease",
       "nameZh": "右眼双眼皮",
       "group": "face",
-      "zIndex": 41,
+      "zIndex": 42,
       "pivot": [
         387,
         221.5
@@ -978,7 +1000,7 @@
       "name": "Left Eyelid Crease",
       "nameZh": "左眼双眼皮",
       "group": "face",
-      "zIndex": 42,
+      "zIndex": 43,
       "pivot": [
         475,
         221.5
@@ -1000,7 +1022,7 @@
       "name": "Right Closed Happy Eye",
       "nameZh": "右眼笑眯眼",
       "group": "face",
-      "zIndex": 43,
+      "zIndex": 44,
       "pivot": [
         387,
         221.5
@@ -1022,7 +1044,7 @@
       "name": "Left Closed Happy Eye",
       "nameZh": "左眼笑眯眼",
       "group": "face",
-      "zIndex": 44,
+      "zIndex": 45,
       "pivot": [
         475,
         221.5
@@ -1044,7 +1066,7 @@
       "name": "Mouth Cavity",
       "nameZh": "口腔内壁",
       "group": "face",
-      "zIndex": 45,
+      "zIndex": 46,
       "pivot": [
         431,
         281.5
@@ -1066,7 +1088,7 @@
       "name": "Mouth Tongue",
       "nameZh": "舌头",
       "group": "face",
-      "zIndex": 46,
+      "zIndex": 47,
       "pivot": [
         431,
         281.5
@@ -1089,7 +1111,7 @@
       "name": "Mouth Upper Teeth",
       "nameZh": "上排牙齿",
       "group": "face",
-      "zIndex": 47,
+      "zIndex": 48,
       "pivot": [
         431,
         281.5
@@ -1112,7 +1134,7 @@
       "name": "Open Mouth Outline",
       "nameZh": "张嘴唇线",
       "group": "face",
-      "zIndex": 48,
+      "zIndex": 49,
       "pivot": [
         431,
         281.5
@@ -1134,7 +1156,7 @@
       "name": "Pout O/U Mouth",
       "nameZh": "嘟嘴 O/U 口型",
       "group": "face",
-      "zIndex": 49,
+      "zIndex": 50,
       "pivot": [
         431,
         281.5
@@ -1156,7 +1178,7 @@
       "name": "Closed Gentle Smile",
       "nameZh": "温柔微笑闭口",
       "group": "face",
-      "zIndex": 50,
+      "zIndex": 51,
       "pivot": [
         431,
         281.5
@@ -1178,7 +1200,7 @@
       "name": "Right Eyebrow",
       "nameZh": "右眉（透眉）",
       "group": "face",
-      "zIndex": 51,
+      "zIndex": 52,
       "pivot": [
         384,
         178
@@ -1200,7 +1222,7 @@
       "name": "Left Eyebrow",
       "nameZh": "左眉（透眉）",
       "group": "face",
-      "zIndex": 52,
+      "zIndex": 53,
       "pivot": [
         478,
         178
@@ -1222,7 +1244,7 @@
       "name": "Round Silver Glasses",
       "nameZh": "银框圆眼镜",
       "group": "face",
-      "zIndex": 53,
+      "zIndex": 54,
       "pivot": [
         431,
         222
@@ -1244,7 +1266,7 @@
       "name": "Wireless Headphones",
       "nameZh": "头戴耳机",
       "group": "accessory",
-      "zIndex": 54,
+      "zIndex": 55,
       "pivot": [
         431,
         170
@@ -1266,7 +1288,7 @@
       "name": "Cat Ears Headband",
       "nameZh": "猫耳发箍",
       "group": "accessory",
-      "zIndex": 55,
+      "zIndex": 56,
       "pivot": [
         431,
         120
@@ -1288,7 +1310,7 @@
       "name": "Right Side Hair Lock",
       "nameZh": "右侧鬓发",
       "group": "hair",
-      "zIndex": 56,
+      "zIndex": 57,
       "pivot": [
         345,
         190
@@ -1310,7 +1332,7 @@
       "name": "Left Side Hair Lock",
       "nameZh": "左侧鬓发",
       "group": "hair",
-      "zIndex": 57,
+      "zIndex": 58,
       "pivot": [
         518,
         190
@@ -1332,7 +1354,7 @@
       "name": "Right Star Drop Earring",
       "nameZh": "右星星耳坠",
       "group": "accessory",
-      "zIndex": 58,
+      "zIndex": 59,
       "pivot": [
         358,
         256
@@ -1354,7 +1376,7 @@
       "name": "Left Star Drop Earring",
       "nameZh": "左星星耳坠",
       "group": "accessory",
-      "zIndex": 59,
+      "zIndex": 60,
       "pivot": [
         505,
         256
@@ -1376,7 +1398,7 @@
       "name": "Front Bangs & Hairpins",
       "nameZh": "前刘海与星形发饰",
       "group": "hair",
-      "zIndex": 60,
+      "zIndex": 61,
       "pivot": [
         431,
         130
@@ -1398,7 +1420,7 @@
       "name": "Front Bangs (Bondol)",
       "nameZh": "短发波波头刘海",
       "group": "hair",
-      "zIndex": 61,
+      "zIndex": 62,
       "pivot": [
         431,
         130
@@ -1420,7 +1442,7 @@
       "name": "Front Hairline (Konde)",
       "nameZh": "中分盘发前发",
       "group": "hair",
-      "zIndex": 62,
+      "zIndex": 63,
       "pivot": [
         431,
         130
@@ -1442,7 +1464,7 @@
       "name": "Front Bangs (Twin Braids)",
       "nameZh": "前刘海（双麻花辫）",
       "group": "hair",
-      "zIndex": 63,
+      "zIndex": 64,
       "pivot": [
         431,
         130
@@ -1464,7 +1486,7 @@
       "name": "Front Bangs (High Ponytail)",
       "nameZh": "前刘海（高马尾）",
       "group": "hair",
-      "zIndex": 64,
+      "zIndex": 65,
       "pivot": [
         431,
         130
@@ -1486,7 +1508,7 @@
       "name": "Temple Braid Ribbon",
       "nameZh": "侧辫蝴蝶结丝带",
       "group": "accessory",
-      "zIndex": 65,
+      "zIndex": 66,
       "pivot": [
         552,
         192
@@ -1508,7 +1530,7 @@
       "name": "Star Beret",
       "nameZh": "星星贝雷帽",
       "group": "accessory",
-      "zIndex": 66,
+      "zIndex": 67,
       "pivot": [
         431,
         115
@@ -1530,7 +1552,7 @@
       "name": "Streetwear Beanie",
       "nameZh": "针织冷帽",
       "group": "accessory",
-      "zIndex": 67,
+      "zIndex": 68,
       "pivot": [
         431,
         120
