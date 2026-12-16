@@ -19,46 +19,50 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const W = 864;
 const H = 1152;
 const PACK_ID = 'maia';
-const SRC_DIR = process.env.MAIA_SRC_DIR || path.join(REPO_ROOT, 'assets-src', 'maia');
+const SRC_DIR = process.env.MAIA_SRC_DIR || path.join(REPO_ROOT, 'assets-src', 'maia-fullbody');
+const VARIANTS_DIR = process.env.MAIA_VARIANTS_DIR || path.join(REPO_ROOT, 'assets-src', 'maia-v1-variants');
 const TARGET_DIR = path.join(REPO_ROOT, 'public', 'characters', 'maia');
 const SANITY_OUT = path.join(SRC_DIR, 'sanity_composite.png');
 
 const REQUIRED_SHEETS = [
   'master_front.png',
-  'sheet_back_hair.png',
-  'sheet_body_inner.png',
-  'sheet_cardigan_torso.png',
-  'sheet_arms.png',
-  'sheet_skirt.png',
-  'sheet_face_clean.png',
-  'sheet_front_hair.png',
-  'sheet_side_hair.png',
-  'sheet_eyes_brows.png',
-  'sheet_glasses_ears.png',
-  'sheet_expr_happy.png',
-  'sheet_back_hair_bondol.png',
-  'sheet_front_hair_bondol.png',
-  'sheet_body_inner_casual.png',
-  'sheet_arms_casual.png',
-  'sheet_flannel_casual.png',
-  'sheet_back_hair_konde.png',
-  'sheet_front_hair_konde.png',
-  'sheet_body_inner_kebaya.png',
-  'sheet_arms_kebaya.png',
+  'fb_back_hair.png',
+  'fb_body_inner.png',
+  'fb_cardigan_torso.png',
+  'fb_arms.png',
+  'fb_skirt.png',
+  'fb_face_clean.png',
+  'fb_front_hair.png',
+  'fb_side_hair.png',
+  'fb_glasses_ears.png',
+  'fb_crop_eyes_brows.png',
+  'fb_crop_closed_eyes.png',
+  'fb_crop_mouth_closed_nose.png',
+  'fb_crop_blush.png',
+  'fb_crop_open_mouth.png',
+  'fb_crop_tongue_out.png',
+  'crops.json',
 ];
 
 assertSourcesExist(SRC_DIR, REQUIRED_SHEETS);
 
-function loadNative(name) {
-  const raw = loadRequiredPng(SRC_DIR, name, W, H);
+const cropsMeta = JSON.parse(fs.readFileSync(path.join(SRC_DIR, 'crops.json'), 'utf8'));
+const [FX0, FY0, FX1, FY1] = cropsMeta.face_crop_box;
+const FW = FX1 - FX0;
+const FH = FY1 - FY0;
+
+function loadNative(name, expectedW = W, expectedH = H) {
+  const raw = loadRequiredPng(SRC_DIR, name, expectedW, expectedH);
   return extractLayerAlpha(raw, { mode: 'native', label: name });
 }
 
 function copyFiltered(src, fn) {
-  const out = createEmpty(W, H);
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const i = (y * W + x) * 4;
+  const sw = src.width;
+  const sh = src.height;
+  const out = createEmpty(sw, sh);
+  for (let y = 0; y < sh; y++) {
+    for (let x = 0; x < sw; x++) {
+      const i = (y * sw + x) * 4;
       const a = src.data[i + 3];
       if (a === 0) continue;
       const r = src.data[i];
@@ -82,9 +86,67 @@ function copyFiltered(src, fn) {
   return out;
 }
 
+/**
+ * Downscale a 1024x1024 face-crop RGBA layer onto the full 864x1152 master canvas using
+ * premultiplied area-box supersampling (zero dark halos, crisp sub-pixel alignment).
+ */
+function placeCropOnCanvas(cropPng, shiftX = 0, shiftY = 0) {
+  const out = createEmpty(W, H);
+  const cw = cropPng.width;
+  const ch = cropPng.height;
+  const scaleX = cw / FW;
+  const scaleY = ch / FH;
+  const xStart = Math.max(0, Math.floor(FX0 + shiftX) - 2);
+  const xEnd = Math.min(W - 1, Math.ceil(FX1 + shiftX) + 2);
+  const yStart = Math.max(0, Math.floor(FY0 + shiftY) - 2);
+  const yEnd = Math.min(H - 1, Math.ceil(FY1 + shiftY) + 2);
+
+  for (let y = yStart; y <= yEnd; y++) {
+    const sy0 = (y - (FY0 + shiftY)) * scaleY;
+    const sy1 = sy0 + scaleY;
+    const iy0 = Math.max(0, Math.floor(sy0));
+    const iy1 = Math.min(ch - 1, Math.ceil(sy1) - 1);
+    if (iy1 < iy0) continue;
+
+    for (let x = xStart; x <= xEnd; x++) {
+      const sx0 = (x - (FX0 + shiftX)) * scaleX;
+      const sx1 = sx0 + scaleX;
+      const ix0 = Math.max(0, Math.floor(sx0));
+      const ix1 = Math.min(cw - 1, Math.ceil(sx1) - 1);
+      if (ix1 < ix0) continue;
+
+      let pr = 0, pg = 0, pb = 0, pa = 0, wSum = 0;
+      for (let sy = iy0; sy <= iy1; sy++) {
+        const wy = Math.min(sy + 1, sy1) - Math.max(sy, sy0);
+        if (wy <= 0) continue;
+        for (let sx = ix0; sx <= ix1; sx++) {
+          const wx = Math.min(sx + 1, sx1) - Math.max(sx, sx0);
+          if (wx <= 0) continue;
+          const wt = wx * wy;
+          const si = (sy * cw + sx) * 4;
+          const a = cropPng.data[si + 3] / 255;
+          pr += cropPng.data[si] * a * wt;
+          pg += cropPng.data[si + 1] * a * wt;
+          pb += cropPng.data[si + 2] * a * wt;
+          pa += a * wt;
+          wSum += wt;
+        }
+      }
+      if (wSum <= 0 || pa <= 1e-4) continue;
+      const alpha = clamp(pa / wSum, 0, 1);
+      const di = (y * W + x) * 4;
+      out.data[di] = clamp(Math.round(pr / pa), 0, 255);
+      out.data[di + 1] = clamp(Math.round(pg / pa), 0, 255);
+      out.data[di + 2] = clamp(Math.round(pb / pa), 0, 255);
+      out.data[di + 3] = Math.round(alpha * 255);
+    }
+  }
+  return out;
+}
+
 function blendPixel(dst, x, y, r, g, b, a) {
-  if (x < 0 || x >= W || y < 0 || y >= H || a <= 0) return;
-  const i = (y * W + x) * 4;
+  if (x < 0 || x >= dst.width || y < 0 || y >= dst.height || a <= 0) return;
+  const i = (y * dst.width + x) * 4;
   const sa = a / 255;
   const da = dst.data[i + 3] / 255;
   const oa = sa + da * (1 - sa);
@@ -97,15 +159,16 @@ function blendPixel(dst, x, y, r, g, b, a) {
 
 function drawFilledEllipse(png, cx, cy, rx, ry, r, g, b, maxA = 255, feather = 1.5) {
   const x0 = Math.max(0, Math.floor(cx - rx - feather - 1));
-  const x1 = Math.min(W - 1, Math.ceil(cx + rx + feather + 1));
+  const x1 = Math.min(png.width - 1, Math.ceil(cx + rx + feather + 1));
   const y0 = Math.max(0, Math.floor(cy - ry - feather - 1));
-  const y1 = Math.min(H - 1, Math.ceil(cy + ry + feather + 1));
+  const y1 = Math.min(png.height - 1, Math.ceil(cy + ry + feather + 1));
+  const minR = Math.max(1, Math.min(rx, ry));
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const dx = (x - cx) / rx;
       const dy = (y - cy) / ry;
       const d = Math.sqrt(dx * dx + dy * dy);
-      const k = 1 - smoothstep(1 - feather / Math.min(rx, ry), 1 + feather / Math.min(rx, ry), d);
+      const k = 1 - smoothstep(1 - feather / minR, 1 + feather / minR, d);
       if (k > 0.002) {
         blendPixel(png, x, y, r, g, b, Math.round(maxA * k));
       }
@@ -115,14 +178,13 @@ function drawFilledEllipse(png, cx, cy, rx, ry, r, g, b, maxA = 255, feather = 1
 
 function drawStarSparkle(png, cx, cy, radius, r, g, b, maxA = 245) {
   const x0 = Math.max(0, Math.floor(cx - radius - 2));
-  const x1 = Math.min(W - 1, Math.ceil(cx + radius + 2));
+  const x1 = Math.min(png.width - 1, Math.ceil(cx + radius + 2));
   const y0 = Math.max(0, Math.floor(cy - radius - 2));
-  const y1 = Math.min(H - 1, Math.ceil(cy + radius + 2));
+  const y1 = Math.min(png.height - 1, Math.ceil(cy + radius + 2));
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const dx = Math.abs(x - cx) / radius;
       const dy = Math.abs(y - cy) / radius;
-      // 4-point astroid star: (dx^0.65 + dy^0.65) <= 1
       const starD = Math.pow(dx, 0.62) + Math.pow(dy, 0.62);
       const coreD = Math.sqrt(dx * dx + dy * dy);
       const kStar = 1 - smoothstep(0.75, 1.05, starD);
@@ -136,22 +198,28 @@ function drawStarSparkle(png, cx, cy, radius, r, g, b, maxA = 245) {
 }
 
 /**
- * Split one open eye from sheet_eyes_brows into 7 commercial Live2D jelly-eye layers.
+ * Split one high-res 1024x1024 eye from fb_crop_eyes_brows into 9 crisp Live2D layers,
+ * preserving the ACTUAL painted sclera silhouette (underfilled cleanly behind the iris!)
+ * so the character's true eye shape and lashes stay 100% faithful to the original artwork.
  */
-function extractEyeLayers(eyesSheet, side) {
+function extractHighResEye(cropEyes, side) {
+  const CW = cropEyes.width;
+  const CH = cropEyes.height;
   const isR = side === 'R'; // viewer's left
-  const xMin = isR ? 344 : 446;
-  const xMax = isR ? 416 : 518;
-  const yMin = 194;
-  const yMax = 240;
+  // Split center in fb_crop_eyes_brows (bbox x=195..763 -> mid = 479)
+  const splitX = 480;
+  const xMin = isR ? 160 : splitX;
+  const xMax = isR ? splitX - 1 : 800;
+  const yMin = 245; // below eyebrows (brows sit y=183..235)
+  const yMax = 435;
 
-  // Measure iris blue bounding box first
-  let irisMinX = W, irisMaxX = -1, irisMinY = H, irisMaxY = -1;
+  // Measure sapphire blue iris bounding box in 1024x1024 crop space
+  let irisMinX = CW, irisMaxX = -1, irisMinY = CH, irisMaxY = -1;
   for (let y = yMin; y <= yMax; y++) {
     for (let x = xMin; x <= xMax; x++) {
-      const i = (y * W + x) * 4;
-      const r = eyesSheet.data[i], g = eyesSheet.data[i + 1], b = eyesSheet.data[i + 2], a = eyesSheet.data[i + 3];
-      if (a > 80 && b > r + 24 && b > 80) {
+      const i = (y * CW + x) * 4;
+      const r = cropEyes.data[i], g = cropEyes.data[i + 1], b = cropEyes.data[i + 2], a = cropEyes.data[i + 3];
+      if (a > 120 && b > r + 24 && b > 85) {
         if (x < irisMinX) irisMinX = x;
         if (x > irisMaxX) irisMaxX = x;
         if (y < irisMinY) irisMinY = y;
@@ -161,274 +229,337 @@ function extractEyeLayers(eyesSheet, side) {
   }
   const irisCx = (irisMinX + irisMaxX) * 0.5;
   const irisCy = (irisMinY + irisMaxY) * 0.5;
-  const irisRx = Math.max(10, (irisMaxX - irisMinX) * 0.5 + 2.5);
-  const irisRy = Math.max(10, (irisMaxY - irisMinY) * 0.5 + 2.5);
+  const irisRx = Math.max(36, (irisMaxX - irisMinX) * 0.5 + 4);
+  const irisRy = Math.max(38, (irisMaxY - irisMinY) * 0.5 + 4);
 
-  const sclera = createEmpty(W, H);
-  const iris = createEmpty(W, H);
-  const hiMain = createEmpty(W, H);
-  const hiSub = createEmpty(W, H);
-  const starry = createEmpty(W, H);
-  const lashesUpper = createEmpty(W, H);
-  const lashesLower = createEmpty(W, H);
-  const crease = createEmpty(W, H);
-
-  // 1. Sclera: build clean white eyeball oval aligned to the eye opening
-  const eyeCx = isR ? 384 : 478;
-  const eyeCy = 221;
-  drawFilledEllipse(sclera, eyeCx, eyeCy, 22, 13.5, 252, 250, 254, 255, 1.4);
-  // Add subtle cool top sclera shadow (authentic anime eye depth)
-  for (let y = Math.floor(eyeCy - 15); y <= Math.ceil(eyeCy - 4); y++) {
-    for (let x = Math.floor(eyeCx - 23); x <= Math.ceil(eyeCx + 23); x++) {
-      const i = (y * W + x) * 4;
-      if (sclera.data[i + 3] > 0) {
-        const t = 1 - smoothstep(eyeCy - 13, eyeCy - 4, y);
-        sclera.data[i] = Math.round(sclera.data[i] * (1 - t * 0.14) + 195 * t * 0.14);
-        sclera.data[i + 1] = Math.round(sclera.data[i + 1] * (1 - t * 0.12) + 204 * t * 0.12);
-        sclera.data[i + 2] = Math.round(sclera.data[i + 2] * (1 - t * 0.06) + 230 * t * 0.06);
+  // Measure eye white + iris silhouette box for authentic sclera fill
+  let sclMinX = CW, sclMaxX = -1, sclMinY = CH, sclMaxY = -1;
+  for (let y = yMin + 25; y <= yMax - 10; y++) {
+    for (let x = xMin + 10; x <= xMax - 10; x++) {
+      const i = (y * CW + x) * 4;
+      const r = cropEyes.data[i], g = cropEyes.data[i + 1], b = cropEyes.data[i + 2], a = cropEyes.data[i + 3];
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      const sat = Math.max(r, g, b) - Math.min(r, g, b);
+      if (a > 110 && ((lum > 180 && sat < 45) || (b > r + 20 && b > 80))) {
+        if (x < sclMinX) sclMinX = x;
+        if (x > sclMaxX) sclMaxX = x;
+        if (y < sclMinY) sclMinY = y;
+        if (y > sclMaxY) sclMaxY = y;
       }
     }
   }
 
-  // 2. Classify pixels in the eye region
+  const scleraC = createEmpty(CW, CH);
+  const irisC = createEmpty(CW, CH);
+  const pupilC = createEmpty(CW, CH);
+  const hiMainC = createEmpty(CW, CH);
+  const hiSubC = createEmpty(CW, CH);
+  const starryC = createEmpty(CW, CH);
+  const lashesUpperC = createEmpty(CW, CH);
+  const lashesLowerC = createEmpty(CW, CH);
+  const creaseC = createEmpty(CW, CH);
+
+  // 1. Build authentic sclera strictly inside the painted eyeball opening (actual white pixels +
+  //    smooth sclera fill behind the iris, never protruding outside the original painted lashes!)
+  const eyeCx = (sclMinX + sclMaxX) * 0.5;
+  const eyeCy = (sclMinY + sclMaxY) * 0.5;
+  const eyeRx = Math.max(58, (sclMaxX - sclMinX) * 0.5);
+  const eyeRy = Math.max(40, (sclMaxY - sclMinY) * 0.5);
+  const upperLidTop = sclMinY - 4;
+  const lowerLidBot = sclMaxY;
+
+  for (let y = Math.max(yMin, upperLidTop); y <= Math.min(yMax, lowerLidBot + 2); y++) {
+    for (let x = Math.max(xMin, sclMinX - 4); x <= Math.min(xMax, sclMaxX + 4); x++) {
+      const i = (y * CW + x) * 4;
+      const r = cropEyes.data[i], g = cropEyes.data[i + 1], b = cropEyes.data[i + 2], a = cropEyes.data[i + 3];
+      const dx = (x - eyeCx) / (eyeRx * 0.98);
+      const dy = (y - eyeCy) / (eyeRy * 0.98);
+      const inEyeOval = dx * dx + dy * dy <= 1.0;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      const sat = Math.max(r, g, b) - Math.min(r, g, b);
+      const isPaintedWhite = a > 60 && lum > 170 && sat < 50;
+      const isIrisPixel = a > 60 && (b > r + 14 || (inEyeOval && y >= sclMinY && y <= sclMaxY));
+      if (isPaintedWhite) {
+        scleraC.data[i] = r;
+        scleraC.data[i + 1] = g;
+        scleraC.data[i + 2] = b;
+        scleraC.data[i + 3] = a;
+      } else if (isIrisPixel && inEyeOval) {
+        // Fill crisp white + soft cool top shadow behind iris so iris gaze travel never exposes skin
+        const t = 1 - smoothstep(sclMinY, eyeCy - 4, y);
+        scleraC.data[i] = Math.round(252 * (1 - t * 0.15) + 195 * t * 0.15);
+        scleraC.data[i + 1] = Math.round(250 * (1 - t * 0.12) + 204 * t * 0.12);
+        scleraC.data[i + 2] = Math.round(254 * (1 - t * 0.05) + 232 * t * 0.05);
+        scleraC.data[i + 3] = 255;
+      }
+    }
+  }
+
+  // 2. Classify iris, independent pupil, highlights, upper lashes, lower lashes & crease
+  const pupilRx = irisRx * 0.30;
+  const pupilRy = irisRy * 0.36;
+  const pupilCy = irisCy - 4;
+
   for (let y = yMin; y <= yMax; y++) {
     for (let x = xMin; x <= xMax; x++) {
-      const i = (y * W + x) * 4;
-      const r = eyesSheet.data[i], g = eyesSheet.data[i + 1], b = eyesSheet.data[i + 2], a = eyesSheet.data[i + 3];
-      if (a < 10) continue;
+      const i = (y * CW + x) * 4;
+      const r = cropEyes.data[i], g = cropEyes.data[i + 1], b = cropEyes.data[i + 2], a = cropEyes.data[i + 3];
+      if (a < 8) continue;
 
       const dx = (x - irisCx) / irisRx;
       const dy = (y - irisCy) / irisRy;
-      const inIris = dx * dx + dy * dy <= 1.05;
+      const inIris = dx * dx + dy * dy <= 1.02;
+      const pdx = (x - irisCx) / pupilRx;
+      const pdy = (y - pupilCy) / pupilRy;
+      const inPupilCore = pdx * pdx + pdy * pdy <= 1.05;
+
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
       const sat = Math.max(r, g, b) - Math.min(r, g, b);
       const isBlue = b > r + 14;
-      const isWarmCrease = y <= 205 && r >= b && lum > 75;
-      const isBrightWhite = lum > 222 && sat < 36;
+      const isBrightWhite = lum > 224 && sat < 38;
 
-      if (isWarmCrease) {
-        crease.data[i] = r;
-        crease.data[i + 1] = g;
-        crease.data[i + 2] = b;
-        crease.data[i + 3] = a;
+      // Double-eyelid crease sits well above the thick upper lash arc
+      const creaseLimitY = sclMinY - 22 + Math.pow((x - eyeCx) / (eyeRx * 1.1), 2) * 28;
+      if (y <= creaseLimitY && !isBlue) {
+        creaseC.data[i] = r;
+        creaseC.data[i + 1] = g;
+        creaseC.data[i + 2] = b;
+        creaseC.data[i + 3] = a;
         continue;
       }
 
-      if (inIris && y >= 209) {
+      // Upper lashes curve above iris/sclera
+      const upperLashCurveY = sclMinY + 6 + Math.pow((x - eyeCx) / (eyeRx * 1.05), 2) * 38;
+      if (y <= upperLashCurveY && !isBlue && !isBrightWhite && lum < 180) {
+        lashesUpperC.data[i] = r;
+        lashesUpperC.data[i + 1] = g;
+        lashesUpperC.data[i + 2] = b;
+        lashesUpperC.data[i + 3] = a;
+        continue;
+      }
+
+      // Inside iris circle
+      if (inIris && y >= sclMinY - 2) {
         if (isBrightWhite) {
-          // Separate glossy highlights so they bounce with Eye Jelly physics!
-          if (y < irisCy + 1) {
-            hiMain.data[i] = 255;
-            hiMain.data[i + 1] = 255;
-            hiMain.data[i + 2] = 255;
-            hiMain.data[i + 3] = a;
+          if (y < irisCy + 8) {
+            hiMainC.data[i] = 255;
+            hiMainC.data[i + 1] = 255;
+            hiMainC.data[i + 2] = 255;
+            hiMainC.data[i + 3] = a;
           } else {
-            hiSub.data[i] = 255;
-            hiSub.data[i + 1] = 252;
-            hiSub.data[i + 2] = 255;
-            hiSub.data[i + 3] = a;
+            hiSubC.data[i] = 255;
+            hiSubC.data[i + 1] = 253;
+            hiSubC.data[i + 2] = 255;
+            hiSubC.data[i + 3] = a;
           }
-          // Underfill iris softly behind highlight so shifting highlight never leaves a hole
-          iris.data[i] = 48;
-          iris.data[i + 1] = 112;
-          iris.data[i + 2] = 205;
-          iris.data[i + 3] = a;
-        } else if (isBlue || (lum < 145 && y >= 211 && y <= 232)) {
-          iris.data[i] = r;
-          iris.data[i + 1] = g;
-          iris.data[i + 2] = b;
-          iris.data[i + 3] = a;
-        } else if (y >= 230 && lum < 170) {
-          lashesLower.data[i] = r;
-          lashesLower.data[i + 1] = g;
-          lashesLower.data[i + 2] = b;
-          lashesLower.data[i + 3] = a;
+          // Smooth sapphire underfill behind highlights
+          const vertT = clamp((y - irisMinY) / Math.max(1, irisMaxY - irisMinY), 0, 1);
+          irisC.data[i] = Math.round(28 + vertT * 88);
+          irisC.data[i + 1] = Math.round(78 + vertT * 116);
+          irisC.data[i + 2] = Math.round(178 + vertT * 66);
+          irisC.data[i + 3] = a;
+          continue;
         }
+        if (inPupilCore && lum < 96) {
+          pupilC.data[i] = r;
+          pupilC.data[i + 1] = g;
+          pupilC.data[i + 2] = b;
+          pupilC.data[i + 3] = a;
+          irisC.data[i] = 24;
+          irisC.data[i + 1] = 66;
+          irisC.data[i + 2] = 158;
+          irisC.data[i + 3] = a;
+          continue;
+        }
+        if (isBlue || (lum < 155 && y <= irisMaxY + 2)) {
+          irisC.data[i] = r;
+          irisC.data[i + 1] = g;
+          irisC.data[i + 2] = b;
+          irisC.data[i + 3] = a;
+          continue;
+        }
+      }
+
+      // Lower eyelashes & delicate warm lower lid line
+      if (y >= sclMaxY - 14 && !isBlue && !isBrightWhite && lum < 210) {
+        lashesLowerC.data[i] = r;
+        lashesLowerC.data[i + 1] = g;
+        lashesLowerC.data[i + 2] = b;
+        lashesLowerC.data[i + 3] = a;
         continue;
       }
 
-      // Outside iris ellipse: upper lashes vs lower lashes vs sclera white
-      if (y <= 219) {
-        if (lum < 210) {
-          lashesUpper.data[i] = r;
-          lashesUpper.data[i + 1] = g;
-          lashesUpper.data[i + 2] = b;
-          lashesUpper.data[i + 3] = a;
-        }
-      } else if (y >= 225) {
-        if (lum < 195 && !isBlue) {
-          lashesLower.data[i] = r;
-          lashesLower.data[i + 1] = g;
-          lashesLower.data[i + 2] = b;
-          lashesLower.data[i + 3] = a;
-        }
-      } else {
-        // Mid-eye outer/inner lash corners
-        if (lum < 140) {
-          lashesUpper.data[i] = r;
-          lashesUpper.data[i + 1] = g;
-          lashesUpper.data[i + 2] = b;
-          lashesUpper.data[i + 3] = a;
-        }
+      // Outer/inner upper lash corners
+      if (y < sclMaxY - 14 && !isBlue && !isBrightWhite && lum < 160) {
+        lashesUpperC.data[i] = r;
+        lashesUpperC.data[i + 1] = g;
+        lashesUpperC.data[i + 2] = b;
+        lashesUpperC.data[i + 3] = a;
       }
     }
   }
 
-  // Ensure crisp lower lashes arc exists even if very thin
-  if (!alphaBounds(lashesLower, 12)) {
-    for (let x = Math.floor(eyeCx - 14); x <= Math.ceil(eyeCx + 14); x++) {
-      const t = (x - eyeCx) / 14;
-      const y = Math.round(eyeCy + 11.5 - t * t * 2.5);
-      blendPixel(lashesLower, x, y, 78, 52, 56, 165);
-    }
-  }
+  // Starry sparkle overlay
+  drawStarSparkle(starryC, irisCx, irisCy + 4, 30, 255, 248, 205, 240);
+  drawStarSparkle(starryC, irisCx - 18, irisCy - 18, 14, 255, 255, 255, 235);
+  drawStarSparkle(starryC, irisCx + 20, irisCy + 16, 12, 195, 235, 255, 225);
 
-  // Ensure crisp main & sub highlights exist
-  if (!alphaBounds(hiMain, 20)) {
-    drawFilledEllipse(hiMain, irisCx - 4.5, irisCy - 4.5, 3.6, 3.2, 255, 255, 255, 245, 0.8);
-  }
-  if (!alphaBounds(hiSub, 20)) {
-    drawFilledEllipse(hiSub, irisCx + 4.0, irisCy + 4.5, 2.2, 1.9, 255, 252, 255, 225, 0.7);
-  }
-
-  // 3. Starry eye overlay (cheerful sparkle for Wow/Starry expression!)
-  drawStarSparkle(starry, irisCx, irisCy + 1, 9.5, 255, 248, 205, 240);
-  drawStarSparkle(starry, irisCx - 6, irisCy - 5, 4.2, 255, 255, 255, 235);
-  drawStarSparkle(starry, irisCx + 6.5, irisCy + 5, 3.8, 195, 235, 255, 225);
+  const centerMaster = [
+    FX0 + (irisCx / CW) * FW,
+    FY0 + (irisCy / CH) * FH,
+  ];
 
   return {
-    sclera,
-    iris,
-    hiMain,
-    hiSub,
-    starry,
-    lashesUpper,
-    lashesLower,
-    crease,
-    center: [irisCx, irisCy],
+    sclera: placeCropOnCanvas(scleraC),
+    iris: placeCropOnCanvas(irisC),
+    pupil: placeCropOnCanvas(pupilC),
+    hiMain: placeCropOnCanvas(hiMainC),
+    hiSub: placeCropOnCanvas(hiSubC),
+    starry: placeCropOnCanvas(starryC),
+    lashesUpper: placeCropOnCanvas(lashesUpperC),
+    lashesLower: placeCropOnCanvas(lashesLowerC),
+    crease: placeCropOnCanvas(creaseC),
+    center: centerMaster,
   };
 }
 
 /**
- * Extract 5-layer AIUEO / VBridger mouth kit from sheet_expr_happy + master_front.
+ * Extract 7-layer VBridger + ARKit Mouth Kit + original closed smile & nose directly from
+ * the 1024x1024 high-res isolated crops.
  */
-function extractMouthLayers(exprSheet, masterSheet, faceSheet) {
-  const xMin = 404, xMax = 460, yMin = 264, yMax = 300;
-  const cavity = createEmpty(W, H);
-  const teeth = createEmpty(W, H);
-  const tongue = createEmpty(W, H);
-  const lipOpen = createEmpty(W, H);
-  const pout = createEmpty(W, H);
-  const closed = createEmpty(W, H);
+function extractHighResMouthAndNose(cropClosedNose, cropOpen, cropTongueOut) {
+  const CW = cropClosedNose.width;
+  const CH = cropClosedNose.height;
 
-  // Measure open mouth center
-  const mb = alphaBounds(
-    copyFiltered(exprSheet, (x, y) => x >= xMin && x <= xMax && y >= yMin && y <= yMax),
-    20
-  );
-  const mcx = mb ? (mb.minX + mb.maxX) * 0.5 : 431.5;
-  const mcy = mb ? (mb.minY + mb.maxY) * 0.5 : 280.5;
+  // Split nose (y < 513) and authentic closed smile (y >= 513) cleanly.
+  // Boost thin smile-line contrast before 5.8x downscale so the delicate dark smile arc stays
+  // razor-sharp on the 864x1152 full-body canvas, matching master_front.png 1:1.
+  const noseC = copyFiltered(cropClosedNose, (x, y) => y < 513);
+  const closedC = copyFiltered(cropClosedNose, (x, y, r, g, b, a) => {
+    if (y < 513) return false;
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    // Strip near-white background halo pixels that wash out the thin smile line during downscale
+    if (lum > 246 && a < 220) return false;
+    // Slightly deepen the dark smile stroke so 1px-thin lineart stays crisp after downscaling
+    if (lum < 155) {
+      return [clamp(r - 22, 35, 255), clamp(g - 20, 22, 255), clamp(b - 18, 22, 255), Math.min(255, Math.round(a * 1.15))];
+    }
+    return [r, g, b, a];
+  });
+  const nose = placeCropOnCanvas(noseC);
+  const closed = placeCropOnCanvas(closedC);
 
-  for (let y = yMin; y <= yMax; y++) {
-    for (let x = xMin; x <= xMax; x++) {
+  // Reinforce the exact smile stroke from master_front vs face_clean so neutral matches 1:1
+  for (let y = 232; y <= 246; y++) {
+    for (let x = 414; x <= 440; x++) {
       const i = (y * W + x) * 4;
-      const r = exprSheet.data[i], g = exprSheet.data[i + 1], b = exprSheet.data[i + 2], a = exprSheet.data[i + 3];
-      if (a < 15) continue;
+      const mr = master.data[i], mg = master.data[i + 1], mb = master.data[i + 2], ma = master.data[i + 3];
+      const fr = faceClean.data[i], fg = faceClean.data[i + 1], fb = faceClean.data[i + 2];
+      if (ma < 200) continue;
+      const diff = (fr - mr) + (fg - mg) + (fb - mb);
+      if (diff > 36) {
+        const k = smoothstep(36, 120, diff);
+        blendPixel(closed, x, y, clamp(mr - 12, 55, 195), clamp(mg - 12, 35, 155), clamp(mb - 10, 35, 145), Math.round(235 * k));
+      }
+    }
+  }
+
+  const cb = alphaBounds(closed, 20);
+  const mcx = cb ? (cb.minX + cb.maxX) * 0.5 : 426.5;
+  const mcy = cb ? (cb.minY + cb.maxY) * 0.5 : 239.5;
+  const cmTop = cb ? cb.minY : 236.0;
+
+  // Split high-res cropOpen into cavity, teeth, tongue, lip_open
+  const ob = alphaBounds(cropOpen, 20);
+  const oCx = ob ? (ob.minX + ob.maxX) * 0.5 : 480;
+  const oTop = ob ? ob.minY : 522;
+  const oBot = ob ? ob.maxY : 608;
+  const oH = Math.max(1, oBot - oTop);
+
+  const cavityC = createEmpty(CW, CH);
+  const teethC = createEmpty(CW, CH);
+  const tongueC = createEmpty(CW, CH);
+  const lipOpenC = createEmpty(CW, CH);
+
+  for (let y = Math.max(0, oTop - 4); y <= Math.min(CH - 1, oBot + 4); y++) {
+    for (let x = Math.max(0, (ob?.minX ?? 400) - 4); x <= Math.min(CW - 1, (ob?.maxX ?? 560) + 4); x++) {
+      const i = (y * CW + x) * 4;
+      const r = cropOpen.data[i], g = cropOpen.data[i + 1], b = cropOpen.data[i + 2], a = cropOpen.data[i + 3];
+      if (a < 10) continue;
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
       const sat = Math.max(r, g, b) - Math.min(r, g, b);
+      const relY = (y - oTop) / oH;
 
-      // Entire open mouth silhouette defines cavity stencil mask (dark berry interior)
-      cavity.data[i] = Math.min(r, 118);
-      cavity.data[i + 1] = Math.min(g, 52);
-      cavity.data[i + 2] = Math.min(b, 64);
-      cavity.data[i + 3] = a;
+      // Solid dark berry interior across entire silhouette (zero holes!)
+      cavityC.data[i] = 116;
+      cavityC.data[i + 1] = 48;
+      cavityC.data[i + 2] = 62;
+      cavityC.data[i + 3] = a;
 
-      // Upper white teeth
-      if (lum > 205 && sat < 35 && y <= mcy - 1) {
-        teeth.data[i] = 255;
-        teeth.data[i + 1] = 252;
-        teeth.data[i + 2] = 252;
-        teeth.data[i + 3] = a;
-      } else if (r > g + 22 && lum > 115 && y >= mcy - 2) {
-        // Soft pink tongue
-        tongue.data[i] = r;
-        tongue.data[i + 1] = g;
-        tongue.data[i + 2] = b;
-        tongue.data[i + 3] = a;
-      } else if (lum < 115) {
-        // Outer dark lip outline
-        lipOpen.data[i] = r;
-        lipOpen.data[i + 1] = g;
-        lipOpen.data[i + 2] = b;
-        lipOpen.data[i + 3] = a;
+      if (lum > 185 && sat < 45 && relY < 0.36) {
+        teethC.data[i] = 255;
+        teethC.data[i + 1] = 252;
+        teethC.data[i + 2] = 253;
+        teethC.data[i + 3] = a;
+      } else if (r > g + 35 && lum > 118 && relY > 0.42) {
+        tongueC.data[i] = r;
+        tongueC.data[i + 1] = g;
+        tongueC.data[i + 2] = b;
+        tongueC.data[i + 3] = a;
+      } else if (lum < 88) {
+        lipOpenC.data[i] = r;
+        lipOpenC.data[i + 1] = g;
+        lipOpenC.data[i + 2] = b;
+        lipOpenC.data[i + 3] = a;
       }
     }
   }
 
-  // Dedicated O/U pout mouth (cute soft berry oval with clean dark anime outline)
-  drawFilledEllipse(pout, mcx, mcy + 1, 7.2, 6.2, 128, 64, 76, 255, 1.0);
-  drawFilledEllipse(pout, mcx, mcy + 1.5, 5.4, 4.5, 224, 134, 146, 255, 0.9);
-  drawFilledEllipse(pout, mcx, mcy - 0.5, 4.6, 2.2, 112, 52, 66, 200, 0.8);
+  // Align open mouth top lip right onto Maia's closed smile line
+  const openTopMaster = FY0 + (oTop / CH) * FH;
+  const openCxMaster = FX0 + (oCx / CW) * FW;
+  const openShiftX = mcx - openCxMaster;
+  const openShiftY = (cmTop - 0.5) - openTopMaster;
 
-  // Extract Maia's exact gentle closed smile from master_front vs face_clean
-  for (let y = 272; y <= 288; y++) {
-    for (let x = 410; x <= 454; x++) {
-      const i = (y * W + x) * 4;
-      const mr = masterSheet.data[i], mg = masterSheet.data[i + 1], mb2 = masterSheet.data[i + 2], ma = masterSheet.data[i + 3];
-      const fr = faceSheet.data[i], fg = faceSheet.data[i + 1], fb = faceSheet.data[i + 2];
-      if (ma < 200) continue;
-      const diff = (fr - mr) + (fg - mg) + (fb - mb2);
-      if (diff > 45) {
-        const k = smoothstep(45, 140, diff);
-        closed.data[i] = clamp(mr - 20, 40, 160);
-        closed.data[i + 1] = clamp(mg - 20, 25, 120);
-        closed.data[i + 2] = clamp(mb2 - 15, 25, 120);
-        closed.data[i + 3] = Math.round(255 * k);
-      }
-    }
-  }
+  const cavity = placeCropOnCanvas(cavityC, openShiftX, openShiftY);
+  const teeth = placeCropOnCanvas(teethC, openShiftX, openShiftY);
+  const tongue = placeCropOnCanvas(tongueC, openShiftX, openShiftY);
+  const lipOpen = placeCropOnCanvas(lipOpenC, openShiftX, openShiftY);
 
-  return { cavity, teeth, tongue, lipOpen, pout, closed, center: [mcx, mcy] };
+  // Clean stray dark horizontal lip tips extending outside the pink tongue body in fb_crop_tongue_out
+  const cleanTongueOutC = copyFiltered(cropTongueOut, (x, y, r, g, b, a) => {
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    // Strip the dark top lip line corners extending left/right of the tongue (y < 559 and dark)
+    if (y < 559 && lum < 120 && (x < 448 || x > 512)) return false;
+    return [r, g, b, a];
+  });
+  const tb = alphaBounds(cleanTongueOutC, 20);
+  const tCxMaster = FX0 + (((tb ? (tb.minX + tb.maxX) * 0.5 : 480) / CW) * FW);
+  const tTopMaster = FY0 + (((tb ? tb.minY : 550) / CH) * FH);
+  const tongueOut = placeCropOnCanvas(cleanTongueOutC, mcx - tCxMaster, (mcy - 0.5) - tTopMaster);
+
+  // Dedicated O/U pout mouth scaled cleanly for Maia's full-body face size
+  const pout = createEmpty(W, H);
+  drawFilledEllipse(pout, mcx, mcy + 1.0, 5.2, 4.4, 92, 42, 52, 255, 0.8);
+  drawFilledEllipse(pout, mcx, mcy + 1.2, 4.0, 3.3, 134, 56, 70, 255, 0.6);
+  drawFilledEllipse(pout, mcx, mcy + 2.4, 3.0, 1.8, 232, 132, 140, 235, 0.7);
+
+  return { nose, cavity, teeth, tongue, lipOpen, pout, closed, tongueOut, center: [mcx, mcy] };
 }
 
-/**
- * Extract Maia's delicate anime nose from master_front vs face_clean.
- */
-function extractNose(masterSheet, faceSheet) {
-  const nose = createEmpty(W, H);
-  for (let y = 246; y <= 262; y++) {
-    for (let x = 423; x <= 440; x++) {
-      const i = (y * W + x) * 4;
-      const mr = masterSheet.data[i], mg = masterSheet.data[i + 1], mb = masterSheet.data[i + 2];
-      const fr = faceSheet.data[i], fg = faceSheet.data[i + 1], fb = faceSheet.data[i + 2];
-      const diff = (fr - mr) + (fg - mg) + (fb - mb);
-      if (diff > 32) {
-        const k = smoothstep(32, 110, diff);
-        nose.data[i] = clamp(mr - 15, 65, 185);
-        nose.data[i + 1] = clamp(mg - 15, 45, 145);
-        nose.data[i + 2] = clamp(mb - 10, 45, 135);
-        nose.data[i + 3] = Math.round(255 * k);
-      }
-    }
-  }
-  if (!alphaBounds(nose, 20)) {
-    drawFilledEllipse(nose, 431, 254, 1.5, 2.2, 135, 92, 84, 210, 0.8);
-  }
-  return nose;
-}
-
-/**
- * Build soft jaw/chin cast shadow clipped onto body_inner.
- */
 function buildNeckShadow() {
   const sh = createEmpty(W, H);
-  drawFilledEllipse(sh, 431, 326, 30, 14, 112, 72, 92, 85, 6.0);
+  drawFilledEllipse(sh, 426.5, 265, 22, 10, 112, 70, 90, 82, 5.0);
   return sh;
 }
 
-/**
- * Separate ears+earrings from round silver wire glasses in sheet_glasses_ears.
- */
+function buildBeautyMark() {
+  const mole = createEmpty(W, H);
+  // Subtle optional beauty mark on viewer-left lower cheek (proportional to full-body face)
+  drawFilledEllipse(mole, 412.5, 245.5, 1.35, 1.35, 72, 50, 52, 230, 0.5);
+  return mole;
+}
+
 function extractGlassesAndEars(glSheet) {
   const earR = createEmpty(W, H);
   const earL = createEmpty(W, H);
@@ -436,31 +567,33 @@ function extractGlassesAndEars(glSheet) {
   const earringL = createEmpty(W, H);
   const glasses = createEmpty(W, H);
 
-  for (let y = 188; y <= 305; y++) {
-    for (let x = 325; x <= 538; x++) {
+  // Exact lens centers on 864x1152 so lower-outer earlobe lineart never leaks onto glasses
+  const lensRCx = 400.5, lensLCx = 453.0, lensCy = 206.0, lensMaxR2 = 22.8 * 22.8;
+
+  for (let y = 178; y <= 258; y++) {
+    for (let x = 358; x <= 496; x++) {
       const i = (y * W + x) * 4;
       const r = glSheet.data[i], g = glSheet.data[i + 1], b = glSheet.data[i + 2], a = glSheet.data[i + 3];
       if (a < 8) continue;
 
       const isWarmSkin = r > b + 12 && r > 120;
-      const isLeftEarring = x <= 372 && y >= 253 && !isWarmSkin;
-      const isRightEarring = x >= 492 && y >= 253 && !isWarmSkin;
-      const isLeftEarZone = x <= 363 && (isWarmSkin || y >= 220);
-      const isRightEarZone = x >= 500 && (isWarmSkin || y >= 220);
+      const dR2 = (x - lensRCx) * (x - lensRCx) + (y - lensCy) * (y - lensCy);
+      const dL2 = (x - lensLCx) * (x - lensLCx) + (y - lensCy) * (y - lensCy);
+      const onLensOrHinge = dR2 <= lensMaxR2 || dL2 <= lensMaxR2 || (y >= 198 && y <= 207 && x >= 375 && x <= 478);
+
+      // Earrings hang strictly below the earlobes (y >= 227) and outside the glasses lenses
+      const isLeftEarring = x <= 386 && y >= 227 && !isWarmSkin;
+      const isRightEarring = x >= 468 && y >= 227 && !isWarmSkin;
 
       if (isLeftEarring) {
         earringR.data[i] = r; earringR.data[i + 1] = g; earringR.data[i + 2] = b; earringR.data[i + 3] = a;
       } else if (isRightEarring) {
         earringL.data[i] = r; earringL.data[i + 1] = g; earringL.data[i + 2] = b; earringL.data[i + 3] = a;
-      } else if ((x <= 365 && isWarmSkin) || (x <= 355 && y >= 210 && y < 262)) {
-        earR.data[i] = r; earR.data[i + 1] = g; earR.data[i + 2] = b; earR.data[i + 3] = a;
-      } else if ((x >= 498 && isWarmSkin) || (x >= 508 && y >= 210 && y < 262)) {
-        earL.data[i] = r; earL.data[i + 1] = g; earL.data[i + 2] = b; earL.data[i + 3] = a;
-      } else if (x >= 352 && x <= 512 && y <= 262 && !isWarmSkin) {
+      } else if (onLensOrHinge && x >= 375 && x <= 478 && y <= 232 && !isWarmSkin) {
         glasses.data[i] = r; glasses.data[i + 1] = g; glasses.data[i + 2] = b; glasses.data[i + 3] = a;
-      } else if (isLeftEarZone && y < 262) {
+      } else if (x <= 388 && y < 230) {
         earR.data[i] = r; earR.data[i + 1] = g; earR.data[i + 2] = b; earR.data[i + 3] = a;
-      } else if (isRightEarZone && y < 262) {
+      } else if (x >= 466 && y < 230) {
         earL.data[i] = r; earL.data[i + 1] = g; earL.data[i + 2] = b; earL.data[i + 3] = a;
       }
     }
@@ -468,13 +601,10 @@ function extractGlassesAndEars(glSheet) {
   return { earR, earL, earringR, earringL, glasses };
 }
 
-/**
- * Create a clean 256x256 portrait avatar crop from master_front.
- */
 function createAvatar(master) {
   const size = 256;
   const out = createEmpty(size, size);
-  const srcX0 = 264, srcY0 = 40, srcSpan = 336;
+  const srcX0 = 304, srcY0 = 90, srcSpan = 246;
   for (let y = 0; y < size; y++) {
     const sy = clamp(Math.floor(srcY0 + (y / size) * srcSpan), 0, H - 1);
     for (let x = 0; x < size; x++) {
@@ -490,206 +620,222 @@ function createAvatar(master) {
   return out;
 }
 
-// ── Load all 12 verified native-RGBA NB3 sheets ──
+// ── Load all verified native-RGBA Full-Body NB3 sheets ──
 const master = loadNative('master_front.png');
-const backHair = loadNative('sheet_back_hair.png');
-const bodyInner = loadNative('sheet_body_inner.png');
-const cardiganTorso = loadNative('sheet_cardigan_torso.png');
-const armsSheet = loadNative('sheet_arms.png');
-const skirtSheet = loadNative('sheet_skirt.png');
-const faceClean = loadNative('sheet_face_clean.png');
-const frontHair = loadNative('sheet_front_hair.png');
-const sideHair = loadNative('sheet_side_hair.png');
-const eyesBrows = loadNative('sheet_eyes_brows.png');
-const glassesEars = loadNative('sheet_glasses_ears.png');
-const exprHappy = loadNative('sheet_expr_happy.png');
-const backHairBondol = loadNative('sheet_back_hair_bondol.png');
-const frontHairBondol = loadNative('sheet_front_hair_bondol.png');
-const bodyInnerCasual = loadNative('sheet_body_inner_casual.png');
-const armsCasualSheet = loadNative('sheet_arms_casual.png');
-const flannelCasualRaw = loadNative('sheet_flannel_casual.png');
-const backHairKonde = loadNative('sheet_back_hair_konde.png');
-const frontHairKonde = loadNative('sheet_front_hair_konde.png');
-const bodyInnerKebaya = loadNative('sheet_body_inner_kebaya.png');
-const armsKebayaSheet = loadNative('sheet_arms_kebaya.png');
+const backHair = loadNative('fb_back_hair.png');
+const bodyInner = loadNative('fb_body_inner.png');
+const cardiganTorso = loadNative('fb_cardigan_torso.png');
+const armsSheet = loadNative('fb_arms.png');
+const skirtSheet = loadNative('fb_skirt.png');
+const faceClean = loadNative('fb_face_clean.png');
+const frontHairRaw = loadNative('fb_front_hair.png');
+const sideHairRaw = loadNative('fb_side_hair.png');
+const glassesEars = loadNative('fb_glasses_ears.png');
 
-function transformPng(src, cx, cy, scaleX, scaleY, shiftX, shiftY) {
-  const out = createEmpty(W, H);
-  for (let y = 0; y < H; y++) {
-    const sy = (y - cy - shiftY) / scaleY + cy;
-    const sy0 = Math.floor(sy);
-    if (sy0 < 0 || sy0 >= H - 1) continue;
-    const fy = sy - sy0;
-    for (let x = 0; x < W; x++) {
-      const sx = (x - cx - shiftX) / scaleX + cx;
-      const sx0 = Math.floor(sx);
-      if (sx0 < 0 || sx0 >= W - 1) continue;
-      const fx = sx - sx0;
-      const i00 = (sy0 * W + sx0) * 4;
-      const i10 = i00 + 4;
-      const i01 = i00 + W * 4;
-      const i11 = i01 + 4;
-      const w00 = (1 - fx) * (1 - fy);
-      const w10 = fx * (1 - fy);
-      const w01 = (1 - fx) * fy;
-      const w11 = fx * fy;
-      const a = src.data[i00 + 3] * w00 + src.data[i10 + 3] * w10 + src.data[i01 + 3] * w01 + src.data[i11 + 3] * w11;
-      if (a < 1) continue;
-      const di = (y * W + x) * 4;
-      out.data[di] = Math.round((src.data[i00] * src.data[i00 + 3] * w00 + src.data[i10] * src.data[i10 + 3] * w10 + src.data[i01] * src.data[i01 + 3] * w01 + src.data[i11] * src.data[i11 + 3] * w11) / a);
-      out.data[di + 1] = Math.round((src.data[i00 + 1] * src.data[i00 + 3] * w00 + src.data[i10 + 1] * src.data[i10 + 3] * w10 + src.data[i01 + 1] * src.data[i01 + 3] * w01 + src.data[i11 + 1] * src.data[i11 + 3] * w11) / a);
-      out.data[di + 2] = Math.round((src.data[i00 + 2] * src.data[i00 + 3] * w00 + src.data[i10 + 2] * src.data[i10 + 3] * w10 + src.data[i01 + 2] * src.data[i01 + 3] * w01 + src.data[i11 + 2] * src.data[i11 + 3] * w11) / a);
-      out.data[di + 3] = Math.round(a);
-    }
-  }
-  return out;
+function loadVariant(file) {
+  return loadRequiredPng(VARIANTS_DIR, file, W, H);
 }
 
-const armRCasual = copyFiltered(armsCasualSheet, (x) => x < 432);
-const armLCasual = copyFiltered(armsCasualSheet, (x) => x >= 432);
-const armRKebaya = copyFiltered(armsKebayaSheet, (x) => x < 432);
-const armLKebaya = copyFiltered(armsKebayaSheet, (x) => x >= 432);
-// Align waist flannel knot cleanly onto the white pants waistband (~y=650)
-const flannelCasual = transformPng(flannelCasualRaw, 431, 600, 0.84, 0.84, 0, 102);
+// Load mapped full-body wardrobe & accessory variant layers (Bondol hairstyle, Casual & Streetwear outfits, 4 head props)
+const backHairBondol = loadVariant('mapped_back_hair_bondol.png');
+const hairBangsBondol = loadVariant('mapped_hair_bangs_bondol.png');
 
-// Split arms L/R
-const armR = copyFiltered(armsSheet, (x) => x < 432);
-const armL = copyFiltered(armsSheet, (x) => x >= 432);
+const bodyCasualInner = loadVariant('fb_body_casual_inner.png');
+const armRCasual = loadVariant('mapped_arm_R_casual.png');
+const armLCasual = loadVariant('mapped_arm_L_casual.png');
+const skirtFlannelCasual = loadVariant('mapped_skirt_flannel_casual.png');
 
-// Split side hair L/R (trim top crown arch above y=158 with soft fade so it stays cleanly tucked under hair_bangs)
-const hairSideR = copyFiltered(sideHair, (x, y, r, g, b, a) => {
-  if (x >= 432 || y < 145) return false;
-  const k = smoothstep(145, 175, y);
+const bodyHoodBackStreetwear = loadVariant('mapped_body_hood_back_streetwear.png');
+const armRStreetwear = loadVariant('mapped_arm_R_streetwear.png');
+const armLStreetwear = loadVariant('mapped_arm_L_streetwear.png');
+const skirtStreetwear = loadVariant('mapped_skirt_streetwear.png');
+const jacketTorsoStreetwear = loadVariant('mapped_jacket_torso_streetwear.png');
+
+const propHeadHeadphones = loadVariant('mapped_prop_head_headphones.png');
+const propHeadCatEars = loadVariant('mapped_prop_head_cat_ears.png');
+const propHatBeret = loadVariant('mapped_prop_hat_beret.png');
+const propHatBeanie = loadVariant('mapped_prop_hat_beanie.png');
+
+const cropEyesBrows = loadNative('fb_crop_eyes_brows.png', 1024, 1024);
+const cropClosedEyes = loadNative('fb_crop_closed_eyes.png', 1024, 1024);
+const cropMouthClosedNose = loadNative('fb_crop_mouth_closed_nose.png', 1024, 1024);
+const cropBlush = loadNative('fb_crop_blush.png', 1024, 1024);
+const cropOpenMouth = loadNative('fb_crop_open_mouth.png', 1024, 1024);
+const cropTongueOut = loadNative('fb_crop_tongue_out.png', 1024, 1024);
+
+// Split arms L/R cleanly around body center x=427
+const armR = copyFiltered(armsSheet, (x) => x < 427);
+const armL = copyFiltered(armsSheet, (x) => x >= 427);
+
+// Split side hair L/R cleanly (feathered top root tucked under hair_bangs)
+const hairSideR = copyFiltered(sideHairRaw, (x, y, r, g, b, a) => {
+  if (x >= 427 || y < 160) return false;
+  const k = smoothstep(160, 185, y);
   return [r, g, b, Math.round(a * k)];
 });
-const hairSideL = copyFiltered(sideHair, (x, y, r, g, b, a) => {
-  if (x < 432 || y < 145) return false;
-  const k = smoothstep(145, 175, y);
+const hairSideL = copyFiltered(sideHairRaw, (x, y, r, g, b, a) => {
+  if (x < 427 || y < 160) return false;
+  const k = smoothstep(160, 185, y);
   return [r, g, b, Math.round(a * k)];
 });
 
-// Split brows L/R
-const browR = copyFiltered(eyesBrows, (x, y) => x < 432 && y <= 192);
-const browL = copyFiltered(eyesBrows, (x, y) => x >= 432 && y <= 192);
-
-// Split happy closed eyes L/R
-const eyeRClosed = copyFiltered(exprHappy, (x, y) => x < 432 && y <= 245);
-const eyeLClosed = copyFiltered(exprHappy, (x, y) => x >= 432 && y <= 245);
-
-// Split ribbon tail on Maia's left temple braid (viewer right x >= 543, y >= 186) for gentle secondary flutter!
-const ribbonL = copyFiltered(frontHair, (x, y, r, g, b) => {
-  const isRibbonColor = r > 110 || b > 125; // cream/blue ribbon vs dark charcoal hair
-  return x >= 543 && y >= 186 && isRibbonColor;
-});
-const hairBangs = copyFiltered(frontHair, (x, y, r, g, b) => {
+// Split braid ribbon (cream-to-blue ribbon at viewer-right x>=496, y=180..242)
+// and trim lower hanging side locks from frontHairRaw (since hair_side_R/L own them!)
+const ribbonL = copyFiltered(frontHairRaw, (x, y, r, g, b) => {
   const isRibbonColor = r > 110 || b > 125;
-  return !(x >= 543 && y >= 186 && isRibbonColor);
+  return x >= 496 && y >= 180 && y <= 244 && isRibbonColor;
+});
+const hairBangs = copyFiltered(frontHairRaw, (x, y, r, g, b, a) => {
+  const isRibbonColor = r > 110 || b > 125;
+  if (x >= 496 && y >= 180 && y <= 244 && isRibbonColor) return false;
+  // Softly fade out lower hanging side locks below y=226..244 (side_hair owns them!)
+  if (y > 246) return false;
+  if (y > 224) {
+    const k = 1 - smoothstep(224, 246, y);
+    return [r, g, b, Math.round(a * k)];
+  }
+  return [r, g, b, a];
 });
 
-const eyeR = extractEyeLayers(eyesBrows, 'R');
-const eyeL = extractEyeLayers(eyesBrows, 'L');
-const mouth = extractMouthLayers(exprHappy, master, faceClean);
-const nose = extractNose(master, faceClean);
+// Split eyebrows & happy closed eyes from 1024x1024 crops (mid x=480)
+const browR = placeCropOnCanvas(copyFiltered(cropEyesBrows, (x, y) => x < 480 && y < 245));
+const browL = placeCropOnCanvas(copyFiltered(cropEyesBrows, (x, y) => x >= 480 && y < 245));
+const eyeRClosed = placeCropOnCanvas(copyFiltered(cropClosedEyes, (x) => x < 480));
+const eyeLClosed = placeCropOnCanvas(copyFiltered(cropClosedEyes, (x) => x >= 480));
+
+const eyeR = extractHighResEye(cropEyesBrows, 'R');
+const eyeL = extractHighResEye(cropEyesBrows, 'L');
+const mouth = extractHighResMouthAndNose(cropMouthClosedNose, cropOpenMouth, cropTongueOut);
+const blush = placeCropOnCanvas(cropBlush);
+const faceMole = buildBeautyMark();
 const neckShadow = buildNeckShadow();
 const { earR, earL, earringR, earringL, glasses } = extractGlassesAndEars(glassesEars);
 
-// ── Atomic pack writer (schema 2, pixel-space pivots & anchors) ──
+// Measure face_base chinHeight accurately for 3D faceTurn
+const fbBounds = alphaBounds(faceClean, 20);
+const eyeMidY = (eyeL.center[1] + eyeR.center[1]) * 0.5;
+const eyeSpan = Math.abs(eyeL.center[0] - eyeR.center[0]);
+const eyeToChin = (fbBounds ? fbBounds.maxY : 261) - eyeMidY;
+const chinHeight = Number(clamp(0.98 * ((eyeToChin / eyeSpan) / 1.0985), 0.75, 1.35).toFixed(2));
+
 const writer = createAtomicPackWriter(TARGET_DIR, PACK_ID, W, H);
 
 try {
-  // 0: Back hair (long default + bondol short bob variant)
+  // 0-1: Back hair (long default + Bondol short bob, 100% opaque behind face)
   writer.registerPart({
-    id: 'back_hair', name: 'Back Hair (Long)', nameZh: '后发（长卷发）', group: 'hair',
-    png: backHair, pivotPx: [431, 180], meshCols: 16, meshRows: 14,
+    id: 'back_hair', name: 'Back Hair (Long Wavy)', nameZh: '后发（长卷发）', group: 'hair',
+    png: backHair, pivotPx: [426.5, 165], meshCols: 16, meshRows: 14,
   });
   writer.registerPart({
     id: 'back_hair_bondol', name: 'Back Hair (Bondol)', nameZh: '后发（波波头短发）', group: 'hair',
-    png: backHairBondol, pivotPx: [431, 180], meshCols: 14, meshRows: 12, visible: false, includeInSanity: false,
-  });
-  writer.registerPart({
-    id: 'back_hair_konde', name: 'Back Hair (Konde & Hibiscus)', nameZh: '后发（传统发髻与扶桑花）', group: 'hair',
-    png: backHairKonde, pivotPx: [431, 180], meshCols: 12, meshRows: 12, visible: false, includeInSanity: false,
+    png: backHairBondol, pivotPx: [426.6, 177.6], meshCols: 14, meshRows: 12, visible: false, includeInSanity: false,
   });
 
-  // 1-2: Arms (cardigan default + casual tee variant)
+  // 2: Streetwear hoodie back collar (behind neck/arms)
+  writer.registerPart({
+    id: 'body_hood_back_streetwear', name: 'Hoodie Back Collar', nameZh: '卫衣后领', group: 'body',
+    png: bodyHoodBackStreetwear, pivotPx: [424.4, 281.9], meshCols: 8, meshRows: 6, visible: false, includeInSanity: false,
+  });
+
+  // 3-6: Arms (Cardigan default + Casual)
   writer.registerPart({
     id: 'arm_R', name: 'Right Arm & Cardigan Sleeve', nameZh: '右臂与针织袖', group: 'body',
-    png: armR, pivotPx: [318, 392], meshCols: 10, meshRows: 14,
+    png: armR, pivotPx: [350, 312], meshCols: 10, meshRows: 14,
   });
   writer.registerPart({
     id: 'arm_L', name: 'Left Arm & Cardigan Sleeve', nameZh: '左臂与针织袖', group: 'body',
-    png: armL, pivotPx: [546, 392], meshCols: 10, meshRows: 14,
+    png: armL, pivotPx: [502, 312], meshCols: 10, meshRows: 14,
   });
   writer.registerPart({
     id: 'arm_R_casual', name: 'Right Arm (Casual Tee)', nameZh: '右臂（白T恤）', group: 'body',
-    png: armRCasual, pivotPx: [318, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    png: armRCasual, pivotPx: [355.2, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
   });
   writer.registerPart({
     id: 'arm_L_casual', name: 'Left Arm (Casual Tee)', nameZh: '左臂（白T恤）', group: 'body',
-    png: armLCasual, pivotPx: [546, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
-  });
-  writer.registerPart({
-    id: 'arm_R_kebaya', name: 'Right Arm (Kebaya)', nameZh: '右臂（巴迪克可巴雅）', group: 'body',
-    png: armRKebaya, pivotPx: [318, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
-  });
-  writer.registerPart({
-    id: 'arm_L_kebaya', name: 'Left Arm (Kebaya)', nameZh: '左臂（巴迪克可巴雅）', group: 'body',
-    png: armLKebaya, pivotPx: [546, 392], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    png: armLCasual, pivotPx: [494.9, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
   });
 
-  // 3-4: Inner body & neck shadow (cardigan default + casual tee variant)
+  // 7-9: Full-body inner torsos (Cardigan/Streetwear base + Casual) & neck shadow
   writer.registerPart({
-    id: 'body_inner', name: 'Inner Camisole, Neck & Stockings', nameZh: '内搭躯干、颈部与过膝袜', group: 'body',
-    png: bodyInner, pivotPx: [431, 610], meshCols: 16, meshRows: 36,
+    id: 'body_inner', name: 'Inner Body, Stockings & Sneakers', nameZh: '内搭躯干、过膝袜与运动鞋', group: 'body',
+    png: bodyInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36,
   });
   writer.registerPart({
     id: 'body_casual_inner', name: 'Casual White Tee & Wide Pants', nameZh: '休闲白T恤与白阔腿裤', group: 'body',
-    png: bodyInnerCasual, pivotPx: [431, 610], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
-  });
-  writer.registerPart({
-    id: 'body_kebaya_inner', name: 'Maroon Kebaya & Batik Skirt', nameZh: '酒红刺绣可巴雅与巴迪克裙', group: 'body',
-    png: bodyInnerKebaya, pivotPx: [431, 610], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
+    png: bodyCasualInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
   });
   writer.registerPart({
     id: 'neck_shadow', name: 'Neck Jaw Shadow', nameZh: '下颌投影', group: 'body',
-    png: neckShadow, pivotPx: [431, 324], meshCols: 6, meshRows: 4, clipBy: 'body_inner',
+    png: neckShadow, pivotPx: [426.5, 265], meshCols: 6, meshRows: 4, clipBy: 'body_inner',
   });
 
-  // 5-6: Plaid skirt, waist flannel & cream cardigan torso
+  // 10-11: Streetwear sleeves (in front of body_inner shoulders, behind hoodie torso)
+  writer.registerPart({
+    id: 'arm_R_streetwear', name: 'Right Arm & Hoodie Sleeve', nameZh: '右臂与卫衣袖', group: 'body',
+    png: armRStreetwear, pivotPx: [355.2, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'arm_L_streetwear', name: 'Left Arm & Hoodie Sleeve', nameZh: '左臂与卫衣袖', group: 'body',
+    png: armLStreetwear, pivotPx: [494.9, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+  });
+
+  // 12-16: Skirts & outerwear torso panels
   writer.registerPart({
     id: 'skirt_pleated', name: 'Plaid Pleated Skirt & Belt', nameZh: '格纹百褶裙与皮带', group: 'body',
-    png: skirtSheet, pivotPx: [431, 650], meshCols: 16, meshRows: 14,
+    png: skirtSheet, pivotPx: [426.5, 468], meshCols: 16, meshRows: 14,
   });
   writer.registerPart({
     id: 'skirt_flannel_casual', name: 'Waist-Tied Plaid Flannel', nameZh: '系腰格纹法兰绒衬衫', group: 'body',
-    png: flannelCasual, pivotPx: [431, 650], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
+    png: skirtFlannelCasual, pivotPx: [424.4, 462.6], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'skirt_streetwear', name: 'Streetwear Pleated Mini Skirt', nameZh: '街头百褶短裙', group: 'body',
+    png: skirtStreetwear, pivotPx: [424.4, 579.0], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
   });
   writer.registerPart({
     id: 'jacket_torso', name: 'Cable-Knit Cardigan Panels', nameZh: '米白麻花针织开衫', group: 'body',
-    png: cardiganTorso, pivotPx: [431, 470], meshCols: 14, meshRows: 12,
-  });
-
-  // 7-8: Independent ears + star drop earrings
-  writer.registerPart({
-    id: 'ear_R', name: 'Right Ear & Star Earring', nameZh: '右耳与星星耳坠', group: 'head',
-    png: earR, pivotPx: [352, 236], meshCols: 4, meshRows: 4,
+    png: cardiganTorso, pivotPx: [426.5, 360], meshCols: 14, meshRows: 12,
   });
   writer.registerPart({
-    id: 'ear_L', name: 'Left Ear & Star Earring', nameZh: '左耳与星星耳坠', group: 'head',
-    png: earL, pivotPx: [510, 236], meshCols: 4, meshRows: 4,
+    id: 'jacket_torso_streetwear', name: 'Oversized Streetwear Hoodie', nameZh: '宽松街头卫衣', group: 'body',
+    png: jacketTorsoStreetwear, pivotPx: [424.4, 352.3], meshCols: 16, meshRows: 16, visible: false, includeInSanity: false,
   });
 
-  // 9-10: Clean earless face & nose
+  // 7-14: Independent ears + earlobe-locked star earrings, clean earless face base, beauty mark, blush, nose
+  writer.registerPart({
+    id: 'ear_R', name: 'Right Ear', nameZh: '右耳', group: 'head',
+    png: earR, pivotPx: [378, 210], meshCols: 4, meshRows: 4,
+  });
+  writer.registerPart({
+    id: 'ear_L', name: 'Left Ear', nameZh: '左耳', group: 'head',
+    png: earL, pivotPx: [476, 210], meshCols: 4, meshRows: 4,
+  });
+  writer.registerPart({
+    id: 'ear_R_earring', name: 'Right Star Earring', nameZh: '右星星耳坠', group: 'head',
+    png: earringR, pivotPx: [378, 224], meshCols: 4, meshRows: 6,
+  });
+  writer.registerPart({
+    id: 'ear_L_earring', name: 'Left Star Earring', nameZh: '左星星耳坠', group: 'head',
+    png: earringL, pivotPx: [476, 224], meshCols: 4, meshRows: 6,
+  });
   writer.registerPart({
     id: 'face_base', name: 'Face Base', nameZh: '无耳脸底', group: 'head',
-    png: faceClean, pivotPx: [431, 240], meshCols: 14, meshRows: 14,
+    png: faceClean, pivotPx: [426.5, 200], meshCols: 14, meshRows: 14,
+  });
+  writer.registerPart({
+    id: 'face_mole', name: 'Beauty Mark', nameZh: '美人痣', group: 'face',
+    png: faceMole, pivotPx: [412.5, 245.5], meshCols: 2, meshRows: 2, clipBy: 'face_base', visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'blush', name: 'Cheek Blush', nameZh: '腮红', group: 'face',
+    png: blush, pivotPx: [426.5, 218], meshCols: 8, meshRows: 4,
   });
   writer.registerPart({
     id: 'nose', name: 'Nose', nameZh: '鼻尖', group: 'face',
-    png: nose, pivotPx: [431, 254], meshCols: 2, meshRows: 2,
+    png: mouth.nose, pivotPx: [426.5, 220], meshCols: 2, meshRows: 2,
   });
 
-  // 11-28: 7-layer Jelly Eyes (R then L)
+  // 13-32: 10-Layer Jelly Eyes per side (authentic sclera + independent pupil!)
   writer.registerPart({
     id: 'eye_R_sclera', name: 'Right Eye Sclera', nameZh: '右眼眼白', group: 'face',
     png: eyeR.sclera, pivotPx: eyeR.center, meshCols: 8, meshRows: 4,
@@ -705,6 +851,14 @@ try {
   writer.registerPart({
     id: 'eye_L_iris', name: 'Left Eye Iris', nameZh: '左眼蓝宝石虹膜', group: 'face',
     png: eyeL.iris, pivotPx: eyeL.center, meshCols: 6, meshRows: 6, clipBy: 'eye_L_sclera',
+  });
+  writer.registerPart({
+    id: 'eye_R_pupil', name: 'Right Eye Pupil', nameZh: '右眼瞳孔', group: 'face',
+    png: eyeR.pupil, pivotPx: eyeR.center, meshCols: 4, meshRows: 4, clipBy: 'eye_R_sclera',
+  });
+  writer.registerPart({
+    id: 'eye_L_pupil', name: 'Left Eye Pupil', nameZh: '左眼瞳孔', group: 'face',
+    png: eyeL.pupil, pivotPx: eyeL.center, meshCols: 4, meshRows: 4, clipBy: 'eye_L_sclera',
   });
   writer.registerPart({
     id: 'eye_R_highlight_sub', name: 'Right Eye Sub Highlight', nameZh: '右眼副高光', group: 'face',
@@ -763,7 +917,7 @@ try {
     png: eyeLClosed, pivotPx: eyeL.center, meshCols: 8, meshRows: 4, includeInSanity: false,
   });
 
-  // 29-34: 5-layer AIUEO/VBridger Mouth
+  // 33-39: 7-Layer VBridger + ARKit Mouth Kit (authentic closed smile + dedicated mouth_tongue_out!)
   writer.registerPart({
     id: 'mouth_cavity', name: 'Mouth Cavity', nameZh: '口腔内壁', group: 'face',
     png: mouth.cavity, pivotPx: mouth.center, meshCols: 8, meshRows: 6, includeInSanity: false,
@@ -788,80 +942,140 @@ try {
     id: 'mouth_closed', name: 'Closed Gentle Smile', nameZh: '温柔微笑闭口', group: 'face',
     png: mouth.closed, pivotPx: mouth.center, meshCols: 8, meshRows: 4,
   });
+  writer.registerPart({
+    id: 'mouth_tongue_out', name: 'Protruding Tongue (Blep)', nameZh: '吐舌（俏皮）', group: 'face',
+    png: mouth.tongueOut, pivotPx: [mouth.center[0], mouth.center[1] + 1], meshCols: 6, meshRows: 6, includeInSanity: false,
+  });
 
-  // 35-36: Eyebrows
+  // 40-41: Eyebrows
   writer.registerPart({
     id: 'brow_R', name: 'Right Eyebrow', nameZh: '右眉（透眉）', group: 'face',
-    png: browR, pivotPx: [384, 178], meshCols: 8, meshRows: 2,
+    png: browR, pivotPx: [eyeR.center[0], eyeR.center[1] - 24], meshCols: 8, meshRows: 2,
   });
   writer.registerPart({
     id: 'brow_L', name: 'Left Eyebrow', nameZh: '左眉（透眉）', group: 'face',
-    png: browL, pivotPx: [478, 178], meshCols: 8, meshRows: 2,
+    png: browL, pivotPx: [eyeL.center[0], eyeL.center[1] - 24], meshCols: 8, meshRows: 2,
   });
 
-  // 37: Round Silver Wire Glasses
+  // Canonical Glasses (PartRole.GLASSES — rigid 3D skull depth, never squashes like cheek skin!)
   writer.registerPart({
-    id: 'face_glasses', name: 'Round Silver Glasses', nameZh: '银框圆眼镜', group: 'face',
-    png: glasses, pivotPx: [431, 222], meshCols: 10, meshRows: 6,
+    id: 'glasses', name: 'Round Silver Glasses', nameZh: '银框圆眼镜', group: 'accessory',
+    png: glasses, pivotPx: [426.5, 206], meshCols: 8, meshRows: 4,
   });
 
-  // 38-43: Side hair locks, star drop earrings, front bangs + accessories, temple ribbon
+  // Under-bangs head accessories (tucked naturally behind side locks & front bangs)
+  writer.registerPart({
+    id: 'prop_head_headphones', name: 'Wireless Headphones', nameZh: '头戴耳机', group: 'accessory',
+    png: propHeadHeadphones, pivotPx: [426.6, 171.7], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
+  });
+  writer.registerPart({
+    id: 'prop_head_cat_ears', name: 'Cat Ears Headband', nameZh: '猫耳发箍', group: 'accessory',
+    png: propHeadCatEars, pivotPx: [426.6, 142.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
+  });
+
+  // Side hair, front bangs (long + Bondol) & braid-locked ribbon
   writer.registerPart({
     id: 'hair_side_R', name: 'Right Side Hair Lock', nameZh: '右侧鬓发', group: 'hair',
-    png: hairSideR, pivotPx: [345, 190], meshCols: 10, meshRows: 14,
+    png: hairSideR, pivotPx: [368, 175], meshCols: 10, meshRows: 14,
   });
   writer.registerPart({
     id: 'hair_side_L', name: 'Left Side Hair Lock', nameZh: '左侧鬓发', group: 'hair',
-    png: hairSideL, pivotPx: [518, 190], meshCols: 10, meshRows: 14,
+    png: hairSideL, pivotPx: [484, 175], meshCols: 10, meshRows: 14,
   });
   writer.registerPart({
-    id: 'bow_head_earring_R', name: 'Right Star Drop Earring', nameZh: '右星星耳坠', group: 'accessory',
-    png: earringR, pivotPx: [358, 256], meshCols: 4, meshRows: 6,
-  });
-  writer.registerPart({
-    id: 'bow_head_earring_L', name: 'Left Star Drop Earring', nameZh: '左星星耳坠', group: 'accessory',
-    png: earringL, pivotPx: [505, 256], meshCols: 4, meshRows: 6,
-  });
-  writer.registerPart({
-    id: 'hair_bangs', name: 'Front Bangs & Hairpins', nameZh: '前刘海与星形发饰', group: 'hair',
-    png: hairBangs, pivotPx: [431, 130], meshCols: 14, meshRows: 12,
+    id: 'hair_bangs', name: 'Front Bangs & Hairclips', nameZh: '前刘海与星形发夹', group: 'hair',
+    png: hairBangs, pivotPx: [426.5, 145], meshCols: 14, meshRows: 12,
   });
   writer.registerPart({
     id: 'hair_bangs_bondol', name: 'Front Bangs (Bondol)', nameZh: '短发波波头刘海', group: 'hair',
-    png: frontHairBondol, pivotPx: [431, 130], meshCols: 14, meshRows: 12, visible: false, includeInSanity: false,
+    png: hairBangsBondol, pivotPx: [426.6, 148.1], meshCols: 14, meshRows: 12, visible: false, includeInSanity: false,
   });
   writer.registerPart({
-    id: 'hair_bangs_konde', name: 'Front Hairline (Konde)', nameZh: '中分盘发前发', group: 'hair',
-    png: frontHairKonde, pivotPx: [431, 130], meshCols: 12, meshRows: 10, visible: false, includeInSanity: false,
+    id: 'hair_bangs_ribbon_L', name: 'Side Braid Ribbon', nameZh: '侧编发蝴蝶结', group: 'hair',
+    png: ribbonL, pivotPx: [500, 190], meshCols: 6, meshRows: 8,
+  });
+
+  // Over-bangs headwear props
+  writer.registerPart({
+    id: 'prop_hat_beret', name: 'Star Beret', nameZh: '星星贝雷帽', group: 'accessory',
+    png: propHatBeret, pivotPx: [426.6, 139.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
   });
   writer.registerPart({
-    id: 'bow_head_L', name: 'Temple Braid Ribbon', nameZh: '侧辫蝴蝶结丝带', group: 'accessory',
-    png: ribbonL, pivotPx: [552, 192], meshCols: 6, meshRows: 10,
+    id: 'prop_hat_beanie', name: 'Streetwear Beanie', nameZh: '针织冷帽', group: 'accessory',
+    png: propHatBeanie, pivotPx: [426.6, 142.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
   });
 
   writer.writeAvatar(createAvatar(master));
 
   const rig = writer.commit(
     {
-      modelName: 'Maia · Commercial NB3 Live2D',
-      version: '1.0.0-maia-nb3',
-      headPivot: [431, 318],
-      neckPivot: [431, 355],
-      eyeLCenter: [Number(eyeL.center[0].toFixed(2)), Number(eyeL.center[1].toFixed(2))],
-      eyeRCenter: [Number(eyeR.center[0].toFixed(2)), Number(eyeR.center[1].toFixed(2))],
-      mouthCenter: [Number(mouth.center[0].toFixed(2)), Number(mouth.center[1].toFixed(2))],
+      modelName: 'Maia · Full-Body Next-Gen Live2D',
+      version: '2.2.0-maia-fullbody-wardrobe',
+      headPivot: [426.5, 258],
+      neckPivot: [426.5, 282],
+      eyeLCenter: [Number(eyeL.center[0].toFixed(1)), Number(eyeL.center[1].toFixed(1))],
+      eyeRCenter: [Number(eyeR.center[0].toFixed(1)), Number(eyeR.center[1].toFixed(1))],
+      mouthCenter: [Number(mouth.center[0].toFixed(1)), Number(mouth.center[1].toFixed(1))],
+      faceTurn: {
+        chinHeight,
+      },
       bust: {
-        left: [484, 502],
-        right: [380, 502],
-        radius: [62, 54],
-        amount: 0.72,
+        left: [460, 368],
+        right: [392, 368],
+        radius: [40, 34],
+        amount: 0.70,
       },
     },
     SANITY_OUT
   );
 
-  console.log(`SUCCESS: Generated ${rig.parts.length} parts for Maia in ${TARGET_DIR}`);
-  console.log(`Sanity composite written to ${SANITY_OUT}`);
+  // Clean yaw-driven dynamic Z-shift for far-side ears, earrings & side locks
+  // (+AngleX turns toward viewer's right -> viewer-right (_L) is far side; -AngleX -> viewer-left (_R) is far side)
+  // Compute drops dynamically from face_base.zIndex so far-side locks always tuck cleanly right behind face_base!
+  const faceBasePart = rig.parts.find((p) => p.id === 'face_base');
+  const faceBaseZ = faceBasePart ? faceBasePart.zIndex : 27;
+  const dropBehindFace = (partId) => {
+    const p = rig.parts.find((x) => x.id === partId);
+    return p ? (faceBaseZ - p.zIndex - 2) : -38;
+  };
+  const zShifts = {
+    ear_R: { neg: -6, pos: 0, threshold: 14 },
+    ear_L: { neg: 0, pos: -6, threshold: 14 },
+    ear_R_earring: { neg: -6, pos: 0, threshold: 14 },
+    ear_L_earring: { neg: 0, pos: -6, threshold: 14 },
+    hair_side_R: { neg: dropBehindFace('hair_side_R'), pos: 0, threshold: 16 },
+    hair_side_L: { neg: 0, pos: dropBehindFace('hair_side_L'), threshold: 16 },
+    hair_bangs_ribbon_L: { neg: 0, pos: dropBehindFace('hair_bangs_ribbon_L') - 2, threshold: 18 },
+  };
+  const headAttachIds = new Set([
+    'prop_head_headphones',
+    'prop_head_cat_ears',
+    'prop_hat_beret',
+    'prop_hat_beanie',
+  ]);
+  for (const part of rig.parts) {
+    if (zShifts[part.id]) {
+      part.zShiftByAngleX = zShifts[part.id];
+    }
+    if (headAttachIds.has(part.id)) {
+      part.attach = 'head';
+    }
+  }
+  fs.writeFileSync(path.join(TARGET_DIR, 'rig.json'), JSON.stringify(rig, null, 2));
+
+  // Write LICENSE.md after atomic directory swap
+  fs.writeFileSync(
+    path.join(TARGET_DIR, 'LICENSE.md'),
+    `# Maia Character Pack License\n\n` +
+      `- **Character**: Maia (Full-Body v2)\n` +
+      `- **Creator**: blankeistein (https://github.com/blankeistein/maia-live2d-studio)\n` +
+      `- **License**: CC-BY-NC-ND-4.0\n\n` +
+      `All character artwork textures (\`parts/*.png\`, \`avatar.png\`) and rig data (\`rig.json\`) in this directory are licensed under **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC-BY-NC-ND-4.0)**.\n`
+  );
+
+  console.log(
+    `OK: Built Maia Full-Body v2 (${rig.parts.length} parts, chinHeight=${chinHeight}, eyeSpan=${eyeSpan.toFixed(1)}px, eyeR=${eyeR.center.map(n=>n.toFixed(1))}, eyeL=${eyeL.center.map(n=>n.toFixed(1))}, mouth=${mouth.center.map(n=>n.toFixed(1))}) -> ${TARGET_DIR}`
+  );
 } catch (err) {
   writer.abort();
   throw err;

@@ -3083,6 +3083,7 @@ export function App() {
       for (const id of style.hideParts) {
         nextBase[id] = { ...(nextBase[id] ?? { visible: false, opacity: 1 }), visible: false };
       }
+      partStatesRef.current = nextBase;
       setPartStates(nextBase);
       pushSharedControl({
         basePartVisibility: extractBaseVisibility(nextBase),
@@ -3109,6 +3110,7 @@ export function App() {
       for (const id of outfit.hideParts) {
         nextBase[id] = { ...(nextBase[id] ?? { visible: false, opacity: 1 }), visible: false };
       }
+      partStatesRef.current = nextBase;
       setPartStates(nextBase);
       pushSharedControl({
         basePartVisibility: extractBaseVisibility(nextBase),

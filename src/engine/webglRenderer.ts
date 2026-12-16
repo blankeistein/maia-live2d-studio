@@ -542,14 +542,15 @@ class SkullSurface {
     const cheek = temple + (1-rim)*(0.43 - 0.28*jaw);
     let z = temple;
     let curvature = 0;
-    if (feature || role === PartRole.BLUSH) {
+    const isFacePaint = role === PartRole.BLUSH || role === PartRole.FACE_EXTRA;
+    if (feature || isFacePaint) {
       const lipsZ =
         (role >= PartRole.MOUTH_CLOSED && role <= PartRole.MOUTH_GENERIC) ||
         role === PartRole.MOUTH_TONGUE_OUT;
       z = 0.83 - 0.42*side*side - 0.12*jaw
         + (role === PartRole.NOSE ? 0.12 : lipsZ ? 0.07 : 0);
       curvature = 1;
-    } else if (role === PartRole.FACE_BASE || role === PartRole.FACE_EXTRA) {
+    } else if (role === PartRole.FACE_BASE) {
       z = cheek;
       curvature = 0.6;
     } else if (role === PartRole.EAR) {
@@ -562,7 +563,7 @@ class SkullSurface {
     const h = v+0.34;
     const dz = z*this.cosY + h*this.sinY*0.24;
     // Painted features foreshorten as a whole; only the face silhouette keeps its rim.
-    const flatten = feature || role === PartRole.BLUSH ? 1
+    const flatten = feature || isFacePaint ? 1
       : 0.42+0.58*curvature*(1-rim)*(1-cap);
     let du = u*(this.cosX-1)*flatten + dz*this.sinX + this.pivotU;
     // Lean of the face's horizontal lines; positive lowers the side toward +u.
@@ -578,7 +579,7 @@ class SkullSurface {
     // the chin lifts instead of sliding down toward the turn.
     const a = Math.min(1, Math.abs(turn));
     const chinLift = depth*up*a*(1.6-0.6*a)*lower;
-    if (feature || role === PartRole.BLUSH) {
+    if (feature || isFacePaint) {
       const nose = role === PartRole.NOSE;
       const lips =
         (role >= PartRole.MOUTH_CLOSED && role <= PartRole.MOUTH_GENERIC) ||
@@ -608,7 +609,7 @@ class SkullSurface {
       }
       du += turn*(nose ? 0.058 : lips ? 0.04 : 0.01);
       du -= u*(0.035*up*up + 0.018*down*down);
-    } else if (role === PartRole.FACE_BASE || role === PartRole.FACE_EXTRA || role === PartRole.EAR) {
+    } else if (role === PartRole.FACE_BASE || role === PartRole.EAR) {
       const cheekBand = this.smooth((v/depth+0.26)/0.70);
       const contour = this.smooth((v/depth-0.55)/0.45);
       const faceWeight = (1-cap)*(1-this.smooth((side-1.06)/0.34))
@@ -630,7 +631,7 @@ class SkullSurface {
       const under = this.smooth((v/depth - 0.05)/0.3)*(1 - this.smooth((v/depth - 0.62)/0.3));
       du -= faceWeight*turn*far*(0.075*under - 0.03*(1 - this.smooth((v/depth + 0.1)/0.3)));
     }
-    if (role === PartRole.FACE_BASE || role === PartRole.FACE_EXTRA) {
+    if (role === PartRole.FACE_BASE) {
       // The top of the forehead lies under the fringe: it goes where the fringe goes,
       // so it never shows past the crown.
       const under = this.smooth((-0.95 - v)/0.65);
@@ -3808,7 +3809,7 @@ export class Live2DWebGLRenderer {
           if (part.meta.id.includes('glasses')) {
             this.applyHeadTransformInPlace(x, y, 0.88, 0.78, 0.055);
           } else {
-            this.applyHeadTransformInPlace(x, y, 0.45, 0.38, 0.05);
+            this.applyHeadTransformInPlace(x, y, 0.76, 0.70, 0.052);
           }
           x = this.tmpX;
           y = this.tmpY;

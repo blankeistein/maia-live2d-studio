@@ -429,18 +429,31 @@ export function createAtomicPackWriter(targetDir, packId, width, height) {
       if (!fs.existsSync(f)) throw new Error(`Staging verification failed: missing ${f}`);
     }
 
+    const moveDirSafe = (from, to) => {
+      try {
+        fs.renameSync(from, to);
+      } catch (err) {
+        if (err && (err.code === 'EPERM' || err.code === 'EBUSY')) {
+          fs.cpSync(from, to, { recursive: true, force: true });
+          fs.rmSync(from, { recursive: true, force: true });
+        } else {
+          throw err;
+        }
+      }
+    };
+
     if (fs.existsSync(targetDir)) {
       const backupDir = path.join(parentDir, `.${packId}.backup.${process.pid}.${Date.now()}`);
-      fs.renameSync(targetDir, backupDir);
+      moveDirSafe(targetDir, backupDir);
       try {
-        fs.renameSync(stageDir, targetDir);
+        moveDirSafe(stageDir, targetDir);
       } catch (err) {
-        fs.renameSync(backupDir, targetDir);
+        moveDirSafe(backupDir, targetDir);
         throw err;
       }
       fs.rmSync(backupDir, { recursive: true, force: true });
     } else {
-      fs.renameSync(stageDir, targetDir);
+      moveDirSafe(stageDir, targetDir);
     }
 
     if (sanityOutPath) {

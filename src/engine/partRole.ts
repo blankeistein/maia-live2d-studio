@@ -351,8 +351,8 @@ export function classifyPartRole(meta: Pick<Live2DPartMeta, 'id' | 'group' | 'at
   }
 
   // 7. Body, Arms, Skirts, Apron, Lace, Ribbons, Legs, Bodice, Collar
-  if (id === 'body_inner') {
-    return { role: PartRole.BODY_INNER, sideSign: 0, isExactId: true };
+  if (id === 'body_inner' || (id.startsWith('body_') && id.endsWith('_inner'))) {
+    return { role: PartRole.BODY_INNER, sideSign: 0, isExactId: id === 'body_inner' };
   }
   if (id.startsWith('neck_shadow')) {
     return { role: PartRole.NECK_SHADOW, sideSign: 0, isExactId: id === 'neck_shadow' };

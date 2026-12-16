@@ -1,6 +1,10 @@
 {
   "schema": 1,
   "id": "maia",
+  "creator": {
+    "name": "blankeistein",
+    "url": "https://github.com/blankeistein/maia-live2d-studio"
+  },
   "order": -1,
   "accent": "#4B8EF5",
   "assetBase": "./characters/maia",
@@ -12,7 +16,21 @@
   "render": {
     "bangsShadow": {
       "alpha": 0.14,
-      "offsetY": 8.5
+      "offsetY": 6.5
+    },
+    "lashBend": true,
+    "mouthLine": true,
+    "eyeGaze": {
+      "irisX": 4.8,
+      "irisUpY": 2.2,
+      "irisDownY": 3.4,
+      "pupilX": 5.4,
+      "pupilUpY": 2.5,
+      "pupilDownY": 3.8,
+      "highlightMainX": 5.6,
+      "highlightMainY": 2.8,
+      "highlightSubX": 4.8,
+      "highlightSubY": 2.5
     }
   },
   "hairstyles": [
@@ -25,8 +43,8 @@
         "ja": "ロング",
         "ko": "긴 웨이브"
       },
-      "showParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L"],
-      "hideParts": ["back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde", "back_hair_braids", "hair_bangs_braids", "back_hair_ponytail", "hair_bangs_ponytail"]
+      "showParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "hair_bangs_ribbon_L"],
+      "hideParts": ["back_hair_bondol", "hair_bangs_bondol"]
     },
     {
       "id": "bondol",
@@ -38,48 +56,89 @@
         "ko": "단발 보브"
       },
       "showParts": ["back_hair_bondol", "hair_bangs_bondol"],
-      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_konde", "hair_bangs_konde", "back_hair_braids", "hair_bangs_braids", "back_hair_ponytail", "hair_bangs_ponytail"]
+      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "hair_bangs_ribbon_L"]
+    }
+  ],
+  "outfits": [
+    {
+      "id": "cardigan",
+      "label": {
+        "zh-CN": "针织开衫",
+        "zh-TW": "針織開衫",
+        "en": "Cardigan",
+        "ja": "カーディガン",
+        "ko": "가디건"
+      },
+      "showParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow"],
+      "hideParts": [
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear"
+      ]
     },
     {
-      "id": "konde",
+      "id": "casual",
       "label": {
-        "zh-CN": "传统盘发",
-        "zh-TW": "傳統盤髮",
-        "en": "Konde",
-        "ja": "コンデ（まとめ髪）",
-        "ko": "콘데 올림머리"
+        "zh-CN": "休闲白T",
+        "zh-TW": "休閒白T",
+        "en": "Casual Tee",
+        "ja": "カジュアルT",
+        "ko": "캐주얼 티"
       },
-      "showParts": ["back_hair_konde", "hair_bangs_konde"],
-      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol", "back_hair_braids", "hair_bangs_braids", "back_hair_ponytail", "hair_bangs_ponytail"]
+      "showParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual"],
+      "hideParts": [
+        "body_inner",
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "neck_shadow",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear"
+      ]
     },
     {
-      "id": "braids",
+      "id": "streetwear",
       "label": {
-        "zh-CN": "双麻花辫",
-        "zh-TW": "雙麻花辮",
-        "en": "Kepang",
-        "ja": "ツイン三つ編み",
-        "ko": "양갈래 땋기"
+        "zh-CN": "街头卫衣",
+        "zh-TW": "街頭衛衣",
+        "en": "Streetwear Hoodie",
+        "ja": "ストリートパーカー",
+        "ko": "스트릿 후디"
       },
-      "showParts": ["back_hair_braids", "hair_bangs_braids"],
-      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde", "back_hair_ponytail", "hair_bangs_ponytail"]
-    },
-    {
-      "id": "ponytail",
-      "label": {
-        "zh-CN": "高马尾",
-        "zh-TW": "高馬尾",
-        "en": "Ponytail",
-        "ja": "ポニーテール",
-        "ko": "포니테일"
-      },
-      "showParts": ["back_hair_ponytail", "hair_bangs_ponytail"],
-      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "bow_head_L", "back_hair_bondol", "hair_bangs_bondol", "back_hair_konde", "hair_bangs_konde", "back_hair_braids", "hair_bangs_braids"]
+      "showParts": [
+        "body_inner",
+        "neck_shadow",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear"
+      ],
+      "hideParts": [
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual"
+      ]
     }
   ],
   "props": [
     {
-      "id": "face_glasses",
+      "id": "glasses",
       "icon": "👓",
       "attach": "head",
       "label": {
@@ -157,54 +216,27 @@
       "keywords": "beanie kupluk topi 冷帽 ニット帽 비니"
     }
   ],
-  "outfits": [
+  "expressions": [
     {
-      "id": "cardigan",
-      "label": {
-        "zh-CN": "针织开衫",
-        "zh-TW": "針織開衫",
-        "en": "Cardigan",
-        "ja": "カーディガン",
-        "ko": "가디건"
+      "id": "blep",
+      "name": "Blep",
+      "nameZh": "吐舌俏皮",
+      "accent": "#F472B6",
+      "description": "Playful wink with protruding tongue and soft blush",
+      "params": {
+        "ParamEyeLOpen": 1.0,
+        "ParamEyeROpen": 0.0,
+        "ParamEyeRSmile": 0.85,
+        "ParamEyeLSmile": 0.2,
+        "ParamMouthOpenY": 0.52,
+        "ParamMouthForm": 0.65,
+        "ParamMouthTongueOut": 0.92,
+        "ParamCheek": 0.65,
+        "ParamAngleZ": -7,
+        "ParamBrowLY": 0.25,
+        "ParamBrowRY": -0.15
       },
-      "showParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow"],
-      "hideParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"]
-    },
-    {
-      "id": "casual",
-      "label": {
-        "zh-CN": "休闲白T",
-        "zh-TW": "休閒白T",
-        "en": "Casual Tee",
-        "ja": "カジュアルT",
-        "ko": "캐주얼 티"
-      },
-      "showParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual"],
-      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"]
-    },
-    {
-      "id": "kebaya",
-      "label": {
-        "zh-CN": "传统可巴雅",
-        "zh-TW": "傳統可巴雅",
-        "en": "Kebaya",
-        "ja": "ケバヤ",
-        "ko": "케바야"
-      },
-      "showParts": ["body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"],
-      "hideParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow", "body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"]
-    },
-    {
-      "id": "streetwear",
-      "label": {
-        "zh-CN": "街头卫衣",
-        "zh-TW": "街頭衛衣",
-        "en": "Streetwear Hoodie",
-        "ja": "ストリートパーカー",
-        "ko": "스트릿 후디"
-      },
-      "showParts": ["body_inner", "neck_shadow", "body_hood_back_streetwear", "arm_R_streetwear", "arm_L_streetwear", "skirt_streetwear", "jacket_torso_streetwear"],
-      "hideParts": ["arm_R", "arm_L", "skirt_pleated", "jacket_torso", "body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual", "body_kebaya_inner", "arm_R_kebaya", "arm_L_kebaya"]
+      "keywords": "blep tongue melet 吐舌 俏皮 べー 메롱"
     }
   ],
   "license": "CC-BY-NC-ND-4.0",
@@ -212,37 +244,37 @@
     "zh-CN": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "温柔开朗的针织开衫少女 · 44 件精模",
-      "featureHint": "银框圆眼镜、星星耳坠、果冻蓝眼与飘逸长发联动",
-      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 换角色 switch character"
+      "tagline": "全身 3D 转向 · 2发型 · 3服饰 · 64 件精模 v2",
+      "featureHint": "银框圆眼镜、独立瞳孔蓝眼、腮红吐舌、2套发型与3套全身穿搭",
+      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 9轴 吐舌 换装 发型 换角色 switch character"
     },
     "zh-TW": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "溫柔開朗的針織開衫少女 · 44 件精模",
-      "featureHint": "銀框圓眼鏡、星星耳墜、果凍藍眼與飄逸長髮聯動",
-      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 換角色 switch character"
+      "tagline": "全身 3D 轉向 · 2髮型 · 3服飾 · 64 件精模 v2",
+      "featureHint": "銀框圓眼鏡、獨立瞳孔藍眼、腮紅吐舌、2套髮型與3套全身穿搭",
+      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 9軸 吐舌 換裝 髮型 換角色 switch character"
     },
     "en": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "Cheerful & Kind-Hearted · 44 Parts",
-      "featureHint": "Round silver glasses, star earrings, sapphire jelly eyes & flowing hair physics",
-      "keywords": "maia cheerful kind glasses cardigan plaid skirt starry switch character"
+      "tagline": "Full-Body 3D · 2 Hairstyles · 3 Outfits · 64 Parts v2",
+      "featureHint": "Round silver glasses, 3D sapphire eyes, blep tongue, 2 hairstyles & 3 full-body outfits",
+      "keywords": "maia cheerful kind glasses cardigan casual streetwear hairstyles 9-axis blep switch character"
     },
     "ja": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "明るく優しいカーディガン少女 · 44パーツ",
-      "featureHint": "丸メガネ・星ピアス・サファイア瞳と揺れるロングヘア物理",
-      "keywords": "maia マイア メガネ カーディガン チェック柄スカート キャラ切替"
+      "tagline": "全身3D回転・髪型2種・衣装3種・64パーツ v2",
+      "featureHint": "丸メガネ・独立瞳孔の青い瞳・べー表情・2種ヘアスタイル＆3種全身コーデ",
+      "keywords": "maia マイア メガネ カーディガン パーカー 髪型 衣装 9軸 べー キャラ切替"
     },
     "ko": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "밝고 상냥한 가디건 소녀 · 44파츠",
-      "featureHint": "둥근 은테 안경·별 귀걸이·사파이어 눈동자와 긴 머리 물리 연동",
-      "keywords": "maia 마이아 안경 가디건 체크 스커트 캐릭터 전환"
+      "tagline": "전신 3D 회전 · 헤어 2종 · 의상 3종 · 64파츠 v2",
+      "featureHint": "은테 안경·독립 동공 사파이어 눈·메롱 표정·2종 헤어스타일 & 3종 전신 의상",
+      "keywords": "maia 마이아 안경 가디건 후디 헤어 의상 9축 메롱 캐릭터 전환"
     }
   }
 }
