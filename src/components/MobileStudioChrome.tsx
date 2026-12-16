@@ -1,30 +1,26 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
-  Camera,
   Compass,
   Crosshair,
-  Download,
   Ellipsis,
   Eye,
-  EyeOff,
   FlipHorizontal2,
-  Grid3X3,
+  Gem,
+  WandSparkles,
   Hand,
-  Music2,
   Layers,
-  Link2,
   Maximize2,
   Mic,
   MicOff,
-  Moon,
   RotateCcw,
+  Undo2,
+  Redo2,
   Shield,
   Shirt,
   Sliders,
   SlidersHorizontal,
   Smile,
   Sparkles,
-  Sun,
   Video,
   VideoOff,
   Volume2,
@@ -32,49 +28,47 @@ import {
   X,
   AlertCircle,
   CheckCircle2,
-  ZoomIn,
 } from 'lucide-react';
+import { SAR_CARD_COPY } from '../sarCard/sarCardI18n';
 import {
-  EXPRESSION_PRESETS,
   VOWEL_PRESETS,
   type CharacterId,
   type FaceTrackingConfig,
-  type Live2DPartMeta,
   type ParamGroupId,
   type ParamId,
   type ParamValues,
   type PhysicsConfig,
-  type RenderOptions,
   type RigCapabilities,
   type RigManifest,
   type TrackingMode,
   type TrackingTelemetry,
   type VowelPreset,
 } from '../types/live2d';
-import type { CharacterHairstyleSpec, CharacterPropSpec } from '../characters/types';
-import { resolveHairstyleLabel, resolvePropLabel } from '../characters/registry';
+import type {
+  CharacterExpressionSpec,
+  CharacterHairstyleSpec,
+  CharacterPropSpec,
+  CharacterTransformSpec,
+} from '../characters/types';
+import {
+  resolveHairstyleLabel,
+  resolvePropLabel,
+  resolveTransformLabel,
+} from '../characters/registry';
+import { formatExpressionLabel, listExpressionPresets } from '../characters/expressions';
+import { countWornOutfitAccessories } from '../characters/outfitAccessories';
 import { CharacterSwitcher } from './CharacterSwitcher';
 import { useStudioExtras } from './studioI18nExtras';
 import { filterParamDefinitionsForCapabilities } from './studioPanelModel';
 import { StudioSlider } from './StudioSlider';
+import { HeadDirectionPad } from './HeadDirectionPad';
+import type { HeadAngles } from './headDirections';
 import { SpeechPanel, useSpeechDict } from './SpeechPanel';
 import { useI18n } from '../i18n/translations';
+import { Head9AxisToggle, LayerEditor, PhysicsEditor } from './StudioEditors';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import {
-  BrandLinkWithGuide,
-  BilibiliLogoIcon,
-  BILIBILI_URL,
-  DiscordLogoIcon,
-  DISCORD_URL,
-  GitHubLogoIcon,
-  GITHUB_REPO_URL,
-  QQLogoIcon,
-  QQ_GROUP_URL,
-  XLogoIcon,
-  X_POST_URL,
-} from './BrandLinkWithGuide';
-import { PartPreviewModal } from './PartPreviewModal';
-import { OptionMenu, type MusicChoice } from './OptionMenu';
+import { BrandLink } from './BrandLinkWithGuide';
+import { WorkshopShelf } from './WorkshopShelf';
 
 export type MobileSheetId =
   | 'expr'
@@ -84,13 +78,15 @@ export type MobileSheetId =
   | 'parts'
   | 'physics'
   | null;
-type PartFilter = 'all' | 'face' | 'hair' | 'body' | 'accessory';
 
 interface MobileStudioChromeProps {
   activeCharacterId: CharacterId;
   onSelectCharacter: (id: CharacterId) => void;
   characterLoading?: boolean;
   capabilities: RigCapabilities;
+  head9AxisEnabled: boolean;
+  onToggleHead9Axis: () => void;
+  revealGroup?: ParamGroupId;
   characterProps: readonly CharacterPropSpec[];
   hairstyles: readonly CharacterHairstyleSpec[];
   onSelectHairstyle: (styleId: string) => void;
@@ -100,51 +96,64 @@ interface MobileStudioChromeProps {
   onToggleAllProps: (visible: boolean) => void;
   onChangePropTransform?: (propId: string, patch: { offsetX?: number; offsetY?: number; scale?: number }) => void;
   onResetPropTransform?: (propId: string) => void;
+  outfitAccessoryIds: readonly string[];
+  onToggleOutfitAccessories: () => void;
+  auxiliaryOpen: boolean;
   activeSheet: MobileSheetId;
   onChangeSheet: (sheet: MobileSheetId) => void;
   trackingMode: TrackingMode;
   onChangeMode: (mode: TrackingMode) => void;
+  cursorEyesOnly?: boolean;
+  onToggleCursorEyesOnly?: () => void;
   gyroActive?: boolean;
-  renderOptions: RenderOptions;
-  onUploadBackground: () => void;
-  musicChoice: MusicChoice;
-  hasCustomMusic?: boolean;
-  onChangeMusic: (choice: MusicChoice) => void;
-  onUploadMusic: () => void;
-  onChangeRenderOptions: (patch: Partial<RenderOptions>) => void;
   onResetView: () => void;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
-  onSnapshot: () => void;
-  onCopyShareUrl: () => void;
-  onlineLabel: string | null;
+  quickActions: React.ReactNode;
+  onOpenTools: () => void;
+  holoCardOpen?: boolean;
+  onToggleHoloCard?: () => void;
+  sarCardOpen?: boolean;
+  onToggleSarCard?: () => void;
   // Expressions & vowels
   activeExpressionId: string;
   onSelectExpression: (id: string) => void;
+  extraExpressions?: readonly CharacterExpressionSpec[];
+  transformSpec?: CharacterTransformSpec;
+  onTransform?: () => void;
   activeVowelId: VowelPreset['id'] | null;
   onSelectVowel: (vowel: VowelPreset) => void;
   // Face tracking
   trackingConfig: FaceTrackingConfig;
   onChangeTrackingConfig: (patch: Partial<FaceTrackingConfig>) => void;
   telemetry: TrackingTelemetry;
+  webcamActive?: boolean;
   cameraStarting: boolean;
   onToggleCamera: () => void;
   onCalibrate: () => void;
   onToggleAudioLipSync: () => void;
   audioActive: boolean;
+  audioStarting: boolean;
   videoRef: React.RefObject<HTMLVideoElement | null>;
   overlayCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   // Inspector (params / parts / physics)
   params: ParamValues;
+  onChangeHead?: (angles: HeadAngles) => void;
   onChangeParam: (id: ParamId, value: number) => void;
   onResetParams: () => void;
+  onResetParts: () => void;
+  onTogglePartGroup: (label: string, partIds: string[], visible: boolean) => void;
+  onResetPhysics: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
   manifest: RigManifest | null;
   partStates: Record<string, { visible: boolean; opacity: number; offsetX?: number; offsetY?: number; scale?: number }>;
   onChangePartState: (id: string, patch: { visible?: boolean; opacity?: number }) => void;
   physicsConfig: PhysicsConfig;
   onChangePhysics: (patch: Partial<PhysicsConfig>) => void;
   onExportRigJson: () => void;
-  onToggleChrome?: () => void;
+  onExportCubism: () => void;
+  cubismExportBusy: boolean;
 }
 
 const MODE_ITEMS: Array<{ id: TrackingMode; label: string; icon: React.ReactNode }> = [
@@ -155,7 +164,6 @@ const MODE_ITEMS: Array<{ id: TrackingMode; label: string; icon: React.ReactNode
   { id: 'manual', label: '手动', icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
 ];
 
-const BG_CYCLE: Array<RenderOptions['backgroundStyle']> = ['studio', 'dark', 'transparent', 'chroma'];
 
 const PARAM_GROUPS: Array<{ id: ParamGroupId; title: string }> = [
   { id: 'head', title: '头部' },
@@ -166,21 +174,13 @@ const PARAM_GROUPS: Array<{ id: ParamGroupId; title: string }> = [
   { id: 'physics', title: '物理' },
 ];
 
-const PART_FILTERS: Array<{ id: PartFilter; label: string }> = [
-  { id: 'all', label: '全部' },
-  { id: 'face', label: '面部' },
-  { id: 'hair', label: '头发' },
-  { id: 'body', label: '身体' },
-  { id: 'accessory', label: '配饰' },
-];
-
-const DOCK_TABS: Array<{ id: Exclude<MobileSheetId, null>; label: string; icon: React.ReactNode }> = [
-  { id: 'expr', label: '表情', icon: <Smile className="w-[18px] h-[18px]" /> },
-  { id: 'tracking', label: '面捕', icon: <Video className="w-[18px] h-[18px]" /> },
-  { id: 'speech', label: '说话', icon: <Volume2 className="w-[18px] h-[18px]" /> },
-  { id: 'params', label: '参数', icon: <Sliders className="w-[18px] h-[18px]" /> },
-  { id: 'parts', label: '图层', icon: <Layers className="w-[18px] h-[18px]" /> },
-  { id: 'physics', label: '物理', icon: <Wind className="w-[18px] h-[18px]" /> },
+const DOCK_TABS: Array<{ id: Exclude<MobileSheetId, null>; icon: React.ReactNode }> = [
+  { id: 'expr', icon: <Smile className="w-[18px] h-[18px]" /> },
+  { id: 'tracking', icon: <Video className="w-[18px] h-[18px]" /> },
+  { id: 'speech', icon: <Volume2 className="w-[18px] h-[18px]" /> },
+  { id: 'params', icon: <Sliders className="w-[18px] h-[18px]" /> },
+  { id: 'parts', icon: <Layers className="w-[18px] h-[18px]" /> },
+  { id: 'physics', icon: <Wind className="w-[18px] h-[18px]" /> },
 ];
 
 export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(({
@@ -188,6 +188,9 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onSelectCharacter,
   characterLoading = false,
   capabilities,
+  head9AxisEnabled,
+  onToggleHead9Axis,
+  revealGroup,
   characterProps,
   hairstyles,
   onSelectHairstyle,
@@ -197,139 +200,77 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onToggleAllProps,
   onChangePropTransform,
   onResetPropTransform,
+  outfitAccessoryIds,
+  onToggleOutfitAccessories,
+  auxiliaryOpen,
   activeSheet,
   onChangeSheet,
   trackingMode,
   onChangeMode,
+  cursorEyesOnly = false,
+  onToggleCursorEyesOnly,
   gyroActive = false,
-  renderOptions,
-  onUploadBackground,
-  musicChoice,
-  hasCustomMusic = false,
-  onChangeMusic,
-  onUploadMusic,
-  onChangeRenderOptions,
   onResetView,
-  theme,
-  onToggleTheme,
-  onSnapshot,
-  onCopyShareUrl,
-  onlineLabel,
+  quickActions,
+  onOpenTools,
+  holoCardOpen = false,
+  onToggleHoloCard,
+  sarCardOpen = false,
+  onToggleSarCard,
   activeExpressionId,
   onSelectExpression,
+  extraExpressions,
+  transformSpec,
+  onTransform,
   activeVowelId,
   onSelectVowel,
   trackingConfig,
   onChangeTrackingConfig,
   telemetry,
+  webcamActive,
   cameraStarting,
   onToggleCamera,
   onCalibrate,
   onToggleAudioLipSync,
   audioActive,
+  audioStarting,
   videoRef,
   overlayCanvasRef,
   params,
+  onChangeHead,
   onChangeParam,
   onResetParams,
+  onResetParts,
+  onTogglePartGroup,
+  onResetPhysics,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
   manifest,
   partStates,
   onChangePartState,
   physicsConfig,
   onChangePhysics,
   onExportRigJson,
-  onToggleChrome,
+  onExportCubism,
+  cubismExportBusy,
 }) => {
-  const { locale, t, getBgLabel, getModeLabel, getPartLabel } = useI18n();
+  const { locale, t, getModeLabel } = useI18n();
   const speechDict = useSpeechDict();
   const extras = useStudioExtras(locale);
   const [paramGroup, setParamGroup] = useState<ParamGroupId>('head');
-  const [partFilter, setPartFilter] = useState<PartFilter>('all');
   const [adjustPropsOpen, setAdjustPropsOpen] = useState(false);
   const [selectedPropId, setSelectedPropId] = useState<string | null>(null);
-  const [previewPartId, setPreviewPartId] = useState<string | null>(null);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const moreRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    if (revealGroup) setParamGroup(revealGroup);
+  }, [revealGroup]);
   const sheetDragStartY = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!moreOpen) return;
-    const onPointerDown = (e: PointerEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMoreOpen(false);
-    };
-    window.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [moreOpen]);
-
-  const backgroundItems = [
-    ...BG_CYCLE.map((id) => ({
-      id,
-      label: getBgLabel(id),
-      active: renderOptions.backgroundStyle === id,
-      onSelect: () => onChangeRenderOptions({ backgroundStyle: id }),
-    })),
-    ...(renderOptions.backgroundImageUrl
-      ? [{
-          id: 'image',
-          label: getBgLabel('image'),
-          active: renderOptions.backgroundStyle === 'image',
-          onSelect: () => onChangeRenderOptions({ backgroundStyle: 'image' }),
-        }]
-      : []),
-    {
-      id: 'upload',
-      label: t.uploadBg,
-      onSelect: onUploadBackground,
-    },
-  ];
-  const musicItems = [
-    {
-      id: 'default',
-      label: t.musicDefault,
-      active: musicChoice === 'default',
-      onSelect: () => onChangeMusic('default'),
-    },
-    ...(hasCustomMusic
-      ? [{
-          id: 'custom',
-          label: t.musicCustom,
-          active: musicChoice === 'custom',
-          onSelect: () => onChangeMusic('custom'),
-        }]
-      : []),
-    {
-      id: 'upload',
-      label: t.musicUpload,
-      onSelect: onUploadMusic,
-    },
-    {
-      id: 'off',
-      label: t.musicOff,
-      active: musicChoice === 'off',
-      onSelect: () => onChangeMusic('off'),
-    },
-  ];
-
-  const sortedParts: Live2DPartMeta[] = manifest
-    ? [...manifest.parts]
-        .sort((a, b) => b.zIndex - a.zIndex)
-        .filter((p) => {
-          if (partFilter === 'all') return true;
-          if (partFilter === 'face') return p.group === 'face' || p.group === 'head';
-          return p.group === partFilter;
-        })
-    : [];
 
   const activeParams = filterParamDefinitionsForCapabilities(paramGroup, capabilities);
 
-  const showPiP = telemetry.active;
+  const cameraActive = webcamActive ?? telemetry.active;
+  const showPiP = cameraActive;
   const pipExpanded = activeSheet === 'tracking';
 
   const handleHeaderTouchStart = (e: React.TouchEvent) => {
@@ -350,11 +291,13 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
       {/* 1. Compact Apple HIG Mobile Top Bar */}
       <header
         data-tour="header"
-        className="pointer-events-auto fixed left-2.5 right-2.5 z-30 h-12 px-2.5 rounded-[16px] hig-material flex items-center justify-between gap-1.5 overflow-visible"
+        data-editing={!!activeSheet || auxiliaryOpen || undefined}
+        data-camera={showPiP || undefined}
+        className="studio-mobile-header pointer-events-auto fixed left-2.5 right-2.5 z-30 h-12 px-2.5 rounded-[16px] hig-material flex items-center justify-between gap-1.5 overflow-visible"
         style={{ top: 'max(8px, env(safe-area-inset-top))' }}
       >
         <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <BrandLinkWithGuide compact />
+          <BrandLink compact />
           <CharacterSwitcher
             activeCharacterId={activeCharacterId}
             onSelectCharacter={onSelectCharacter}
@@ -363,205 +306,47 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           />
         </div>
 
+        {quickActions}
         <div className="flex items-center gap-1 shrink-0">
-        {onToggleChrome && (
+        {onToggleHoloCard && (
           <button
             type="button"
-            onClick={onToggleChrome}
-            aria-label={t.hideChrome}
-            title={t.hideChrome}
-            className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
+            onClick={onToggleHoloCard}
+            aria-pressed={holoCardOpen}
+            aria-label={t.holoCardModeTooltip}
+            data-tooltip={t.holoCardModeTooltip}
+            className="md3-interactive w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
             style={{
-              background: 'var(--md-sys-color-surface-container)',
-              color: 'var(--md-sys-color-on-surface)',
-            }}
-          >
-            <EyeOff className="w-4 h-4" />
-          </button>
-        )}
-        <div ref={moreRef} className="relative shrink-0">
-          <button
-            type="button"
-            onClick={() => setMoreOpen((v) => !v)}
-            aria-label={t.moreTools}
-            aria-expanded={moreOpen}
-            aria-haspopup="menu"
-            title={t.moreTools}
-            className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-            style={{
-              background: moreOpen
-                ? 'var(--md-sys-color-primary-container)'
+              background: holoCardOpen
+                ? 'var(--md-sys-color-primary)'
                 : 'var(--md-sys-color-surface-container)',
-              color: moreOpen
-                ? 'var(--md-sys-color-on-primary-container)'
+              color: holoCardOpen
+                ? 'var(--md-sys-color-on-primary)'
                 : 'var(--md-sys-color-on-surface)',
             }}
           >
-            <Ellipsis className="w-4 h-4" />
+            <Gem className="w-5 h-5" />
           </button>
-          {moreOpen && (
-            <div
-              role="menu"
-              className="absolute right-0 top-[calc(100%+8px)] w-[min(280px,calc(100vw-20px))] p-2 rounded-[18px] hig-material-elevated z-40 flex flex-col gap-2"
-            >
-              {onlineLabel && (
-                <span
-                  className="flex font-mono-num text-[10px] font-medium px-1.5 py-0.5 rounded-full items-center gap-1 self-start"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container-high)',
-                    color: 'var(--md-sys-color-on-surface-variant)',
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#49C936' }} />
-                  <span>{onlineLabel}</span>
-                </span>
-              )}
-              <div className="flex flex-wrap items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    onChangeRenderOptions({ showMeshWireframe: !renderOptions.showMeshWireframe })
-                  }
-                  aria-label={t.wireframe}
-                  title={t.wireframe}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: renderOptions.showMeshWireframe
-                      ? 'var(--md-sys-color-secondary-container)'
-                      : 'var(--md-sys-color-surface-container)',
-                    color: renderOptions.showMeshWireframe
-                      ? 'var(--md-sys-color-on-secondary-container)'
-                      : 'var(--md-sys-color-on-surface-variant)',
-                  }}
-                >
-                  <Grid3X3 className="w-4 h-4" />
-                </button>
-                <OptionMenu
-                  compact
-                  ariaLabel={t.switchBg}
-                  icon={<Layers className="w-4 h-4" />}
-                  highlighted={renderOptions.backgroundStyle === 'image'}
-                  items={backgroundItems}
-                />
-                <OptionMenu
-                  compact
-                  ariaLabel={t.music}
-                  icon={<Music2 className="w-4 h-4" />}
-                  highlighted={musicChoice !== 'off'}
-                  items={musicItems}
-                />
-                <button
-                  type="button"
-                  onClick={onCopyShareUrl}
-                  aria-label={t.shareLink}
-                  title={t.shareLink}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface-variant)',
-                  }}
-                >
-                  <Link2 className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onSnapshot}
-                  aria-label={t.snapshot}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-primary-container)',
-                    color: 'var(--md-sys-color-on-primary-container)',
-                  }}
-                >
-                  <Camera className="w-4 h-4" />
-                </button>
-                <a
-                  href={GITHUB_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.githubTooltip}
-                  title={t.githubTooltip}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface)',
-                  }}
-                >
-                  <GitHubLogoIcon />
-                </a>
-                <a
-                  href={BILIBILI_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.biliTooltip}
-                  title={t.biliTooltip}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface)',
-                  }}
-                >
-                  <BilibiliLogoIcon />
-                </a>
-                <a
-                  href={X_POST_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.xPostTooltip}
-                  title={t.xPostTooltip}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface)',
-                  }}
-                >
-                  <XLogoIcon />
-                </a>
-                <a
-                  href={QQ_GROUP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.qqTooltip}
-                  title={t.qqTooltip}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface)',
-                  }}
-                >
-                  <QQLogoIcon />
-                </a>
-                <a
-                  href={DISCORD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.discordTooltip}
-                  title={t.discordTooltip}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface)',
-                  }}
-                >
-                  <DiscordLogoIcon />
-                </a>
-                <LanguageSwitcher compact />
-                <button
-                  type="button"
-                  onClick={onToggleTheme}
-                  aria-label={t.toggleTheme}
-                  className="md3-interactive w-8.5 h-8.5 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: 'var(--md-sys-color-surface-container)',
-                    color: 'var(--md-sys-color-on-surface)',
-                  }}
-                >
-                  {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+        )}
+        {onToggleSarCard && (
+          <button
+            type="button"
+            onClick={onToggleSarCard}
+            aria-pressed={sarCardOpen}
+            aria-label={SAR_CARD_COPY[locale].tooltip}
+            data-tooltip={SAR_CARD_COPY[locale].tooltip}
+            className="md3-interactive w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
+            style={{
+              background: sarCardOpen ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-surface-container)',
+              color: sarCardOpen ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface)',
+            }}
+          >
+            <WandSparkles className="w-5 h-5" />
+          </button>
+        )}
+          <LanguageSwitcher />
+          <button type="button" aria-label={t.moreTools} aria-haspopup="dialog" onClick={onOpenTools}
+            className="studio-more md3-interactive"><Ellipsis size={20} /></button>
         </div>
       </header>
 
@@ -570,7 +355,18 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
         onClick={() => {
           if (activeSheet !== 'tracking') onChangeSheet('tracking');
         }}
-        className="pointer-events-auto fixed right-2.5 z-25 rounded-[14px] overflow-hidden transition-all duration-200"
+        role={showPiP && !pipExpanded ? 'button' : undefined}
+        aria-label={showPiP ? t.liveTracking : undefined}
+        aria-hidden={!showPiP}
+        tabIndex={showPiP && !pipExpanded ? 0 : undefined}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onChangeSheet('tracking');
+          }
+        }}
+        data-editing={!!activeSheet || auxiliaryOpen || undefined}
+        className="mobile-camera pointer-events-auto fixed right-2.5 z-25 rounded-[14px] overflow-hidden transition-all duration-200"
         style={{
           top: 'calc(max(8px, env(safe-area-inset-top)) + 56px)',
           width: showPiP ? (pipExpanded ? '116px' : '96px') : '1px',
@@ -578,7 +374,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           opacity: showPiP ? 1 : 0,
           pointerEvents: showPiP ? 'auto' : 'none',
           background:
-            telemetry.active && trackingConfig.privacyMode
+            cameraActive && trackingConfig.privacyMode
               ? 'radial-gradient(circle at 50% 45%, #162238 0%, #0a101c 100%)'
               : 'var(--md-sys-color-surface-container-highest)',
           border: showPiP ? '1px solid var(--hig-glass-border)' : 'none',
@@ -593,7 +389,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           className="w-full h-full object-cover"
           style={{
             transform: trackingConfig.mirror ? 'scaleX(-1)' : 'none',
-            opacity: telemetry.active && !trackingConfig.privacyMode ? 1 : 0,
+            opacity: cameraActive && !trackingConfig.privacyMode ? 1 : 0,
           }}
         />
         <canvas
@@ -604,12 +400,12 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           style={{
             transform: trackingConfig.mirror ? 'scaleX(-1)' : 'none',
             opacity:
-              telemetry.active && (trackingConfig.showLandmarks || trackingConfig.privacyMode)
+              cameraActive && (trackingConfig.showLandmarks || trackingConfig.privacyMode)
                 ? 1
                 : 0,
           }}
         />
-        {telemetry.active && (
+        {cameraActive && (
           <div
             className="absolute top-1 left-1 px-1.5 py-0.5 rounded-full text-[9px] font-mono-num font-semibold flex items-center gap-1"
             style={{
@@ -624,7 +420,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
             {trackingConfig.privacyMode ? t.privacy : telemetry.faceDetected ? `${telemetry.fps || 30}` : t.waitingFace}
           </div>
         )}
-        {!telemetry.active && showPiP && (
+        {!cameraActive && showPiP && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
             <VideoOff className="w-3.5 h-3.5 text-[var(--md-sys-color-on-surface-variant)] opacity-70" />
             <span className="text-[9.5px] text-[var(--md-sys-color-on-surface-variant)]">
@@ -634,16 +430,19 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
         )}
       </div>
 
+      {!activeSheet && !auxiliaryOpen && !holoCardOpen && (
+        <WorkshopShelf placement="mobile" />
+      )}
       {/* 3. Quick Floating Mode Switcher Pill (visible when no bottom sheet is open) */}
-      {!activeSheet && (
+      {!activeSheet && !auxiliaryOpen && (
         <div
           data-tour="hud"
-          className="pointer-events-auto fixed left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5"
+          className="mobile-modes pointer-events-auto fixed left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5"
           style={{ bottom: 'calc(max(10px, env(safe-area-inset-bottom)) + 68px)' }}
         >
           <div
             className="flex items-center p-1 rounded-full hig-material gap-0.5"
-            role="tablist"
+            role="group"
             aria-label={t.trackingMode}
           >
             {MODE_ITEMS.map((item) => {
@@ -652,6 +451,8 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 <button
                   key={item.id}
                   type="button"
+                  aria-pressed={active}
+                  aria-label={getModeLabel(item.id, true)}
                   onClick={() => onChangeMode(item.id)}
                   className="md3-interactive relative flex items-center gap-1 px-2.5 h-8 rounded-full text-[11px] font-medium cursor-pointer whitespace-nowrap"
                   style={{
@@ -662,10 +463,10 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                   }}
                 >
                   {item.icon}
-                  <span>{getModeLabel(item.id, true)}</span>
+                  <span className="truncate">{getModeLabel(item.id, true)}</span>
                   {item.id === 'gyro' && gyroActive && (
                     <span
-                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full"
                       style={{ background: active ? '#6EF24C' : '#238626' }}
                     />
                   )}
@@ -673,6 +474,26 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
               );
             })}
           </div>
+
+          {trackingMode === 'cursor' && onToggleCursorEyesOnly && (
+            <button
+              type="button"
+              aria-pressed={cursorEyesOnly}
+              onClick={onToggleCursorEyesOnly}
+              title={extras.cursorEyesOnlyTitle}
+              aria-label={extras.cursorEyesOnly}
+              className="md3-interactive h-10 px-2.5 rounded-full hig-material flex items-center justify-center gap-1 text-[11px] font-medium cursor-pointer shrink-0 whitespace-nowrap"
+              style={{
+                background: cursorEyesOnly ? 'var(--md-sys-color-tertiary-container)' : undefined,
+                color: cursorEyesOnly
+                  ? 'var(--md-sys-color-on-tertiary-container)'
+                  : 'var(--md-sys-color-on-surface)',
+              }}
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>{extras.cursorEyesOnly}</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -690,7 +511,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
       {activeSheet && (
         <section
           aria-label={t.controlPanel}
-          className="pointer-events-auto fixed left-2.5 right-2.5 z-25 rounded-[22px] hig-material-elevated mobile-sheet-enter flex flex-col overflow-hidden"
+          className="studio-sheet pointer-events-auto fixed left-2.5 right-2.5 z-25 rounded-[22px] hig-material-elevated mobile-sheet-enter flex flex-col overflow-hidden"
           style={{
             bottom: 'calc(max(10px, env(safe-area-inset-bottom)) + 66px)',
             maxHeight: '42dvh',
@@ -706,15 +527,15 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
             <div className="w-9 h-1 rounded-full mx-auto bg-[var(--md-sys-color-outline)] opacity-35" />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <h2 className="text-[13px] font-semibold">
+                <h2 className="text-[13px] font-semibold leading-tight">
                   {activeSheet === 'expr' && t.expressionsTitle}
                   {activeSheet === 'tracking' && t.liveTracking}
                   {activeSheet === 'speech' && speechDict.title}
                   {activeSheet === 'params' && t.tabParams}
-                  {activeSheet === 'parts' && `${t.layersCount} (${sortedParts.length})`}
+                  {activeSheet === 'parts' && t.tabParts}
                   {activeSheet === 'physics' && t.physicsEngine}
                 </h2>
-                {activeSheet === 'tracking' && telemetry.active && (
+                {activeSheet === 'tracking' && cameraActive && (
                   <span
                     className="font-mono-num text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1"
                     style={{
@@ -738,11 +559,22 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 )}
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center shrink-0 gap-0.5 studio-sheet-actions">
+                {activeSheet !== 'tracking' && activeSheet !== 'speech' && (
+                  <>
+                    <button type="button" aria-label={t.undo} disabled={!canUndo} onClick={onUndo}>
+                      <Undo2 size={16} />
+                    </button>
+                    <button type="button" aria-label={t.redo} disabled={!canRedo} onClick={onRedo}>
+                      <Redo2 size={16} />
+                    </button>
+                  </>
+                )}
                 {activeSheet === 'params' && (
                   <button
                     type="button"
                     onClick={onResetParams}
+                    aria-label={t.reset}
                     className="md3-interactive flex items-center gap-1 px-2.5 h-7 rounded-full text-[11px] font-medium cursor-pointer"
                     style={{
                       background: 'var(--md-sys-color-surface-container-high)',
@@ -750,21 +582,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                     }}
                   >
                     <RotateCcw className="w-3 h-3" />
-                    <span>{t.reset}</span>
-                  </button>
-                )}
-                {activeSheet === 'parts' && (
-                  <button
-                    type="button"
-                    onClick={onExportRigJson}
-                    className="md3-interactive flex items-center gap-1 px-2.5 h-7 rounded-full text-[11px] font-medium cursor-pointer"
-                    style={{
-                      background: 'var(--md-sys-color-primary-container)',
-                      color: 'var(--md-sys-color-on-primary-container)',
-                    }}
-                  >
-                    <Download className="w-3 h-3" />
-                    <span>{t.exportJson}</span>
+                    <span className="max-[380px]:hidden">{t.reset}</span>
                   </button>
                 )}
                 <button
@@ -784,17 +602,37 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           </div>
 
           {/* Sheet Scrollable Content */}
-          <div className="flex-1 overflow-y-auto studio-scroll p-3 overscroll-contain">
+          <div key={activeSheet} className="flex-1 overflow-y-auto studio-scroll p-3 overscroll-contain">
             {/* TAB: Expressions & AIUEO */}
             {activeSheet === 'expr' && (
               <div className="flex flex-col gap-3">
+                {transformSpec && onTransform && (
+                  <button
+                    type="button"
+                    data-testid="mobile-character-transform-btn"
+                    onClick={onTransform}
+                    className="md3-interactive h-10 px-3 rounded-[12px] text-[12.5px] font-semibold cursor-pointer flex items-center justify-center gap-1.5 truncate"
+                    style={{
+                      background: 'var(--md-sys-color-primary-container)',
+                      color: 'var(--md-sys-color-on-primary-container)',
+                      border: '1px solid var(--md-sys-color-primary)',
+                    }}
+                  >
+                    <span>{transformSpec.icon}</span>
+                    <span className="truncate">{resolveTransformLabel(transformSpec, locale)}</span>
+                  </button>
+                )}
                 <div className="grid grid-cols-4 gap-1.5">
-                  {EXPRESSION_PRESETS.map((preset) => {
+                  {listExpressionPresets(
+                    extraExpressions ? { expressions: extraExpressions } : null
+                  ).map((preset) => {
                     const active = activeExpressionId === preset.id;
                     return (
                       <button
                         key={preset.id}
                         type="button"
+                        aria-pressed={active}
+                        data-expr-id={preset.id}
                         onClick={() => onSelectExpression(preset.id)}
                         className="md3-interactive h-10 px-1.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
                         style={{
@@ -809,7 +647,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                             : '1px solid var(--md-sys-color-outline-variant)',
                         }}
                       >
-                        {t.exprNames[preset.id] ?? preset.nameZh}
+                        {formatExpressionLabel(preset, locale, t.exprNames)}
                       </button>
                     );
                   })}
@@ -826,6 +664,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                         <button
                           key={v.id}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => onSelectVowel(v)}
                           className="md3-interactive h-10 rounded-[11px] text-[11.5px] font-semibold flex items-center justify-center cursor-pointer truncate px-0.5"
                           style={{
@@ -848,7 +687,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 </div>
 
                 {/* Dedicated Wardrobe Card: Hairstyles, Outfits & Accessories/Props */}
-                {(hairstyles.length > 0 || outfits.length > 0 || characterProps.length > 0) && (
+                {(hairstyles.length > 0 || outfits.length > 0 || outfitAccessoryIds.length > 0 || characterProps.length > 0) && (
                   <div
                     className="rounded-[16px] p-2.5 flex flex-col gap-2.5"
                     style={{
@@ -936,11 +775,45 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                       </div>
                     )}
 
+                    {outfitAccessoryIds.length > 0 && (() => {
+                      const wornCount = countWornOutfitAccessories(outfitAccessoryIds, partStates);
+                      const anyWorn = wornCount > 0;
+                      const hasAbove = hairstyles.length > 0 || outfits.length > 0;
+                      return (
+                        <div
+                          className={hasAbove ? 'pt-2 border-t flex items-center justify-between gap-2' : 'flex items-center justify-between gap-2'}
+                          style={hasAbove ? { borderColor: 'var(--hig-separator)' } : undefined}
+                        >
+                          <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)] truncate">
+                            {extras.outfitAccessoriesTitle} ({wornCount}/{outfitAccessoryIds.length})
+                          </span>
+                          <button
+                            type="button"
+                            data-testid="outfit-accessories-toggle"
+                            aria-pressed={!anyWorn}
+                            onClick={onToggleOutfitAccessories}
+                            className="md3-interactive h-9 px-3.5 rounded-full text-[11.5px] font-semibold cursor-pointer flex items-center gap-1.5 shrink-0"
+                            style={{
+                              background: anyWorn
+                                ? 'var(--md-sys-color-primary-container)'
+                                : 'var(--md-sys-color-secondary-container)',
+                              color: anyWorn
+                                ? 'var(--md-sys-color-on-primary-container)'
+                                : 'var(--md-sys-color-on-secondary-container)',
+                            }}
+                          >
+                            <Shirt className="w-3.5 h-3.5" />
+                            <span>{anyWorn ? extras.outfitAccessoriesOff : extras.outfitAccessoriesOn}</span>
+                          </button>
+                        </div>
+                      );
+                    })()}
+
                     {characterProps.length > 0 && (() => {
                       const activeProps = characterProps.filter((p) => partStates[p.id]?.visible);
                       const activeCount = activeProps.length;
                       const allOn = activeCount === characterProps.length;
-                      const hasAbove = hairstyles.length > 0 || outfits.length > 0;
+                      const hasAbove = hairstyles.length > 0 || outfits.length > 0 || outfitAccessoryIds.length > 0;
                       const targetProp =
                         activeProps.find((p) => p.id === selectedPropId) ?? activeProps[0] ?? null;
                       const targetState = targetProp ? partStates[targetProp.id] : undefined;
@@ -1144,7 +1017,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                     }}
                   >
                     <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                    <span>{telemetry.error}</span>
+                    <span role="alert">{telemetry.error}</span>
                   </div>
                 )}
 
@@ -1152,21 +1025,21 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                   <button
                     type="button"
                     onClick={onToggleCamera}
-                    disabled={cameraStarting}
+                    aria-busy={cameraStarting}
                     className="md3-interactive flex-1 h-10 rounded-full text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                     style={{
-                      background: telemetry.active
+                      background: cameraActive
                         ? 'var(--md-sys-color-error-container)'
                         : 'var(--md-sys-color-primary)',
-                      color: telemetry.active
+                      color: cameraActive
                         ? 'var(--md-sys-color-on-error-container)'
                         : 'var(--md-sys-color-on-primary)',
                       opacity: cameraStarting ? 0.7 : 1,
                     }}
                   >
-                    {telemetry.active ? <VideoOff className="w-4 h-4" /> : <Video className="w-4 h-4" />}
+                    {cameraActive ? <VideoOff className="w-4 h-4" /> : <Video className="w-4 h-4" />}
                     <span>
-                      {cameraStarting ? t.startingCamera : telemetry.active ? t.stopTracking : t.startFrontTracking}
+                      {cameraStarting ? t.cancelTracking : cameraActive ? t.stopTracking : t.startFrontTracking}
                     </span>
                   </button>
                 </div>
@@ -1174,6 +1047,8 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 <div className="grid grid-cols-4 gap-1.5">
                   <button
                     type="button"
+                    aria-pressed={trackingConfig.privacyMode}
+                    data-tooltip={t.privacyLandmarksOnly}
                     onClick={() =>
                       onChangeTrackingConfig({ privacyMode: !trackingConfig.privacyMode })
                     }
@@ -1195,7 +1070,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                   <button
                     type="button"
                     onClick={onCalibrate}
-                    disabled={!telemetry.active}
+                    disabled={!cameraActive}
                     className="md3-interactive h-11 rounded-[12px] flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium cursor-pointer disabled:opacity-40"
                     style={{
                       background: 'var(--md-sys-color-surface-container)',
@@ -1209,6 +1084,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
 
                   <button
                     type="button"
+                    aria-pressed={trackingConfig.mirror}
                     onClick={() => onChangeTrackingConfig({ mirror: !trackingConfig.mirror })}
                     className="md3-interactive h-11 rounded-[12px] flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium cursor-pointer"
                     style={{
@@ -1227,6 +1103,8 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
 
                   <button
                     type="button"
+                    aria-pressed={audioActive}
+                    aria-busy={audioStarting}
                     onClick={onToggleAudioLipSync}
                     className="md3-interactive h-11 rounded-[12px] flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium cursor-pointer"
                     style={{
@@ -1240,11 +1118,11 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                     }}
                   >
                     {audioActive ? <Mic className="w-3.5 h-3.5" /> : <MicOff className="w-3.5 h-3.5" />}
-                    <span className="truncate max-w-full px-0.5">{t.audioLipSync}</span>
+                    <span className="truncate max-w-full px-0.5">{audioStarting ? t.cancelMic : t.audioLipSync}</span>
                   </button>
                 </div>
 
-                {telemetry.active && (
+                {cameraActive && (
                   <div
                     className="grid grid-cols-3 gap-1 p-1.5 rounded-[12px] text-center"
                     style={{ background: 'var(--md-sys-color-surface-container)' }}
@@ -1315,6 +1193,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                       <button
                         key={g.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setParamGroup(g.id)}
                         className="md3-interactive px-3 h-7.5 rounded-full text-[11.5px] font-medium shrink-0 cursor-pointer"
                         style={{
@@ -1336,9 +1215,20 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 </div>
 
                 <div className="flex flex-col gap-0.5">
+                  {paramGroup === 'head' && onChangeHead && (
+                    <HeadDirectionPad x={params.ParamAngleX} y={params.ParamAngleY} onChange={onChangeHead} />
+                  )}
+                  {paramGroup === 'head' && (
+                    <Head9AxisToggle
+                      enabled={head9AxisEnabled}
+                      supported={capabilities.head9Axis}
+                      onToggle={onToggleHead9Axis}
+                    />
+                  )}
                   {activeParams.map((def) => (
                     <StudioSlider
                       key={def.id}
+                      parameterId={def.id}
                       label={t.paramLabels[def.id] ?? def.labelZh}
                       value={params[def.id]}
                       min={def.min}
@@ -1354,245 +1244,26 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
               </div>
             )}
 
-            {/* TAB: Parts / Layers */}
             {activeSheet === 'parts' && (
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-1 overflow-x-auto pb-1">
-                  {PART_FILTERS.map((f) => {
-                    const active = partFilter === f.id;
-                    return (
-                      <button
-                        key={f.id}
-                        type="button"
-                        onClick={() => setPartFilter(f.id)}
-                        className="md3-interactive px-3 h-7.5 rounded-full text-[11.5px] font-medium shrink-0 cursor-pointer"
-                        style={{
-                          background: active
-                            ? 'var(--md-sys-color-secondary-container)'
-                            : 'var(--md-sys-color-surface-container)',
-                          color: active
-                            ? 'var(--md-sys-color-on-secondary-container)'
-                            : 'var(--md-sys-color-on-surface-variant)',
-                          border: '1px solid var(--md-sys-color-outline-variant)',
-                        }}
-                      >
-                        {f.id === 'all'
-                          ? t.filterAll
-                          : f.id === 'face'
-                            ? t.filterFace
-                            : f.id === 'hair'
-                              ? t.filterHair
-                              : f.id === 'body'
-                                ? t.filterBody
-                                : t.filterAccessory}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                  {sortedParts.map((part) => {
-                    const st = partStates[part.id] ?? { visible: true, opacity: 1 };
-                    return (
-                      <div
-                        key={part.id}
-                        className="p-2 rounded-[12px] flex items-center gap-2.5"
-                        style={{
-                          background: 'var(--md-sys-color-surface-container-low)',
-                          border: '1px solid var(--md-sys-color-outline-variant)',
-                          opacity: st.visible ? 1 : 0.52,
-                        }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setPreviewPartId(part.id)}
-                          aria-label={t.previewLayer}
-                          className="w-9 h-9 rounded-[8px] checker-backdrop overflow-hidden flex items-center justify-center shrink-0 cursor-pointer"
-                          style={{ border: '1px solid var(--md-sys-color-outline-variant)' }}
-                        >
-                          <img
-                            src={part.src}
-                            alt={getPartLabel(part)}
-                            className="max-w-full max-h-full object-contain"
-                          />
-                        </button>
-                        <div className="flex-1 min-w-0">
-                          <div
-                            onClick={() => setPreviewPartId(part.id)}
-                            className="flex items-center gap-1 cursor-pointer"
-                          >
-                            <span className="text-[12px] font-medium truncate">
-                              {getPartLabel(part)}
-                            </span>
-                            <span className="font-mono-num text-[10px] text-[var(--md-sys-color-on-surface-variant)] shrink-0">
-                              Z{part.zIndex}
-                            </span>
-                          </div>
-                          {st.visible && (
-                            <input
-                              type="range"
-                              className="studio-slider"
-                              min={0}
-                              max={1}
-                              step={0.02}
-                              value={st.opacity}
-                              onChange={(e) =>
-                                onChangePartState(part.id, { opacity: parseFloat(e.target.value) })
-                              }
-                            />
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setPreviewPartId(part.id)}
-                          aria-label={t.previewLayer}
-                          className="md3-interactive w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0"
-                          style={{
-                            background: 'var(--md-sys-color-surface-container)',
-                            color: 'var(--md-sys-color-on-surface-variant)',
-                          }}
-                        >
-                          <ZoomIn className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onChangePartState(part.id, { visible: !st.visible })}
-                          className="md3-interactive w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0"
-                          style={{
-                            background: st.visible
-                              ? 'var(--md-sys-color-surface-container-high)'
-                              : 'transparent',
-                            color: st.visible
-                              ? 'var(--md-sys-color-on-surface)'
-                              : 'var(--md-sys-color-outline)',
-                          }}
-                        >
-                          {st.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <LayerEditor
+                manifest={manifest}
+                partStates={partStates}
+                onChangePartState={onChangePartState}
+                onTogglePartGroup={onTogglePartGroup}
+                onResetParts={onResetParts}
+                onExportRigJson={onExportRigJson}
+                onExportCubism={onExportCubism}
+                cubismExportBusy={cubismExportBusy}
+              />
             )}
 
-            {/* TAB: Physics */}
             {activeSheet === 'physics' && (
-              <div className="flex flex-col gap-2.5">
-                <div className="grid grid-cols-2 gap-1.5">
-                  {(
-                    [
-                      { key: 'enabled', title: t.physicsEngine },
-                      { key: 'breathEnabled', title: t.autoBreath },
-                      { key: 'autoBlink', title: t.autoBlink },
-                      { key: 'ledPulse', title: t.ledGlow },
-                    ] as const
-                  ).map((item) => {
-                    const on = physicsConfig[item.key];
-                    return (
-                      <button
-                        key={item.key}
-                        type="button"
-                        role="switch"
-                        aria-checked={on}
-                        onClick={() => onChangePhysics({ [item.key]: !on })}
-                        className="md3-interactive px-3 h-10 rounded-[12px] flex items-center justify-between gap-2 cursor-pointer"
-                        style={{
-                          background: on
-                            ? 'var(--md-sys-color-primary-container)'
-                            : 'var(--md-sys-color-surface-container)',
-                          color: on
-                            ? 'var(--md-sys-color-on-primary-container)'
-                            : 'var(--md-sys-color-on-surface)',
-                          border: on
-                            ? '1px solid var(--md-sys-color-primary)'
-                            : '1px solid var(--md-sys-color-outline-variant)',
-                        }}
-                      >
-                        <span className="text-[12px] font-medium">{item.title}</span>
-                        <span
-                          className="w-2 h-2 rounded-full"
-                          style={{
-                            background: on
-                              ? 'var(--md-sys-color-primary)'
-                              : 'var(--md-sys-color-outline)',
-                          }}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="flex flex-col gap-0.5">
-                  <StudioSlider
-                    label={t.eyeJelly}
-                    value={physicsConfig.eyeJellyIntensity}
-                    min={0}
-                    max={2.0}
-                    step={0.05}
-                    defaultValue={1.15}
-                    onChange={(v) => onChangePhysics({ eyeJellyIntensity: v })}
-                  />
-                  <StudioSlider
-                    label={t.clothIntensity}
-                    value={physicsConfig.clothIntensity}
-                    min={0}
-                    max={2.0}
-                    step={0.05}
-                    defaultValue={1.15}
-                    onChange={(v) => onChangePhysics({ clothIntensity: v })}
-                  />
-                  <StudioSlider
-                    label={t.hairStiffness}
-                    value={physicsConfig.hairStiffness}
-                    min={0.2}
-                    max={2.0}
-                    step={0.05}
-                    defaultValue={1.0}
-                    onChange={(v) => onChangePhysics({ hairStiffness: v })}
-                  />
-                  <StudioSlider
-                    label={t.hairDamping}
-                    value={physicsConfig.hairDamping}
-                    min={0.2}
-                    max={1.5}
-                    step={0.05}
-                    defaultValue={0.72}
-                    onChange={(v) => onChangePhysics({ hairDamping: v })}
-                  />
-                  <StudioSlider
-                    label={t.earBounce}
-                    value={physicsConfig.earBounce}
-                    min={0}
-                    max={2.0}
-                    step={0.05}
-                    defaultValue={1.1}
-                    onChange={(v) => onChangePhysics({ earBounce: v })}
-                  />
-                  {capabilities.bust && (
-                    <>
-                      <StudioSlider
-                        label={t.bustIntensity}
-                        value={physicsConfig.bustIntensity}
-                        min={0}
-                        max={2.0}
-                        step={0.05}
-                        defaultValue={1.0}
-                        onChange={(v) => onChangePhysics({ bustIntensity: v })}
-                      />
-                      <StudioSlider
-                        label={t.bustSoftness}
-                        value={physicsConfig.bustSoftness}
-                        min={0.5}
-                        max={1.8}
-                        step={0.05}
-                        defaultValue={1.0}
-                        onChange={(v) => onChangePhysics({ bustSoftness: v })}
-                      />
-                    </>
-                  )}
-                </div>
-              </div>
+              <PhysicsEditor
+                capabilities={capabilities}
+                physicsConfig={physicsConfig}
+                onChangePhysics={onChangePhysics}
+                onResetPhysics={onResetPhysics}
+              />
             )}
           </div>
         </section>
@@ -1619,12 +1290,19 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                     : tabItem.id === 'parts'
                       ? t.tabParts
                       : t.tabPhysics;
+          const shortLabel =
+            tabItem.id === 'expr' ? t.dockExpressions
+              : tabItem.id === 'tracking' ? t.dockTracking
+              : tabItem.id === 'params' && locale === 'ja' ? '調整'
+              : dockLabel;
           return (
             <button
               key={tabItem.id}
               type="button"
+              aria-expanded={active}
+              aria-label={shortLabel === dockLabel ? dockLabel : `${shortLabel} · ${dockLabel}`}
               onClick={() => onChangeSheet(active ? null : tabItem.id)}
-              className="md3-interactive h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer relative"
+              className="md3-interactive h-full min-w-0 flex flex-col items-center justify-center gap-0.5 cursor-pointer relative"
               style={{
                 color: active
                   ? 'var(--md-sys-color-primary)'
@@ -1632,7 +1310,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
               }}
             >
               <span
-                className="w-12 h-7 rounded-full flex items-center justify-center transition-colors relative"
+                className="w-12 max-w-full h-7 rounded-full flex items-center justify-center transition-colors relative"
                 style={{
                   background: active
                     ? 'var(--md-sys-color-primary-container)'
@@ -1643,7 +1321,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 }}
               >
                 {tabItem.icon}
-                {tabItem.id === 'tracking' && telemetry.active && (
+                {tabItem.id === 'tracking' && cameraActive && (
                   <span
                     className="absolute top-1 right-2.5 w-2 h-2 rounded-full"
                     style={{ background: telemetry.faceDetected ? '#49C936' : '#BA1A1A' }}
@@ -1651,19 +1329,13 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 )}
               </span>
               <span className="text-[10.5px] font-medium leading-none truncate max-w-full px-0.5">
-                {dockLabel}
+                {shortLabel}
               </span>
             </button>
           );
         })}
       </nav>
 
-      <PartPreviewModal
-        parts={sortedParts}
-        activePartId={previewPartId}
-        onSelectPart={setPreviewPartId}
-        onClose={() => setPreviewPartId(null)}
-      />
     </>
   );
 });

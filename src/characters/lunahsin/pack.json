@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "lunahsin",
+  "creator": { "name": "sekainohajimaru-cyber", "url": "https://github.com/sekainohajimaru-cyber" },
+  "order": 5,
+  "accent": "#C82848",
+  "assetBase": "./characters/lunahsin",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 7.5
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "Luna 2 · 狐仙",
+      "studioTitle": "Luna 2 Studio",
+      "tagline": "白银狐耳古风 · 49 件精模",
+      "featureHint": "毛绒狐耳弹动、双金流苏垂摆与朱红眼影星星眼",
+      "keywords": "luna luna2 hsin 露娜 狐耳 狐仙 古风 红黑 金流苏 星星眼 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "Luna 2 · 狐仙",
+      "studioTitle": "Luna 2 Studio",
+      "tagline": "白銀狐耳古風 · 49 件精模",
+      "featureHint": "毛絨狐耳彈動、雙金流蘇垂擺與朱紅眼影星星眼",
+      "keywords": "luna luna2 hsin 露娜 狐耳 狐仙 古風 紅黑 金流蘇 星星眼 換角色 switch character"
+    },
+    "en": {
+      "name": "Luna 2 · Hsin",
+      "studioTitle": "Luna 2 Studio",
+      "tagline": "Silver Fox Cosplay · 49 Parts",
+      "featureHint": "Bouncy fox ears, twin gold cheek tassels & crimson-winged starry eyes",
+      "keywords": "luna luna2 hsin fox ears kitsune cosplay crimson gold tassels starry switch character"
+    },
+    "ja": {
+      "name": "ルナ2・狐仙",
+      "studioTitle": "ルナ2 Studio",
+      "tagline": "銀髪キツネ耳コス · 49パーツ",
+      "featureHint": "ふわふわ狐耳バウンス、金タッセル揺れ＆朱紅アイライン星目",
+      "keywords": "ルナ luna luna2 hsin 狐耳 キツネ コスプレ 金タッセル 星目 キャラ切替"
+    },
+    "ko": {
+      "name": "루나 2 · 여우 코스",
+      "studioTitle": "루나 2 Studio",
+      "tagline": "은발 여우귀 코스프레 · 49파츠",
+      "featureHint": "여우귀 바운스, 양쪽 금빛 태슬 흔들림 & 주홍 아이라인 별눈",
+      "keywords": "루나 luna luna2 hsin 여우귀 코스프레 금빛 태슬 별눈 캐릭터 전환"
+    }
+  }
+}

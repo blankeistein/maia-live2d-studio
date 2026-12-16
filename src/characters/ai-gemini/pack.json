@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-gemini",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 105,
+  "collection": "ai-girls",
+  "accent": "#9095EA",
+  "assetBase": "./characters/ai-gemini",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Gemini 娘",
+      "studioTitle": "Gemini 娘 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "猫耳星辉：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "Gemini 娘 猫耳星辉 gemini AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "Gemini 娘",
+      "studioTitle": "Gemini 娘 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "貓耳星輝：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "Gemini 娘 貓耳星輝 gemini AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Gemini-chan",
+      "studioTitle": "Gemini-chan Studio",
+      "tagline": "AI Girls · 39 Parts",
+      "featureHint": "Starlit Cat Girl: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Gemini-chan Starlit Cat Girl gemini AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "Gemini娘",
+      "studioTitle": "Gemini娘 Studio",
+      "tagline": "AI娘コレクション · 39パーツ",
+      "featureHint": "猫耳と星の輝き：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "Gemini娘 猫耳と星の輝き gemini AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "Gemini 소녀",
+      "studioTitle": "Gemini 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 39파츠",
+      "featureHint": "고양이귀 별빛: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "Gemini 소녀 고양이귀 별빛 gemini AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

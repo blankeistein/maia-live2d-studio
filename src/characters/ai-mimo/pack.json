@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-mimo",
+  "creator": {
+    "name": "甶丶",
+    "url": "https://www.bilibili.com/opus/1242097128919007239"
+  },
+  "order": 113,
+  "collection": "ai-girls",
+  "accent": "#E6DEDE",
+  "assetBase": "./characters/ai-mimo",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "CC-BY-NC (author-declared)",
+  "i18n": {
+    "zh-CN": {
+      "name": "MiMo 娘",
+      "studioTitle": "MiMo 娘 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "抱兔双马尾：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "MiMo 娘 抱兔双马尾 mimo AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "MiMo 娘",
+      "studioTitle": "MiMo 娘 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "抱兔雙馬尾：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "MiMo 娘 抱兔雙馬尾 mimo AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "MiMo-chan",
+      "studioTitle": "MiMo-chan Studio",
+      "tagline": "AI Girls · 39 Parts",
+      "featureHint": "Twin Tails & Bunny: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "MiMo-chan Twin Tails & Bunny mimo AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "MiMo娘",
+      "studioTitle": "MiMo娘 Studio",
+      "tagline": "AI娘コレクション · 39パーツ",
+      "featureHint": "うさぎとツインテール：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "MiMo娘 うさぎとツインテール mimo AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "MiMo 소녀",
+      "studioTitle": "MiMo 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 39파츠",
+      "featureHint": "토끼와 트윈테일: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "MiMo 소녀 토끼와 트윈테일 mimo AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

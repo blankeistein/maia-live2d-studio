@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-deepseek-memo",
+  "creator": {
+    "name": "上善无形 · ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 103,
+  "collection": "ai-girls",
+  "accent": "#606FA7",
+  "assetBase": "./characters/ai-deepseek-memo",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "DeepSeek 娘 · 记事本",
+      "studioTitle": "DeepSeek 娘 · 记事本 Studio",
+      "tagline": "AI 娘合集 · 40 件",
+      "featureHint": "拿记事本的女仆：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "DeepSeek 娘 · 记事本 拿记事本的女仆 deepseek AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "DeepSeek 娘 · 記事本",
+      "studioTitle": "DeepSeek 娘 · 記事本 Studio",
+      "tagline": "AI 娘合集 · 40 件",
+      "featureHint": "拿記事本的女僕：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "DeepSeek 娘 · 記事本 拿記事本的女僕 deepseek AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "DeepSeek-chan · Memo",
+      "studioTitle": "DeepSeek-chan · Memo Studio",
+      "tagline": "AI Girls · 40 Parts",
+      "featureHint": "Maid with a Notepad: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "DeepSeek-chan · Memo Maid with a Notepad deepseek AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "DeepSeek娘・メモ帳",
+      "studioTitle": "DeepSeek娘・メモ帳 Studio",
+      "tagline": "AI娘コレクション · 40パーツ",
+      "featureHint": "メモ帳を持つメイド：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "DeepSeek娘・メモ帳 メモ帳を持つメイド deepseek AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "DeepSeek 소녀 · 메모장",
+      "studioTitle": "DeepSeek 소녀 · 메모장 Studio",
+      "tagline": "AI 소녀 컬렉션 · 40파츠",
+      "featureHint": "메모장을 든 메이드: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "DeepSeek 소녀 · 메모장 메모장을 든 메이드 deepseek AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "nukoruku",
+  "creator": { "name": "Nukoruk7", "url": "https://github.com/Nukoruk7" },
+  "order": 4,
+  "accent": "#4F5D8C",
+  "assetBase": "./characters/nukoruku",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 7.5
+    }
+  },
+  "props": [
+    {
+      "id": "glasses",
+      "icon": "👓",
+      "attach": "head",
+      "label": {
+        "zh-CN": "黑框眼镜",
+        "zh-TW": "黑框眼鏡",
+        "en": "Glasses",
+        "ja": "黒縁眼鏡",
+        "ko": "검은 테 안경"
+      },
+      "keywords": "眼镜 眼鏡 黒縁眼鏡 眼鏡 メガネ glasses eyewear frame"
+    },
+    {
+      "id": "bow_head_L",
+      "icon": "🎀",
+      "attach": "head",
+      "label": {
+        "zh-CN": "藏青蝴蝶结",
+        "zh-TW": "藏青蝴蝶結",
+        "en": "Navy Ribbon",
+        "ja": "紺色リボン",
+        "ko": "네이비 리본"
+      },
+      "keywords": "蝴蝶结 蝴蝶結 リボン 髪リボン ribbon bow hair accessory"
+    }
+  ],
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "ぬこるく",
+      "studioTitle": "ぬこるく Studio",
+      "tagline": "黑框眼镜与藏青蝴蝶结 · 44 件精模",
+      "featureHint": "可一键摘戴黑框眼镜与发饰蝴蝶结，波浪短发与百褶裙物理联动",
+      "keywords": "ぬこるく nukoruku 眼镜 蝴蝶结 针织开衫 百褶裙 短发 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "ぬこるく",
+      "studioTitle": "ぬこるく Studio",
+      "tagline": "黑框眼鏡與藏青蝴蝶結 · 44 件精模",
+      "featureHint": "可一鍵摘戴黑框眼鏡與髮飾蝴蝶結，波浪短髮與百褶裙物理聯動",
+      "keywords": "ぬこるく nukoruku 眼鏡 蝴蝶結 針織開衫 百褶裙 短髮 換角色 switch character"
+    },
+    "en": {
+      "name": "Nukoruku",
+      "studioTitle": "Nukoruku Studio",
+      "tagline": "Glasses & Navy Ribbon · 44 Parts",
+      "featureHint": "Toggleable dark-rimmed glasses & navy hair ribbon with wavy bob physics",
+      "keywords": "nukoruku glasses ribbon cardigan pleated skirt wavy bob switch character"
+    },
+    "ja": {
+      "name": "ぬこるく",
+      "studioTitle": "ぬこるく Studio",
+      "tagline": "黒縁眼鏡＆紺リボン · 44パーツ",
+      "featureHint": "黒縁眼鏡と紺色リボンを着脱可能・波打ちボブ＆プリーツスカート物理連動",
+      "keywords": "ぬこるく nukoruku 眼鏡 メガネ リボン カーディガン ボブ キャラ切替"
+    },
+    "ko": {
+      "name": "누코루쿠",
+      "studioTitle": "누코루쿠 Studio",
+      "tagline": "검은 테 안경 & 네이비 리본 · 44파츠",
+      "featureHint": "검은 테 안경과 네이비 리본 탈착 및 웨이브 단발·주름치마 물리 연동",
+      "keywords": "누코루쿠 nukoruku 안경 리본 카디건 주름치마 단발 캐릭터 전환"
+    }
+  }
+}

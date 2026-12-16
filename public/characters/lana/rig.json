@@ -1,0 +1,1012 @@
+{
+  "schema": 2,
+  "modelName": "lana-starlight-native-rgba",
+  "version": "1.0.0",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432,
+    200
+  ],
+  "neckPivot": [
+    432,
+    224
+  ],
+  "eyeLCenter": [
+    458.4,
+    153.6
+  ],
+  "eyeRCenter": [
+    405.9,
+    158.1
+  ],
+  "mouthCenter": [
+    432,
+    185
+  ],
+  "bust": {
+    "left": [
+      462,
+      295
+    ],
+    "right": [
+      402,
+      295
+    ],
+    "radius": [
+      34,
+      38
+    ],
+    "amount": 0.7
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432,
+        135
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/lana/parts/back_hair.png",
+      "bounds": {
+        "x": 310,
+        "y": 39,
+        "w": 239,
+        "h": 198
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_back_tail",
+      "name": "Rear Coat Tail",
+      "nameZh": "后衣摆",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        335,
+        450
+      ],
+      "meshCols": 8,
+      "meshRows": 10,
+      "src": "./characters/lana/parts/jacket_back_tail.png",
+      "bounds": {
+        "x": 222,
+        "y": 433,
+        "w": 134,
+        "h": 236
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_ribbon",
+      "name": "Galaxy Hip Ribbon",
+      "nameZh": "星空飘带",
+      "group": "accessory",
+      "zIndex": 2,
+      "pivot": [
+        548,
+        392
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/lana/parts/waist_ribbon.png",
+      "bounds": {
+        "x": 527,
+        "y": 440,
+        "w": 140,
+        "h": 370
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "右臂与袖子",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        358,
+        260
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lana/parts/arm_R.png",
+      "bounds": {
+        "x": 211,
+        "y": 290,
+        "w": 176,
+        "h": 314
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "左臂与袖子",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        506,
+        260
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lana/parts/arm_L.png",
+      "bounds": {
+        "x": 477,
+        "y": 293,
+        "w": 149,
+        "h": 309
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Inner Vest & Legs",
+      "nameZh": "内搭与双腿",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432,
+        420
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/lana/parts/body_inner.png",
+      "bounds": {
+        "x": 326,
+        "y": 171,
+        "w": 210,
+        "h": 977
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432,
+        206
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/neck_shadow.png",
+      "bounds": {
+        "x": 403,
+        "y": 188,
+        "w": 59,
+        "h": 41
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Skirt & Belt",
+      "nameZh": "百褶裙与星盘腰带",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432,
+        385
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/lana/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 262,
+        "y": 362,
+        "w": 338,
+        "h": 281
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Cropped Jacket",
+      "nameZh": "白色短款外套",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        432,
+        240
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/lana/parts/jacket_torso.png",
+      "bounds": {
+        "x": 343,
+        "y": 212,
+        "w": 180,
+        "h": 206
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 8,
+      "pivot": [
+        384,
+        162
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/ear_R.png",
+      "bounds": {
+        "x": 366,
+        "y": 132,
+        "w": 33,
+        "h": 61
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 9,
+      "pivot": [
+        478,
+        160
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/ear_L.png",
+      "bounds": {
+        "x": 465,
+        "y": 132,
+        "w": 34,
+        "h": 56
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底色",
+      "group": "head",
+      "zIndex": 10,
+      "pivot": [
+        432,
+        160
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/lana/parts/face_base.png",
+      "bounds": {
+        "x": 370,
+        "y": 70,
+        "w": 124,
+        "h": 148
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        432,
+        172
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/nose.png",
+      "bounds": {
+        "x": 423,
+        "y": 159,
+        "w": 17,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera",
+      "nameZh": "右眼白",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 384,
+        "y": 134,
+        "w": 45,
+        "h": 43
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera",
+      "nameZh": "左眼白",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 436,
+        "y": 129,
+        "w": 45,
+        "h": 45
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/lana/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 388,
+        "y": 140,
+        "w": 37,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/lana/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 440,
+        "y": 134,
+        "w": 38,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub Highlight",
+      "nameZh": "右眼副高光",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 391,
+        "y": 153,
+        "w": 30,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub Highlight",
+      "nameZh": "左眼副高光",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 444,
+        "y": 149,
+        "w": 31,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 389,
+        "y": 140,
+        "w": 35,
+        "h": 32
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 447,
+        "y": 136,
+        "w": 29,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Overlay",
+      "nameZh": "右星星眼",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 384,
+        "y": 137,
+        "w": 41,
+        "h": 39
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Overlay",
+      "nameZh": "左星星眼",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 439,
+        "y": 138,
+        "w": 40,
+        "h": 34
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 378,
+        "y": 158,
+        "w": 18,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 468,
+        "y": 157,
+        "w": 17,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 376,
+        "y": 141,
+        "w": 50,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 438,
+        "y": 135,
+        "w": 49,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右双眼皮",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 392,
+        "y": 139,
+        "w": 29,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左双眼皮",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 442,
+        "y": 134,
+        "w": 38,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右闭眼线",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        405.9,
+        158.1
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 376,
+        "y": 144,
+        "w": 51,
+        "h": 30
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左闭眼线",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        458.4,
+        153.6
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 437,
+        "y": 141,
+        "w": 50,
+        "h": 30
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔内壁",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        432,
+        186
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/lana/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 414,
+        "y": 173,
+        "w": 39,
+        "h": 32
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        432,
+        189
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 416,
+        "y": 178,
+        "w": 35,
+        "h": 27
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        432,
+        183
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 415,
+        "y": 173,
+        "w": 38,
+        "h": 19
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lips",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        432,
+        186
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/lana/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 414,
+        "y": 174,
+        "w": 39,
+        "h": 31
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout Mouth",
+      "nameZh": "嘟嘴唇线",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        432,
+        186
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/mouth_pout.png",
+      "bounds": {
+        "x": 422,
+        "y": 175,
+        "w": 24,
+        "h": 26
+      },
+      "visible": false,
+      "opacity": 0
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "微笑闭嘴",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432,
+        185
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lana/parts/mouth_closed.png",
+      "bounds": {
+        "x": 418,
+        "y": 179,
+        "w": 31,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉毛",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        404,
+        130
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/brow_R.png",
+      "bounds": {
+        "x": 379,
+        "y": 123,
+        "w": 43,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉毛",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        458,
+        128
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/lana/parts/brow_L.png",
+      "bounds": {
+        "x": 436,
+        "y": 118,
+        "w": 45,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "右侧鬓发",
+      "group": "hair",
+      "zIndex": 38,
+      "pivot": [
+        365,
+        130
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lana/parts/hair_side_R.png",
+      "bounds": {
+        "x": 310,
+        "y": 92,
+        "w": 75,
+        "h": 132
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "左侧鬓发",
+      "group": "hair",
+      "zIndex": 39,
+      "pivot": [
+        500,
+        130
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lana/parts/hair_side_L.png",
+      "bounds": {
+        "x": 478,
+        "y": 92,
+        "w": 71,
+        "h": 145
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs",
+      "nameZh": "前刘海",
+      "group": "hair",
+      "zIndex": 40,
+      "pivot": [
+        432,
+        85
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/lana/parts/hair_bangs.png",
+      "bounds": {
+        "x": 336,
+        "y": 42,
+        "w": 176,
+        "h": 195
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "headdress_beret",
+      "name": "Starlight Beret",
+      "nameZh": "星羽贝雷帽",
+      "group": "accessory",
+      "zIndex": 41,
+      "pivot": [
+        470,
+        70
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "src": "./characters/lana/parts/headdress_beret.png",
+      "bounds": {
+        "x": 394,
+        "y": 17,
+        "w": 186,
+        "h": 163
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge",
+      "nameZh": "呆毛",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        432,
+        48
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/lana/parts/ahoge.png",
+      "bounds": {
+        "x": 385,
+        "y": 0,
+        "w": 75,
+        "h": 58
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

@@ -1,0 +1,1025 @@
+{
+  "schema": 2,
+  "modelName": "Nukoruku · NB3 Live2D Studio",
+  "version": "1.0.0-nb3-native-rgba",
+  "headPivot": [
+    431.08,
+    320.16
+  ],
+  "neckPivot": [
+    431.08,
+    345.92
+  ],
+  "eyeLCenter": [
+    458.64,
+    265.69
+  ],
+  "eyeRCenter": [
+    403.11,
+    265.87
+  ],
+  "mouthCenter": [
+    431.08,
+    302.68
+  ],
+  "bust": {
+    "left": [
+      468.8,
+      471.04
+    ],
+    "right": [
+      393.36,
+      471.04
+    ],
+    "radius": [
+      40.5,
+      42.3
+    ],
+    "amount": 0.48
+  },
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "波浪后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        431.08,
+        225.4
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/nukoruku/parts/back_hair.png",
+      "bounds": {
+        "x": 316,
+        "y": 131,
+        "w": 234,
+        "h": 222
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "右手臂与开衫袖",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        354.72,
+        391.92
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/nukoruku/parts/arm_R.png",
+      "bounds": {
+        "x": 235,
+        "y": 348,
+        "w": 155,
+        "h": 373
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "左手臂与开衫袖",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        507.44,
+        391.92
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/nukoruku/parts/arm_L.png",
+      "bounds": {
+        "x": 474,
+        "y": 349,
+        "w": 155,
+        "h": 372
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Inner Shirt, Tie & Tights",
+      "nameZh": "内搭衬衫、领带与黑丝",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        431.08,
+        345.92
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/nukoruku/parts/body_inner.png",
+      "bounds": {
+        "x": 334,
+        "y": 287,
+        "w": 196,
+        "h": 856
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部动态阴影",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        431.08,
+        327.52
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/neck_shadow.png",
+      "bounds": {
+        "x": 403,
+        "y": 307,
+        "w": 57,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Skirt",
+      "nameZh": "深蓝百褶裙",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        431.08,
+        645.84
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/nukoruku/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 313,
+        "y": 617,
+        "w": 238,
+        "h": 127
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Navy Knit Cardigan",
+      "nameZh": "深蓝针织开衫",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        431.08,
+        377.2
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/nukoruku/parts/jacket_torso.png",
+      "bounds": {
+        "x": 318,
+        "y": 333,
+        "w": 225,
+        "h": 330
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 7,
+      "pivot": [
+        378.64,
+        263.12
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/ear_R.png",
+      "bounds": {
+        "x": 359,
+        "y": 212,
+        "w": 48,
+        "h": 96
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 8,
+      "pivot": [
+        483.52,
+        263.12
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/ear_L.png",
+      "bounds": {
+        "x": 455,
+        "y": 212,
+        "w": 48,
+        "h": 96
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底模",
+      "group": "head",
+      "zIndex": 9,
+      "pivot": [
+        431.08,
+        320.16
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/nukoruku/parts/face_base.png",
+      "bounds": {
+        "x": 365,
+        "y": 160,
+        "w": 133,
+        "h": 172
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻尖",
+      "group": "face",
+      "zIndex": 10,
+      "pivot": [
+        431.08,
+        286.12
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/nose.png",
+      "bounds": {
+        "x": 422,
+        "y": 277,
+        "w": 19,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera (Mask)",
+      "nameZh": "右眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 374,
+        "y": 231,
+        "w": 53,
+        "h": 62
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera (Mask)",
+      "nameZh": "左眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 435,
+        "y": 231,
+        "w": 53,
+        "h": 60
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右眼虹膜",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/nukoruku/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 385,
+        "y": 249,
+        "w": 37,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左眼虹膜",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/nukoruku/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 440,
+        "y": 249,
+        "w": 38,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_iris_glow",
+      "name": "Right Iris Glow",
+      "nameZh": "右眼虹膜光晕",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_R_iris_glow.png",
+      "bounds": {
+        "x": 391,
+        "y": 261,
+        "w": 26,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris_glow",
+      "name": "Left Iris Glow",
+      "nameZh": "左眼虹膜光晕",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_L_iris_glow.png",
+      "bounds": {
+        "x": 446,
+        "y": 261,
+        "w": 27,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub-Highlight",
+      "nameZh": "右眼次高光",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 387,
+        "y": 261,
+        "w": 25,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub-Highlight",
+      "nameZh": "左眼次高光",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 447,
+        "y": 262,
+        "w": 28,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 423,
+        "y": 279,
+        "w": 20,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 456,
+        "y": 251,
+        "w": 18,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Sparkle",
+      "nameZh": "右眼星星眼",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 390,
+        "y": 252,
+        "w": 28,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Sparkle",
+      "nameZh": "左眼星星眼",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 445,
+        "y": 251,
+        "w": 28,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 423,
+        "y": 279,
+        "w": 20,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 423,
+        "y": 279,
+        "w": 20,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右眼上睫毛",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 375,
+        "y": 245,
+        "w": 52,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左眼上睫毛",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 436,
+        "y": 245,
+        "w": 52,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右眼双眼皮",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 375,
+        "y": 231,
+        "w": 52,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左眼双眼皮",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 436,
+        "y": 231,
+        "w": 51,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Smile",
+      "nameZh": "右眼闭眼微笑",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        403.11,
+        265.87
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 379,
+        "y": 254,
+        "w": 49,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Smile",
+      "nameZh": "左眼闭眼微笑",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        458.64,
+        265.69
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 434,
+        "y": 254,
+        "w": 50,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity (Mask)",
+      "nameZh": "口腔内壁（蒙版）",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        431.08,
+        302.68
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/nukoruku/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 411,
+        "y": 292,
+        "w": 41,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        431.08,
+        302.68
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 414,
+        "y": 300,
+        "w": 36,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        431.08,
+        302.68
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 411,
+        "y": 292,
+        "w": 41,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "张口唇线",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        431.08,
+        302.68
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/nukoruku/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 411,
+        "y": 291,
+        "w": 41,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Rounded Pout O/U",
+      "nameZh": "嘟嘴圆唇",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        431.08,
+        302.68
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/nukoruku/parts/mouth_pout.png",
+      "bounds": {
+        "x": 416,
+        "y": 291,
+        "w": 31,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Lip Line",
+      "nameZh": "闭口唇线",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        431.08,
+        302.68
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/nukoruku/parts/mouth_closed.png",
+      "bounds": {
+        "x": 418,
+        "y": 293,
+        "w": 27,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉毛",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        399.8,
+        239.2
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/brow_R.png",
+      "bounds": {
+        "x": 375,
+        "y": 229,
+        "w": 51,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉毛",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        460.52,
+        239.2
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/nukoruku/parts/brow_L.png",
+      "bounds": {
+        "x": 437,
+        "y": 229,
+        "w": 50,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Wavy Side Hair",
+      "nameZh": "右侧卷发",
+      "group": "hair",
+      "zIndex": 39,
+      "pivot": [
+        363.92,
+        231.84
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/nukoruku/parts/hair_side_R.png",
+      "bounds": {
+        "x": 322,
+        "y": 223,
+        "w": 85,
+        "h": 130
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Wavy Side Hair",
+      "nameZh": "左侧卷发",
+      "group": "hair",
+      "zIndex": 40,
+      "pivot": [
+        498.24,
+        231.84
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/nukoruku/parts/hair_side_L.png",
+      "bounds": {
+        "x": 457,
+        "y": 222,
+        "w": 83,
+        "h": 130
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs & Crown",
+      "nameZh": "前刘海与发冠",
+      "group": "hair",
+      "zIndex": 41,
+      "pivot": [
+        431.08,
+        191.36
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/nukoruku/parts/hair_bangs.png",
+      "bounds": {
+        "x": 337,
+        "y": 131,
+        "w": 183,
+        "h": 173
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "glasses",
+      "name": "Dark-Rimmed Glasses",
+      "nameZh": "黑框眼镜",
+      "group": "accessory",
+      "zIndex": 42,
+      "pivot": [
+        431.08,
+        263.12
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/nukoruku/parts/glasses.png",
+      "bounds": {
+        "x": 364,
+        "y": 236,
+        "w": 134,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "bow_head_L",
+      "name": "Navy Hair Ribbon",
+      "nameZh": "深蓝蝴蝶结发饰",
+      "group": "accessory",
+      "zIndex": 43,
+      "pivot": [
+        481.68,
+        171.12
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/nukoruku/parts/bow_head_L.png",
+      "bounds": {
+        "x": 459,
+        "y": 117,
+        "w": 98,
+        "h": 146
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

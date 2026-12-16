@@ -62,6 +62,9 @@ export function petBridgePlugin(): Plugin {
         isElectronAvailable() {
           return resolveElectronBinary() !== null;
         },
+        isCaptureProtectionSupported() {
+          return process.platform === 'win32' || process.platform === 'darwin';
+        },
         isRunning() {
           return child !== null && child.exitCode === null && !child.killed;
         },

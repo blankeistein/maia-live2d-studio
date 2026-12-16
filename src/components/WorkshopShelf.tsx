@@ -1,12 +1,19 @@
+import { copyTextToClipboard } from '../utils/clipboard';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Copy, X } from 'lucide-react';
 import rawPieces from '../workshop/pieces.json';
 import { useI18n, type Locale } from '../i18n/translations';
-import { copyWorkshopPrompt } from '../workshop/antigravityPrompt';
+import { getPrompt, WORKSHOP_URL } from '../workshop/antigravityPrompt';
 import { AntigravityCopiedDialog } from './AntigravityCopiedDialog';
 import { BILIBILI_URL, X_POST_URL } from './BrandLinkWithGuide';
+import {
+  WORKSHOP_LAYOUT,
+  buildWorkshopPanelStyle,
+  resolveWorkshopEscapeAction,
+  shouldDismissWorkshopOnOutsidePointerDown,
+} from '../workshop/workshopShelfLayout';
 
-const COVER_MODULES = import.meta.glob<string>('../../docs/workshop/*.{jpg,jpeg,png,webp}', {
+const COVER_MODULES = import.meta.glob<string>('../../docs/workshop/*.{jpg,jpeg,png,webp,svg}', {
   eager: true,
   import: 'default',
 });
@@ -42,7 +49,6 @@ const FILTER_LABELS: Record<Locale, Record<Platform, string>> = {
   ko: { all: '전체', bilibili: 'Bilibili', x: 'X', github: 'GitHub' },
 };
 
-const WORKSHOP_URL = 'https://github.com/Misakago/langcore-live2d-studio/discussions/49';
 
 type Copy = {
   title: string;
@@ -113,6 +119,18 @@ interface WorkshopShelfProps {
   onOpenChange?: (open: boolean) => void;
 }
 
+function readViewportHeight(): number {
+  if (typeof window === 'undefined') return 900;
+  // Match CSS `100dvh` (dynamic layout viewport) instead of `visualViewport.height`,
+  // so mobile pinch-zoom does not falsely trigger compact-height repositioning.
+  return Math.round(window.innerHeight);
+}
+
+function hasBlockingExternalModal(): boolean {
+  if (typeof document === 'undefined') return false;
+  return Boolean(document.querySelector('[aria-modal="true"], dialog[open]'));
+}
+
 export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenChange }) => {
   const { locale } = useI18n();
   const copy = COPY[locale];
@@ -120,7 +138,12 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
   const [open, setOpen] = useState(false);
   const [platform, setPlatform] = useState<Platform>('all');
   const [promptOpen, setPromptOpen] = useState(false);
+  const [manualPrompt, setManualPrompt] = useState(false);
+  const [viewportHeight, setViewportHeight] = useState(readViewportHeight);
   const pillRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const restoreFocusRef = useRef(false);
 
   const visiblePieces = useMemo(
     () => (platform === 'all' ? PIECES : PIECES.filter((p) => p.platform === platform)),
@@ -131,9 +154,73 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
     onOpenChange?.(open);
   }, [open, onOpenChange]);
 
+  useLayoutEffect(() => {
+    if (!open && restoreFocusRef.current) {
+      restoreFocusRef.current = false;
+      triggerRef.current?.focus({ preventScroll: true });
+    }
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open || typeof window === 'undefined') return;
+    const syncHeight = () => setViewportHeight(readViewportHeight());
+    syncHeight();
+    window.addEventListener('resize', syncHeight);
+    window.addEventListener('orientationchange', syncHeight);
+    return () => {
+      window.removeEventListener('resize', syncHeight);
+      window.removeEventListener('orientationchange', syncHeight);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || typeof document === 'undefined') return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const action = resolveWorkshopEscapeAction({
+        open,
+        promptOpen,
+        key: event.key,
+        isComposing: event.isComposing,
+        hasExternalModal: !promptOpen && hasBlockingExternalModal(),
+      });
+      if (action === 'prompt') {
+        event.preventDefault();
+        event.stopPropagation();
+        setPromptOpen(false);
+      } else if (action === 'panel') {
+        event.preventDefault();
+        event.stopPropagation();
+        restoreFocusRef.current = true;
+        setOpen(false);
+      }
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      const isInsidePanel = Boolean(target && panelRef.current?.contains(target));
+      if (
+        shouldDismissWorkshopOnOutsidePointerDown({
+          open,
+          promptOpen,
+          isInsidePanel,
+          hasExternalModal: !promptOpen && hasBlockingExternalModal(),
+        })
+      ) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [open, promptOpen]);
+
   const copyPrompt = async (): Promise<void> => {
-    const ok = await copyWorkshopPrompt(locale);
-    if (!ok) return;
+    setManualPrompt(!(await copyTextToClipboard(getPrompt(locale, 'workshop'))));
     setPromptOpen(true);
   };
 
@@ -157,19 +244,23 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
     };
   }, [placement, open, locale, copy.hint, copy.title]);
 
-  const mobileBottom = 'calc(max(10px, env(safe-area-inset-bottom)) + 124px)';
+  const mobileBottom = `calc(max(${WORKSHOP_LAYOUT.mobileMinSafeBottomPx}px, env(safe-area-inset-bottom)) + ${WORKSHOP_LAYOUT.mobileDockedBottomOffsetPx}px)`;
 
   if (!open) {
     return (
       <div
         ref={pillRef}
         data-tour="workshop"
-        className={placement === 'desktop' ? 'pointer-events-auto fixed bottom-4 left-3 z-40' : 'pointer-events-auto fixed left-2.5 z-40'}
+        className={placement === 'desktop' ? 'desktop-workshop pointer-events-auto fixed bottom-4 left-3 z-40' : 'mobile-workshop pointer-events-auto fixed left-2.5 z-40'}
         style={placement === 'mobile' ? { bottom: mobileBottom } : undefined}
       >
         <button
+          ref={triggerRef}
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setViewportHeight(readViewportHeight());
+            setOpen(true);
+          }}
           aria-expanded={false}
           aria-label={`${copy.title}. ${copy.hint}`}
           className={`md3-interactive rounded-full flex items-center cursor-pointer max-w-[calc(100vw-20px)] ${
@@ -182,7 +273,7 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
           }}
         >
           <span className="flex items-center shrink-0">
-            {PIECES.slice(-6).map((piece, index) => (
+            {PIECES.filter((piece) => piece.src).slice(-6).map((piece, index) => (
               <img
                 key={piece.href}
                 src={piece.src}
@@ -207,18 +298,21 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
     );
   }
 
+  const panelStyle = buildWorkshopPanelStyle(placement, viewportHeight);
+
   return (
     <>
     <section
+      ref={panelRef}
       data-tour="workshop"
       aria-label={copy.title}
-      className={`pointer-events-auto fixed z-40 hig-material-elevated rounded-[20px] p-3 flex flex-col gap-2.5 ${
+      className={`pointer-events-auto fixed z-40 hig-material-elevated rounded-[20px] p-3 flex flex-col gap-2.5 overflow-hidden ${
         placement === 'desktop'
           ? 'bottom-4 left-[288px] w-[min(640px,calc(100vw-620px))]'
-          : 'left-2.5 right-2.5'
+          : ''
       }`}
       style={{
-        ...(placement === 'mobile' ? { bottom: mobileBottom, maxHeight: 'min(68dvh, 520px)' } : {}),
+        ...panelStyle,
         border: '1px solid var(--md-sys-color-primary)',
       }}
     >
@@ -230,7 +324,22 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
           <p className="text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
             {copy.hint}
           </p>
-          <p className="text-[11px] mt-1 leading-snug" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label={copy.close}
+          data-tooltip={copy.close}
+          className="md3-interactive w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 hover:bg-black/5 dark:hover:bg-white/10"
+          style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-2.5 pr-0.5">
+        <div className="shrink-0">
+          <p className="text-[11px] leading-snug" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
             {copy.submit}
           </p>
           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -266,92 +375,84 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
             {copy.copyPrompt}
           </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label={copy.close}
-          className="md3-interactive w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 hover:bg-black/5 dark:hover:bg-white/10"
-          style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+
+        <div className="flex items-center gap-1 shrink-0 overflow-x-auto">
+          {(['all', 'bilibili', 'x', 'github'] as const).map((tab) => {
+            const active = platform === tab;
+            const count = tab === 'all' ? PIECES.length : PIECES.filter((p) => p.platform === tab).length;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setPlatform(tab)}
+                aria-pressed={active}
+                className="md3-interactive h-6 px-2.5 rounded-full text-[11px] font-medium cursor-pointer shrink-0 transition-colors"
+                style={
+                  active
+                    ? {
+                        background: 'var(--md-sys-color-primary)',
+                        color: 'var(--md-sys-color-on-primary)',
+                      }
+                    : {
+                        background: 'var(--md-sys-color-surface-container)',
+                        color: 'var(--md-sys-color-on-surface-variant)',
+                      }
+                }
+              >
+                {filterLabels[tab]} · {count}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          className={`grid gap-2 content-start items-start ${
+            placement === 'desktop' ? 'grid-cols-5' : 'grid-cols-2 sm:grid-cols-3'
+          }`}
         >
-          <X className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
-      <div className="flex items-center gap-1 shrink-0 overflow-x-auto">
-        {(['all', 'bilibili', 'x', 'github'] as const).map((tab) => {
-          const active = platform === tab;
-          const count = tab === 'all' ? PIECES.length : PIECES.filter((p) => p.platform === tab).length;
-          return (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setPlatform(tab)}
-              aria-pressed={active}
-              className="md3-interactive h-6 px-2.5 rounded-full text-[11px] font-medium cursor-pointer shrink-0 transition-colors"
-              style={
-                active
-                  ? {
-                      background: 'var(--md-sys-color-primary)',
-                      color: 'var(--md-sys-color-on-primary)',
-                    }
-                  : {
-                      background: 'var(--md-sys-color-surface-container)',
-                      color: 'var(--md-sys-color-on-surface-variant)',
-                    }
-              }
+          {visiblePieces.map((piece) => (
+            <a
+              key={piece.href}
+              href={piece.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="md3-interactive group min-w-0 self-start rounded-[12px] overflow-hidden flex flex-col"
+              style={{ background: 'var(--md-sys-color-surface-container)' }}
             >
-              {filterLabels[tab]} · {count}
-            </button>
-          );
-        })}
-      </div>
-
-      <div
-        className={`grid gap-2 overflow-y-auto min-h-0 content-start items-start ${
-          placement === 'desktop' ? 'grid-cols-5' : 'grid-cols-2'
-        }`}
-      >
-        {visiblePieces.map((piece) => (
-          <a
-            key={piece.href}
-            href={piece.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="md3-interactive group min-w-0 self-start rounded-[12px] overflow-hidden flex flex-col"
-            style={{ background: 'var(--md-sys-color-surface-container)' }}
-          >
-            <span className="relative block w-full aspect-[16/9] overflow-hidden shrink-0">
-              <img
-                src={piece.src}
-                alt={piece.title[locale]}
-                className="absolute inset-0 w-full h-full object-cover object-center"
-                draggable={false}
-              />
-            </span>
-            <span className="block px-1.5 py-1 min-w-0">
-              <span className="block text-[11px] font-medium truncate" style={{ color: 'var(--md-sys-color-on-surface)' }}>
-                {piece.title[locale]}
+              {piece.src && <span className="relative block w-full aspect-[16/9] overflow-hidden shrink-0">
+                <img
+                  src={piece.src}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-contain object-center"
+                  draggable={false}
+                />
+              </span>}
+              <span className="block px-1.5 py-1 min-w-0">
+                <span className="block text-[11px] font-medium truncate" style={{ color: 'var(--md-sys-color-on-surface)' }}>
+                  {piece.title[locale]}
+                </span>
+                <span className="block text-[10px] truncate" style={{ color: 'var(--md-sys-color-primary)' }}>
+                  {piece.author}
+                </span>
               </span>
-              <span className="block text-[10px] truncate" style={{ color: 'var(--md-sys-color-primary)' }}>
-                {piece.author}
-              </span>
-            </span>
-          </a>
-        ))}
-      </div>
+            </a>
+          ))}
+        </div>
 
-      <a
-        href={WORKSHOP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="shrink-0 text-[11.5px] font-medium underline-offset-2 hover:underline"
-        style={{ color: 'var(--md-sys-color-primary)' }}
-      >
-        {copy.all}
-      </a>
+        <a
+          href={WORKSHOP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 text-[11.5px] font-medium underline-offset-2 hover:underline"
+          style={{ color: 'var(--md-sys-color-primary)' }}
+        >
+          {copy.all}
+        </a>
+      </div>
     </section>
     <AntigravityCopiedDialog
       variant="workshop"
+      manual={manualPrompt}
       open={promptOpen}
       onClose={() => setPromptOpen(false)}
     />

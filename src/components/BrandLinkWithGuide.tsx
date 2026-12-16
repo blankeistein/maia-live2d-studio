@@ -1,43 +1,32 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Sparkles, X } from 'lucide-react';
-import { useI18n } from '../i18n/translations';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { getOrCreatePresenceId } from '../bridge/presenceId';
 
-export const LANGCORE_CN_URL = 'https://langcore.cn/?s=misaka';
-export const NOUMI_GLOBAL_URL = 'https://noumi.ai/?s=misaka';
 export const X_POST_URL = 'https://x.com/misakagogogo/status/2130546112713179347';
 export const BILIBILI_URL = 'https://www.bilibili.com/video/BV1vgCez2Ekv/';
 export const QQ_GROUP_URL = 'https://qm.qq.com/q/y1q9qcWsQa';
 export const DISCORD_URL = 'https://discord.gg/8xuhXXWG8';
 export const GITHUB_REPO_URL = 'https://github.com/Misakago/langcore-live2d-studio';
 
-const GUIDE_DISMISSED_KEY = 'live2d-studio-brand-guide-dismissed';
-const PRESENCE_ID_KEY = 'live2d-studio-presence-id';
-
-function readGuideDismissed(): boolean {
-  try {
-    return window.localStorage.getItem(GUIDE_DISMISSED_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
 export function useOnlineCount(): number | null {
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
-    let id = '';
-    try {
-      id = window.sessionStorage.getItem(PRESENCE_ID_KEY) ?? '';
-      if (!/^[a-zA-Z0-9-]{8,64}$/.test(id)) {
-        id = crypto.randomUUID();
-        window.sessionStorage.setItem(PRESENCE_ID_KEY, id);
-      }
-    } catch {
-      id = crypto.randomUUID();
-    }
+    const obs = new URLSearchParams(window.location.search).get('obs');
+    if (obs === '1' || obs === 'true') return;
+
+    const id = getOrCreatePresenceId();
+    const HEARTBEAT_MS = 90_000;
+    const MIN_RESUME_GAP_MS = 20_000;
 
     let cancelled = false;
+    let lastBeatAt = 0;
+
     const beat = async () => {
+      if (document.hidden) return;
+      const now = Date.now();
+      if (now - lastBeatAt < MIN_RESUME_GAP_MS) return;
+      lastBeatAt = now;
       try {
         const res = await fetch('/api/presence', {
           method: 'POST',
@@ -52,11 +41,17 @@ export function useOnlineCount(): number | null {
       }
     };
 
+    const onVisibility = () => {
+      if (!document.hidden) void beat();
+    };
+
     void beat();
-    const timer = window.setInterval(() => void beat(), 20_000);
+    const timer = window.setInterval(() => void beat(), HEARTBEAT_MS);
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
@@ -113,203 +108,22 @@ export const DiscordLogoIcon: React.FC<{ className?: string }> = ({ className })
   />
 );
 
-interface BrandLinkWithGuideProps {
-  suffix?: string;
-  compact?: boolean;
-}
-
-export const BrandLinkWithGuide: React.FC<BrandLinkWithGuideProps> = React.memo(({ suffix, compact = false }) => {
-  const { locale, t } = useI18n();
-  const [showGuide, setShowGuide] = useState(false);
-  const guideTimerRef = useRef<number | undefined>(undefined);
-  const isChinese = locale === 'zh-CN' || locale === 'zh-TW';
-  const baseUrl = isChinese ? LANGCORE_CN_URL : NOUMI_GLOBAL_URL;
-  const topBarUrl = `${baseUrl}&utm_source=live2d_studio&utm_medium=top_bar`;
-  const guideCtaUrl = `${baseUrl}&utm_source=live2d_studio&utm_medium=guide_cta`;
-
-  useEffect(() => {
-    if (readGuideDismissed()) return;
-    const timer = window.setTimeout(() => {
-      guideTimerRef.current = undefined;
-      setShowGuide(true);
-    }, 850);
-    guideTimerRef.current = timer;
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const dismiss = () => {
-    window.clearTimeout(guideTimerRef.current);
-    setShowGuide(false);
-  };
-
-  const dontShowAgain = () => {
-    try {
-      window.localStorage.setItem(GUIDE_DISMISSED_KEY, '1');
-    } catch {
-      // Ignore private-mode storage failures and still close this visit.
-    }
-    dismiss();
-  };
-
+export const BrandLink: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   return (
-    <div className="relative flex items-center gap-1.5 shrink-0">
-      <a
-        href={topBarUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={dismiss}
-        className={`relative inline-flex items-center gap-0.5 font-bold tracking-[-0.015em] hover:underline shrink-0 rounded-full transition-shadow ${
-          compact ? 'text-[13px] px-1 py-0.5 -ml-0.5' : 'text-[14px] px-1.5 py-0.5 -ml-1.5'
-        }`}
-        style={{
-          color: 'var(--md-sys-color-primary)',
-          boxShadow: showGuide ? '0 0 0 2px var(--md-sys-color-primary-container)' : 'none',
-          background: showGuide ? 'var(--md-sys-color-primary-container)' : 'transparent',
-        }}
-        title={baseUrl}
-      >
-        <span>LangCore</span>
-        {!compact && <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />}
-      </a>
-
-      {suffix && (
-        <h1 className="text-[14px] font-semibold tracking-[-0.015em] truncate">{suffix}</h1>
-      )}
-
-      {showGuide && (
-        <div
-          role="dialog"
-          aria-label={t.guideTitle}
-          className="absolute left-0 top-full mt-3 z-50 w-[320px] p-3 rounded-[16px]"
-          style={{
-            background: 'var(--md-sys-color-surface-container-lowest)',
-            boxShadow: 'var(--hig-shadow-lg)',
-            border: '1px solid var(--md-sys-color-primary)',
-          }}
-        >
-          {/* Upward pointer caret aligned directly under LangCore */}
-          <div
-            className="absolute -top-1.5 left-6 w-3 h-3 rotate-45"
-            style={{
-              background: 'var(--md-sys-color-surface-container-lowest)',
-              borderTop: '1px solid var(--md-sys-color-primary)',
-              borderLeft: '1px solid var(--md-sys-color-primary)',
-            }}
-          />
-
-          <div className="relative flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Sparkles
-                className="w-3.5 h-3.5 shrink-0"
-                style={{ color: 'var(--md-sys-color-primary)' }}
-              />
-              <span className="text-[12.5px] font-semibold leading-tight truncate">{t.guideTitle}</span>
-            </div>
-            <button
-              type="button"
-              onClick={dismiss}
-              aria-label={t.guideDismiss}
-              className="w-5 h-5 rounded-full flex items-center justify-center cursor-pointer opacity-70 hover:opacity-100 shrink-0"
-              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <p
-            className="mt-1 text-[11.5px] leading-snug"
-            style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
-          >
-            {t.guideDesc}{' '}
-            <button
-              type="button"
-              onClick={dontShowAgain}
-              className="inline text-[11px] font-medium underline underline-offset-2 cursor-pointer opacity-80 hover:opacity-100"
-              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
-            >
-              {t.guideDontShow}
-            </button>
-          </p>
-
-          <div className="mt-2.5 flex flex-wrap items-center gap-1">
-              <a
-                href={BILIBILI_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.biliTooltip}
-              >
-                <BilibiliLogoIcon />
-                <span>{t.biliLabel}</span>
-              </a>
-              <a
-                href={X_POST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.xPostTooltip}
-              >
-                <XLogoIcon />
-                <span>{t.xPostLabel}</span>
-              </a>
-              <a
-                href={QQ_GROUP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.qqTooltip}
-              >
-                <QQLogoIcon />
-                <span>{t.qqLabel}</span>
-              </a>
-              <a
-                href={DISCORD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.discordTooltip}
-              >
-                <DiscordLogoIcon />
-                <span>{t.discordLabel}</span>
-              </a>
-          </div>
-
-          <a
-            href={guideCtaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={dismiss}
-            className="md3-interactive mt-2.5 inline-flex items-center justify-center gap-1 h-8 w-full rounded-full text-[12px] font-semibold"
-            style={{
-              background: 'var(--md-sys-color-primary)',
-              color: 'var(--md-sys-color-on-primary)',
-            }}
-          >
-            <span>{t.guideCta}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      )}
-    </div>
+    <a
+      href="./"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-0.5 font-bold tracking-[-0.015em] hover:underline shrink-0 rounded-full text-[var(--md-sys-color-primary)] ${
+        compact ? 'text-[13px] px-1 h-11 -ml-0.5' : 'text-[14px] px-1.5 h-10 -ml-1.5'
+      }`}
+      aria-label="LangCore"
+      data-tooltip="LangCore Live2D Studio"
+    >
+      <span>LangCore</span>
+      {compact && <span aria-hidden="true" className="brand-short">LC</span>}
+      {!compact && <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />}
+    </a>
   );
-});
+};
+

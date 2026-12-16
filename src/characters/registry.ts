@@ -1,11 +1,18 @@
+import { parseCreator } from './creator';
+import {
+  parseExpressionSpec,
+  parsePropSpec,
+  parseTransformSpec,
+} from './packSpecParsers';
 import type {
+  CharacterExpressionSpec,
   CharacterHairstyleSpec,
   CharacterId,
   CharacterPack,
   CharacterPackCopy,
   CharacterPropSpec,
+  CharacterTransformSpec,
   PackLocale,
-  PropAttachAnchor,
 } from './types';
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -37,37 +44,6 @@ function parseCopy(raw: unknown, field: string): CharacterPackCopy {
   };
 }
 
-const VALID_PROP_ANCHORS = new Set<PropAttachAnchor>([
-  'head',
-  'head_float',
-  'hand_R',
-  'hand_L',
-  'shoulder_R',
-  'shoulder_L',
-]);
-
-function parsePropSpec(raw: unknown, field: string): CharacterPropSpec {
-  if (!isRecord(raw)) throw new Error(`Invalid prop spec "${field}"`);
-  const id = asNonEmptyString(raw.id, `${field}.id`);
-  const icon = asNonEmptyString(raw.icon, `${field}.icon`);
-  const attachRaw = asNonEmptyString(raw.attach, `${field}.attach`) as PropAttachAnchor;
-  if (!VALID_PROP_ANCHORS.has(attachRaw)) {
-    throw new Error(`Invalid prop attach "${attachRaw}" in ${field}`);
-  }
-  if (!isRecord(raw.label)) throw new Error(`Missing prop label in ${field}`);
-  const label: Partial<Record<PackLocale, string>> & { 'zh-CN': string; en: string } = {
-    'zh-CN': asNonEmptyString(raw.label['zh-CN'], `${field}.label.zh-CN`),
-    en: asNonEmptyString(raw.label.en, `${field}.label.en`),
-  };
-  for (const loc of ['zh-TW', 'ja', 'ko'] as const) {
-    if (typeof raw.label[loc] === 'string' && raw.label[loc].trim().length > 0) {
-      label[loc] = raw.label[loc];
-    }
-  }
-  const keywords = typeof raw.keywords === 'string' ? raw.keywords : id;
-  return { id, icon, attach: attachRaw, label, keywords };
-}
-
 function parseHairstyleSpec(raw: unknown, field: string): CharacterHairstyleSpec {
   if (!isRecord(raw)) throw new Error(`Invalid hairstyle spec "${field}"`);
   const id = asNonEmptyString(raw.id, `${field}.id`);
@@ -89,7 +65,6 @@ function parseHairstyleSpec(raw: unknown, field: string): CharacterHairstyleSpec
     : [];
   return { id, label, showParts, hideParts };
 }
-
 function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
   if (!isRecord(raw)) {
     throw new Error(`Character pack ${sourcePath} must export an object`);
@@ -103,6 +78,13 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
   const assetBase = asNonEmptyString(raw.assetBase, `${sourcePath}.assetBase`).replace(/\/+$/, '');
   const rigFile = typeof raw.rig === 'string' && raw.rig.length > 0 ? raw.rig : 'rig.json';
   const license = typeof raw.license === 'string' ? raw.license : 'All Rights Reserved';
+  let collection: string | undefined;
+  if (raw.collection !== undefined) {
+    if (typeof raw.collection !== 'string' || !/^[a-z0-9][a-z0-9-]{0,31}$/.test(raw.collection)) {
+      throw new Error(`Invalid collection in ${sourcePath}`);
+    }
+    collection = raw.collection;
+  }
 
   if (!isRecord(raw.avatar) || !Array.isArray(raw.avatar.candidates) || raw.avatar.candidates.length === 0) {
     throw new Error(`Invalid avatar config in ${sourcePath}`);
@@ -140,6 +122,16 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
     };
   }
 
+  const collarTop =
+    raw.render.collarTop === undefined
+      ? undefined
+      : asNumber(raw.render.collarTop, `${sourcePath}.render.collarTop`);
+  const lashBend = raw.render.lashBend === true;
+  const mouthLine = raw.render.mouthLine === true;
+  if (collarTop !== undefined && !(collarTop > 0 && collarTop < 1)) {
+    throw new Error(`Invalid render.collarTop in ${sourcePath}: expected a canvas fraction between 0 and 1`);
+  }
+
   if (!isRecord(raw.i18n)) {
     throw new Error(`Missing i18n map in ${sourcePath}`);
   }
@@ -165,19 +157,51 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
   const outfits: CharacterHairstyleSpec[] = Array.isArray(raw.outfits)
     ? raw.outfits.map((item, idx) => parseHairstyleSpec(item, `${sourcePath}.outfits[${idx}]`))
     : [];
+  const transform =
+    raw.transform !== undefined
+      ? parseTransformSpec(raw.transform, `${sourcePath}.transform`)
+      : undefined;
+  const expressions: CharacterExpressionSpec[] | undefined =
+    raw.expressions !== undefined
+      ? (() => {
+          if (!Array.isArray(raw.expressions)) {
+            throw new Error(`Invalid expressions list in ${sourcePath}`);
+          }
+          const seenIds = new Set<string>();
+          return raw.expressions.map((item, idx) => {
+            const spec = parseExpressionSpec(item, `${sourcePath}.expressions[${idx}]`);
+            if (seenIds.has(spec.id)) {
+              throw new Error(`Duplicate expression id "${spec.id}" in ${sourcePath}`);
+            }
+            seenIds.add(spec.id);
+            return spec;
+          });
+        })()
+      : undefined;
 
   return {
     schema: 1,
+    creator: parseCreator(raw.creator),
     id,
     order,
+    disabled: raw.disabled === true,
+    collection,
     accent,
     assetBase,
     rigUrl: `${assetBase}/${rigFile}`,
     avatar: { candidates, badgeStyle },
-    render: { bangsShadow, eyeGaze },
+    render: {
+      bangsShadow,
+      eyeGaze,
+      ...(collarTop !== undefined ? { collarTop } : {}),
+      ...(lashBend ? { lashBend } : {}),
+      ...(mouthLine ? { mouthLine } : {}),
+    },
     props,
     hairstyles,
     outfits,
+    ...(transform ? { transform } : {}),
+    ...(expressions && expressions.length > 0 ? { expressions } : {}),
     license,
     i18n,
   };
@@ -202,6 +226,7 @@ function envFlagEnabled(value: string | boolean | undefined): boolean {
 }
 
 function isPackEnabled(pack: CharacterPack): boolean {
+  if (pack.disabled) return false;
   if (pack.id === 'dafeiyu') {
     return envFlagEnabled(import.meta.env.VITE_SHOW_DAFEIYU);
   }
@@ -221,16 +246,66 @@ for (const pack of visiblePacks) {
   packById.set(pack.id, pack);
 }
 
+const remotePackById = new Map<CharacterId, CharacterPack>();
+const registryListeners = new Set<() => void>();
+let cachedAllPacks: readonly CharacterPack[] = visiblePacks;
+
+function rebuildAllPacksCache(): void {
+  const remotes = Array.from(remotePackById.values()).sort(
+    (a, b) => a.order - b.order || a.id.localeCompare(b.id)
+  );
+  cachedAllPacks = [...visiblePacks, ...remotes];
+  for (const listener of registryListeners) {
+    try {
+      listener();
+    } catch {
+      // Ignore subscriber errors so registry stays consistent
+    }
+  }
+}
+
 export const CHARACTER_PACKS: readonly CharacterPack[] = visiblePacks;
 export const DEFAULT_CHARACTER_ID: CharacterId = visiblePacks[0].id;
 
+export function getAllCharacterPacks(): readonly CharacterPack[] {
+  return cachedAllPacks;
+}
+
+export function registerRemoteCharacterPacks(packs: readonly CharacterPack[]): void {
+  let changed = false;
+  for (const pack of packs) {
+    if (packById.has(pack.id)) continue; // Never shadow built-in character packs
+    remotePackById.set(pack.id, pack);
+    changed = true;
+  }
+  if (changed) rebuildAllPacksCache();
+}
+
+export function unregisterRemoteCharacterPacks(repoSpec: string): void {
+  let changed = false;
+  for (const [id, pack] of remotePackById.entries()) {
+    if (pack.remoteSource?.repoSpec === repoSpec) {
+      remotePackById.delete(id);
+      changed = true;
+    }
+  }
+  if (changed) rebuildAllPacksCache();
+}
+
+export function subscribeCharacterPacks(listener: () => void): () => void {
+  registryListeners.add(listener);
+  return () => {
+    registryListeners.delete(listener);
+  };
+}
+
 export function findCharacterPack(rawId: string | undefined): CharacterPack | undefined {
   if (!rawId) return undefined;
-  return packById.get(rawId as CharacterId);
+  return packById.get(rawId as CharacterId) ?? remotePackById.get(rawId as CharacterId);
 }
 
 export function getCharacterPack(id: CharacterId): CharacterPack {
-  const found = packById.get(id);
+  const found = packById.get(id) ?? remotePackById.get(id);
   if (!found) {
     throw new Error(`Unknown character pack id: ${id}`);
   }
@@ -238,8 +313,9 @@ export function getCharacterPack(id: CharacterId): CharacterPack {
 }
 
 export function getNextCharacterId(current: CharacterId): CharacterId {
-  const idx = visiblePacks.findIndex((p) => p.id === current);
-  return visiblePacks[(idx + 1) % visiblePacks.length].id;
+  const all = cachedAllPacks;
+  const idx = all.findIndex((p) => p.id === current);
+  return all[(idx + 1) % all.length].id;
 }
 
 export function resolvePackCopy(pack: CharacterPack, locale: PackLocale): CharacterPackCopy {
@@ -252,4 +328,11 @@ export function resolvePropLabel(prop: CharacterPropSpec, locale: PackLocale): s
 
 export function resolveHairstyleLabel(style: CharacterHairstyleSpec, locale: PackLocale): string {
   return style.label[locale] ?? style.label.en ?? style.label['zh-CN'];
+}
+
+export function resolveTransformLabel(
+  transform: CharacterTransformSpec,
+  locale: PackLocale
+): string {
+  return transform.label[locale] ?? transform.label.en ?? transform.label['zh-CN'];
 }

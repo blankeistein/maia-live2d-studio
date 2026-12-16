@@ -1,0 +1,945 @@
+{
+  "schema": 2,
+  "modelName": "ai-kimi-nb3-native-rgba",
+  "version": "1.0.0",
+  "headPivot": [
+    587,
+    310.02
+  ],
+  "neckPivot": [
+    587,
+    325.86
+  ],
+  "eyeLCenter": [
+    618.33,
+    232.49
+  ],
+  "eyeRCenter": [
+    552.14,
+    256.72
+  ],
+  "mouthCenter": [
+    592.77,
+    287.35
+  ],
+  "expressionAxes": {
+    "openMouth": -9,
+    "closedMouth": -12
+  },
+  "bust": false,
+  "canvasWidth": 1152,
+  "canvasHeight": 1536,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        587,
+        207.5
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/ai-kimi/parts/back_hair.png",
+      "bounds": {
+        "x": 229,
+        "y": 93,
+        "w": 760,
+        "h": 754
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_cape",
+      "name": "Star cape",
+      "nameZh": "星空披风",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        582,
+        365
+      ],
+      "meshCols": 14,
+      "meshRows": 15,
+      "src": "./characters/ai-kimi/parts/body_cape.png",
+      "bounds": {
+        "x": 263,
+        "y": 333,
+        "w": 650,
+        "h": 1060
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body Inner",
+      "nameZh": "内搭身体",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        587,
+        645.1
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/ai-kimi/parts/body_inner.png",
+      "bounds": {
+        "x": 463,
+        "y": 281,
+        "w": 247,
+        "h": 1211
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        587,
+        325.86
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/neck_shadow.png",
+      "bounds": {
+        "x": 588,
+        "y": 281,
+        "w": 53,
+        "h": 50
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Skirt",
+      "nameZh": "裙摆",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        571,
+        556
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/ai-kimi/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 254,
+        "y": 553,
+        "w": 635,
+        "h": 840
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Top",
+      "nameZh": "上衣",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        600,
+        420.85
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/ai-kimi/parts/jacket_torso.png",
+      "bounds": {
+        "x": 498,
+        "y": 307,
+        "w": 233,
+        "h": 318
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "collar_front",
+      "name": "Front Accessory",
+      "nameZh": "胸前饰品",
+      "group": "accessory",
+      "zIndex": 6,
+      "pivot": [
+        604,
+        658.5
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/ai-kimi/parts/collar_front.png",
+      "bounds": {
+        "x": 446,
+        "y": 335,
+        "w": 316,
+        "h": 647
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm",
+      "nameZh": "右臂",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        520.6,
+        377.4
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-kimi/parts/arm_R.png",
+      "bounds": {
+        "x": 368,
+        "y": 346,
+        "w": 176,
+        "h": 494
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm",
+      "nameZh": "左臂",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        685.92,
+        387.7
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-kimi/parts/arm_L.png",
+      "bounds": {
+        "x": 663,
+        "y": 356,
+        "w": 171,
+        "h": 500
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 9,
+      "pivot": [
+        540.5,
+        274
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/ear_R.png",
+      "bounds": {
+        "x": 528,
+        "y": 258,
+        "w": 25,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 10,
+      "pivot": [
+        666,
+        237
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/ear_L.png",
+      "bounds": {
+        "x": 650,
+        "y": 212,
+        "w": 32,
+        "h": 51
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底图",
+      "group": "head",
+      "zIndex": 11,
+      "pivot": [
+        587,
+        310.02
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/ai-kimi/parts/face_base.png",
+      "bounds": {
+        "x": 518,
+        "y": 147,
+        "w": 137,
+        "h": 171
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        579.5,
+        265.5
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/nose.png",
+      "bounds": {
+        "x": 574,
+        "y": 258,
+        "w": 12,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera",
+      "nameZh": "右眼白",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 534,
+        "y": 244,
+        "w": 36,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-kimi/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 542,
+        "y": 244,
+        "w": 26,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Highlight",
+      "nameZh": "右高光",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 546,
+        "y": 245,
+        "w": 21,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Eye",
+      "nameZh": "右星星眼",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 546,
+        "y": 243,
+        "w": 22,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 532,
+        "y": 244,
+        "w": 36,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 526,
+        "y": 237,
+        "w": 42,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Crease",
+      "nameZh": "右双眼皮",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 531,
+        "y": 237,
+        "w": 31,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右闭眼",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        552.14,
+        256.72
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 526,
+        "y": 240,
+        "w": 43,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera",
+      "nameZh": "左眼白",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 600,
+        "y": 220,
+        "w": 38,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-kimi/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 605,
+        "y": 220,
+        "w": 28,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Highlight",
+      "nameZh": "左高光",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 607,
+        "y": 222,
+        "w": 24,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Eye",
+      "nameZh": "左星星眼",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 608,
+        "y": 219,
+        "w": 22,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 598,
+        "y": 220,
+        "w": 42,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 593,
+        "y": 212,
+        "w": 54,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Crease",
+      "nameZh": "左双眼皮",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 594,
+        "y": 213,
+        "w": 36,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左闭眼",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        618.33,
+        232.49
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 594,
+        "y": 212,
+        "w": 53,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        592.77,
+        287.35
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/ai-kimi/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 582,
+        "y": 280,
+        "w": 23,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        592.77,
+        287.35
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 582,
+        "y": 279,
+        "w": 22,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Teeth",
+      "nameZh": "牙齿",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        592.77,
+        287.35
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 580,
+        "y": 279,
+        "w": 28,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lips",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        592.77,
+        287.35
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/ai-kimi/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 583,
+        "y": 277,
+        "w": 23,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout",
+      "nameZh": "嘟嘴",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        592.77,
+        287.35
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-kimi/parts/mouth_pout.png",
+      "bounds": {
+        "x": 588,
+        "y": 282,
+        "w": 11,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "闭嘴微笑",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        592.77,
+        287.35
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-kimi/parts/mouth_closed.png",
+      "bounds": {
+        "x": 582,
+        "y": 282,
+        "w": 22,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Brow",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        539.5,
+        229
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/brow_R.png",
+      "bounds": {
+        "x": 517,
+        "y": 219,
+        "w": 43,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Brow",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        608.5,
+        204
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/ai-kimi/parts/brow_L.png",
+      "bounds": {
+        "x": 583,
+        "y": 197,
+        "w": 52,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "右侧发",
+      "group": "hair",
+      "zIndex": 37,
+      "pivot": [
+        519,
+        126
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-kimi/parts/hair_side_R.png",
+      "bounds": {
+        "x": 477,
+        "y": 124,
+        "w": 86,
+        "h": 378
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "左侧发",
+      "group": "hair",
+      "zIndex": 38,
+      "pivot": [
+        648,
+        123
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-kimi/parts/hair_side_L.png",
+      "bounds": {
+        "x": 586,
+        "y": 120,
+        "w": 124,
+        "h": 422
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs",
+      "nameZh": "刘海",
+      "group": "hair",
+      "zIndex": 39,
+      "pivot": [
+        576,
+        146
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/ai-kimi/parts/hair_bangs.png",
+      "bounds": {
+        "x": 477,
+        "y": 102,
+        "w": 198,
+        "h": 210
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "headdress_main",
+      "name": "Headwear",
+      "nameZh": "头饰",
+      "group": "accessory",
+      "zIndex": 40,
+      "pivot": [
+        619,
+        182
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/ai-kimi/parts/headdress_main.png",
+      "bounds": {
+        "x": 479,
+        "y": 75,
+        "w": 280,
+        "h": 214
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

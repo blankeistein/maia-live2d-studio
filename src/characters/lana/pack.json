@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "lana",
+  "creator": { "name": "aed312961-web", "url": "https://github.com/aed312961-web" },
+  "order": 8,
+  "accent": "#3B82F6",
+  "assetBase": "./characters/lana",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 8
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "LanA",
+      "studioTitle": "LanA Studio",
+      "tagline": "星羽贝雷少女 · 44 件精模",
+      "featureHint": "星羽贝雷帽、渐变冰蓝发丝与星空腰带飘带联动",
+      "keywords": "lana LanA 星羽 贝雷帽 星空 飘带 冰蓝 银发 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "LanA",
+      "studioTitle": "LanA Studio",
+      "tagline": "星羽貝雷少女 · 44 件精模",
+      "featureHint": "星羽貝雷帽、漸層冰藍髮絲與星空腰帶飄帶聯動",
+      "keywords": "lana LanA 星羽 貝雷帽 星空 飄帶 冰藍 銀髮 換角色 switch character"
+    },
+    "en": {
+      "name": "LanA",
+      "studioTitle": "LanA Studio",
+      "tagline": "Starlight Beret · 44 Parts",
+      "featureHint": "Starlight beret, icy-cyan hair tips & galaxy hip ribbon physics",
+      "keywords": "lana starlight beret feather galaxy ribbon icy cyan hair switch character"
+    },
+    "ja": {
+      "name": "LanA",
+      "studioTitle": "LanA Studio",
+      "tagline": "星羽ベレー少女 · 44パーツ",
+      "featureHint": "星羽ベレー帽・氷青グラデ髪・星空リボンが揺れます",
+      "keywords": "lana LanA 星羽 ベレー帽 星空 リボン キャラ切替"
+    },
+    "ko": {
+      "name": "LanA",
+      "studioTitle": "LanA Studio",
+      "tagline": "별깃 베레 소녀 · 44파츠",
+      "featureHint": "별깃 베레모, 아이스 블루 헤어 & 은하수 리본 물리 연동",
+      "keywords": "lana LanA 별깃 베레모 은하수 리본 캐릭터 전환"
+    }
+  }
+}

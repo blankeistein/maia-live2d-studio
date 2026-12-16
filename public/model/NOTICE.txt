@@ -1,0 +1,14 @@
+语核酱 / LangCore — 角色素材版权声明 / Character asset notice
+
+Copyright (c) 2026 Misakago / LangCore Live2D Studio Contributors.
+角色作者 / Creator: Misakago
+来源 / Source: https://github.com/Misakago/langcore-live2d-studio
+许可 / License: CC BY-NC-ND 4.0
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+语核酱头像、拆分图层和绑定数据仅限非商业使用。分享时须保留署名、
+版权声明、来源和许可信息。未经权利人另行书面授权，禁止商用或分发改编素材。
+
+The LangCore avatar, layers and rig data are for non-commercial use only.
+Keep the creator credit, copyright notice, source and license when sharing.
+Commercial use or sharing adapted materials requires separate permission.

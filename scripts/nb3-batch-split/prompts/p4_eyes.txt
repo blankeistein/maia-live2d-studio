@@ -1,0 +1,10 @@
+Decompose this close-up of a pair of anime eyes into 6 separate full-canvas registered layers for Live2D rigging (blinking and eye movement). Keep every layer at the exact original position, scale, line art and colors. Do not redraw or restyle anything that is visible in the original. 
+
+Layer 0: the bare skin only: the face skin with blush, with the eyes, eyelashes, eyebrows and all hair completely removed and painted over in clean skin color.
+Layer 1: both eye whites only: the white sclera shapes with their soft upper shadow, each painted complete where the iris and eyelashes cover it, with a natural curved lower edge. No iris, no lashes, no outline.
+Layer 2: both irises only: iris and pupil, each painted as a complete full round disc including the parts hidden under the upper and lower eyelids. NO white highlights on this layer: paint iris color where the highlights were.
+Layer 3: the eye highlights only: the white and pale reflection spots that sit on top of the irises.
+Layer 4: both upper eyelids only: the thick upper eyelash line with the outer corner lashes and the thin eyelid crease line above each eye, painted complete where the bangs cover them.
+Layer 5: both lower eyelids only: the lower eyelash lines together with the dark lower rim and inner eye-corner outline, at their original thickness.
+
+Layers 1 to 5 must be transparent RGBA PNG with clean antialiased edges, no white halo, no checkerboard, and nothing from other layers. Stacked in order 0 to 5 they must reproduce the original image.

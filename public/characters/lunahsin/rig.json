@@ -1,0 +1,1133 @@
+{
+  "schema": 2,
+  "modelName": "Luna 2 — Cosplay Hsin · Commercial NB3 Live2D v2",
+  "version": "2.0.0-nb3-rgba",
+  "headPivot": [
+    432,
+    368
+  ],
+  "neckPivot": [
+    432,
+    412
+  ],
+  "eyeLCenter": [
+    474.5,
+    281
+  ],
+  "eyeRCenter": [
+    389.5,
+    281
+  ],
+  "mouthCenter": [
+    432,
+    337
+  ],
+  "bust": {
+    "left": [
+      488,
+      560
+    ],
+    "right": [
+      376,
+      560
+    ],
+    "radius": [
+      58,
+      52
+    ],
+    "amount": 0.72
+  },
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "银紫长后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432,
+        230
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/back_hair.png",
+      "bounds": {
+        "x": 158,
+        "y": 112,
+        "w": 548,
+        "h": 826
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Fur Sleeve",
+      "nameZh": "右臂与红金毛绒广袖",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        298,
+        540
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/arm_R.png",
+      "bounds": {
+        "x": 75,
+        "y": 497,
+        "w": 263,
+        "h": 655
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Fur Sleeve",
+      "nameZh": "左臂与红金毛绒广袖",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        566,
+        540
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/arm_L.png",
+      "bounds": {
+        "x": 526,
+        "y": 497,
+        "w": 263,
+        "h": 655
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body, Extended Neck & Stockings",
+      "nameZh": "躯干、延伸颈与蕾丝丝袜",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        432,
+        412
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/lunahsin/parts/body_inner.png",
+      "bounds": {
+        "x": 268,
+        "y": 332,
+        "w": 329,
+        "h": 820
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Jaw Cast Shadow",
+      "nameZh": "下颌投影",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432,
+        376
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/neck_shadow.png",
+      "bounds": {
+        "x": 396,
+        "y": 360,
+        "w": 73,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Crimson-Gold Skirt",
+      "nameZh": "红黑金纹百褶裙",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432,
+        705
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 201,
+        "y": 692,
+        "w": 461,
+        "h": 322
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "bodice_chest",
+      "name": "Ornate Corset & Gem Pendant",
+      "nameZh": "黑红金饰胸衣与粉晶吊坠",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432,
+        585
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/lunahsin/parts/bodice_chest.png",
+      "bounds": {
+        "x": 293,
+        "y": 484,
+        "w": 278,
+        "h": 283
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_ribbon",
+      "name": "Crimson-Gold Waist Belt",
+      "nameZh": "红金腰带",
+      "group": "accessory",
+      "zIndex": 7,
+      "pivot": [
+        432,
+        690
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/waist_ribbon.png",
+      "bounds": {
+        "x": 328,
+        "y": 666,
+        "w": 208,
+        "h": 54
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_R",
+      "name": "Right Dangling Sash & Tassel",
+      "nameZh": "右垂坠红金飘带与流苏",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        348,
+        718
+      ],
+      "meshCols": 6,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/strap_R.png",
+      "bounds": {
+        "x": 216,
+        "y": 698,
+        "w": 149,
+        "h": 425
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_L",
+      "name": "Left Dangling Sash & Tassel",
+      "nameZh": "左垂坠红金飘带与流苏",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        516,
+        718
+      ],
+      "meshCols": 6,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/strap_L.png",
+      "bounds": {
+        "x": 500,
+        "y": 698,
+        "w": 148,
+        "h": 425
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "head_fin_R",
+      "name": "Right Fox Ear & Floral Pin",
+      "nameZh": "右狐耳与金花发饰",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        338,
+        188
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/lunahsin/parts/head_fin_R.png",
+      "bounds": {
+        "x": 268,
+        "y": 46,
+        "w": 136,
+        "h": 172
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "head_fin_L",
+      "name": "Left Fox Ear & Moon Tassel",
+      "nameZh": "左狐耳与弯月金流苏",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        526,
+        188
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/lunahsin/parts/head_fin_L.png",
+      "bounds": {
+        "x": 461,
+        "y": 46,
+        "w": 135,
+        "h": 218
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        352,
+        292
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/ear_R.png",
+      "bounds": {
+        "x": 338,
+        "y": 269,
+        "w": 28,
+        "h": 46
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        512,
+        292
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/ear_L.png",
+      "bounds": {
+        "x": 498,
+        "y": 269,
+        "w": 28,
+        "h": 46
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base & Crimson Markings",
+      "nameZh": "面底与朱红狐纹",
+      "group": "head",
+      "zIndex": 14,
+      "pivot": [
+        432,
+        275
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/face_base.png",
+      "bounds": {
+        "x": 344,
+        "y": 133,
+        "w": 176,
+        "h": 242
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "blush",
+      "name": "Cheek Blush",
+      "nameZh": "脸颊红晕",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        432,
+        304
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/blush.png",
+      "bounds": {
+        "x": 361,
+        "y": 290,
+        "w": 142,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        432,
+        308
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/nose.png",
+      "bounds": {
+        "x": 427,
+        "y": 299,
+        "w": 10,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Eye Sclera",
+      "nameZh": "右眼白（蒙版）",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        389.5,
+        281
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 362,
+        "y": 264,
+        "w": 53,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Eye Iris",
+      "nameZh": "右眼粉紫虹膜",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        389.5,
+        281
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/lunahsin/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 372,
+        "y": 271,
+        "w": 35,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Eye Sub Highlight",
+      "nameZh": "右眼次高光",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        389.5,
+        281
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 373,
+        "y": 282,
+        "w": 31,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Eye Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        389.5,
+        281
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 373,
+        "y": 272,
+        "w": 24,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Eye Starry Sparkle",
+      "nameZh": "右眼星星眼特效",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        389.5,
+        281
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 377,
+        "y": 271,
+        "w": 24,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛与红眼睑",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        389.5,
+        293
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 359,
+        "y": 287,
+        "w": 45,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes & Liner",
+      "nameZh": "右上睫毛与朱红眼线",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        389.5,
+        273
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 353,
+        "y": 252,
+        "w": 71,
+        "h": 43
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右双眼皮褶",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        389.5,
+        260
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 367,
+        "y": 252,
+        "w": 46,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Smile Eye",
+      "nameZh": "右闭眼笑弧",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        389.5,
+        281
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 362,
+        "y": 269,
+        "w": 50,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Eye Sclera",
+      "nameZh": "左眼白（蒙版）",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        474.5,
+        281
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 448,
+        "y": 264,
+        "w": 55,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Eye Iris",
+      "nameZh": "左眼粉紫虹膜",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        474.5,
+        281
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/lunahsin/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 459,
+        "y": 271,
+        "w": 35,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Eye Sub Highlight",
+      "nameZh": "左眼次高光",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        474.5,
+        281
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 476,
+        "y": 282,
+        "w": 16,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Eye Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        474.5,
+        281
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 466,
+        "y": 272,
+        "w": 26,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Eye Starry Sparkle",
+      "nameZh": "左眼星星眼特效",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        474.5,
+        281
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 463,
+        "y": 271,
+        "w": 25,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛与红眼睑",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        474.5,
+        293
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 460,
+        "y": 287,
+        "w": 45,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes & Liner",
+      "nameZh": "左上睫毛与朱红眼线",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        474.5,
+        273
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 449,
+        "y": 252,
+        "w": 62,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左双眼皮褶",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        474.5,
+        260
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 452,
+        "y": 252,
+        "w": 46,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Smile Eye",
+      "nameZh": "左闭眼笑弧",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        474.5,
+        281
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 452,
+        "y": 269,
+        "w": 50,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity Mask",
+      "nameZh": "口腔蒙版",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432,
+        337
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/lunahsin/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 415,
+        "y": 330,
+        "w": 34,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        432,
+        344
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 418,
+        "y": 338,
+        "w": 28,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排贝齿",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        432,
+        333
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 417,
+        "y": 328,
+        "w": 30,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Mouth Lips",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        432,
+        337
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/lunahsin/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 414,
+        "y": 329,
+        "w": 36,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "O / Pout Mouth",
+      "nameZh": "嘟嘴 / O型口",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        432,
+        337
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/lunahsin/parts/mouth_pout.png",
+      "bounds": {
+        "x": 422,
+        "y": 331,
+        "w": 20,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Gentle Smile",
+      "nameZh": "闭合微笑唇线",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        432,
+        337
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/lunahsin/parts/mouth_closed.png",
+      "bounds": {
+        "x": 413,
+        "y": 332,
+        "w": 38,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉（支持透眉）",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        389,
+        252
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/brow_R.png",
+      "bounds": {
+        "x": 359,
+        "y": 247,
+        "w": 59,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉（支持透眉）",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        475,
+        252
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/lunahsin/parts/brow_L.png",
+      "bounds": {
+        "x": 446,
+        "y": 247,
+        "w": 59,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Framing Side Hair",
+      "nameZh": "右侧鬓发",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        350,
+        232
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/hair_side_R.png",
+      "bounds": {
+        "x": 264,
+        "y": 174,
+        "w": 133,
+        "h": 333
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Framing Side Hair",
+      "nameZh": "左侧鬓发",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        514,
+        232
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/lunahsin/parts/hair_side_L.png",
+      "bounds": {
+        "x": 468,
+        "y": 175,
+        "w": 141,
+        "h": 332
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R_tassel",
+      "name": "Right Gold Cheek Tassel",
+      "nameZh": "右侧垂坠金流苏",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        322,
+        282
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/lunahsin/parts/hair_side_R_tassel.png",
+      "bounds": {
+        "x": 304,
+        "y": 278,
+        "w": 33,
+        "h": 163
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L_tassel",
+      "name": "Left Gold Cheek Tassel",
+      "nameZh": "左侧垂坠金流苏",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        542,
+        282
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/lunahsin/parts/hair_side_L_tassel.png",
+      "bounds": {
+        "x": 526,
+        "y": 274,
+        "w": 35,
+        "h": 167
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs & Crown Gem",
+      "nameZh": "前刘海与额饰",
+      "group": "hair",
+      "zIndex": 47,
+      "pivot": [
+        432,
+        162
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/lunahsin/parts/hair_bangs.png",
+      "bounds": {
+        "x": 345,
+        "y": 113,
+        "w": 181,
+        "h": 172
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Crown Ahoge",
+      "nameZh": "呆毛",
+      "group": "hair",
+      "zIndex": 48,
+      "pivot": [
+        432,
+        122
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/lunahsin/parts/ahoge.png",
+      "bounds": {
+        "x": 404,
+        "y": 79,
+        "w": 73,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

@@ -7,17 +7,22 @@
   "scripts": {
     "dev": "vite --config config/vite.config.ts",
     "build": "tsc --noEmit && vite build --config config/vite.config.ts",
+    "build:card": "node scripts/build-holo-card.mjs",
     "check:packs": "node scripts/check-character-decoupling.mjs",
     "preview": "vite preview --config config/vite.config.ts",
     "deploy": "wrangler deploy --config config/wrangler.jsonc",
     "test": "npm run test:pet",
     "test:pet": "node --test tests/*.test.mjs",
+    "mcp:agent": "node scripts/agent-mcp-server.mjs",
+    "agent:gemini-live": "node scripts/agent-gemini-live.mjs",
     "workshop:sync": "node scripts/sync-workshop.mjs",
-    "workshop:inbox": "node scripts/check-workshop-inbox.mjs"
+    "workshop:inbox": "node scripts/check-workshop-inbox.mjs",
+    "texture-viewer": "node scripts/texture-viewer/server.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.22-rc.20250304",
     "lucide-react": "^0.577.0",
+    "mediabunny": "^1.66.7",
     "pinyin-pro": "^3.29.5",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
@@ -28,11 +33,12 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.7",
-    "@types/node": "^22.15.3",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@types/ws": "^8.18.1",
     "@vitejs/plugin-react": "^4.5.0",
+    "fflate": "0.8.4",
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.1.7",
     "typescript": "~5.9.3",

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-glm",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 106,
+  "collection": "ai-girls",
+  "accent": "#0D0E14",
+  "assetBase": "./characters/ai-glm",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "GLM 娘",
+      "studioTitle": "GLM 娘 Studio",
+      "tagline": "AI 娘合集 · 40 件",
+      "featureHint": "黑白书卷：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "GLM 娘 黑白书卷 glm AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "GLM 娘",
+      "studioTitle": "GLM 娘 Studio",
+      "tagline": "AI 娘合集 · 40 件",
+      "featureHint": "黑白書卷：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "GLM 娘 黑白書卷 glm AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "GLM-chan",
+      "studioTitle": "GLM-chan Studio",
+      "tagline": "AI Girls · 40 Parts",
+      "featureHint": "Monochrome Scholar: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "GLM-chan Monochrome Scholar glm AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "GLM娘",
+      "studioTitle": "GLM娘 Studio",
+      "tagline": "AI娘コレクション · 40パーツ",
+      "featureHint": "モノクロの学士：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "GLM娘 モノクロの学士 glm AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "GLM 소녀",
+      "studioTitle": "GLM 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 40파츠",
+      "featureHint": "흑백 학자: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "GLM 소녀 흑백 학자 glm AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-llama",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 111,
+  "collection": "ai-girls",
+  "accent": "#7D5B5A",
+  "assetBase": "./characters/ai-llama",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Llama 娘",
+      "studioTitle": "Llama 娘 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "羊驼睡衣：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "Llama 娘 羊驼睡衣 llama AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "Llama 娘",
+      "studioTitle": "Llama 娘 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "羊駝睡衣：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "Llama 娘 羊駝睡衣 llama AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Llama-chan",
+      "studioTitle": "Llama-chan Studio",
+      "tagline": "AI Girls · 39 Parts",
+      "featureHint": "Alpaca Loungewear: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Llama-chan Alpaca Loungewear llama AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "Llama娘",
+      "studioTitle": "Llama娘 Studio",
+      "tagline": "AI娘コレクション · 39パーツ",
+      "featureHint": "アルパカ部屋着：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "Llama娘 アルパカ部屋着 llama AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "Llama 소녀",
+      "studioTitle": "Llama 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 39파츠",
+      "featureHint": "알파카 잠옷: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "Llama 소녀 알파카 잠옷 llama AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

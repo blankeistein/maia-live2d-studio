@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-grok",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 108,
+  "collection": "ai-girls",
+  "accent": "#F6CFA6",
+  "assetBase": "./characters/ai-grok",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Grok 娘",
+      "studioTitle": "Grok 娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "巨斧蝠翼：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "Grok 娘 巨斧蝠翼 grok AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "Grok 娘",
+      "studioTitle": "Grok 娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "巨斧蝠翼：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "Grok 娘 巨斧蝠翼 grok AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Grok-chan",
+      "studioTitle": "Grok-chan Studio",
+      "tagline": "AI Girls · 41 Parts",
+      "featureHint": "Bat Wings & Great Axe: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Grok-chan Bat Wings & Great Axe grok AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "Grok娘",
+      "studioTitle": "Grok娘 Studio",
+      "tagline": "AI娘コレクション · 41パーツ",
+      "featureHint": "コウモリ翼と大斧：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "Grok娘 コウモリ翼と大斧 grok AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "Grok 소녀",
+      "studioTitle": "Grok 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 41파츠",
+      "featureHint": "박쥐날개와 대도끼: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "Grok 소녀 박쥐날개와 대도끼 grok AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

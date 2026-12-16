@@ -1,0 +1,923 @@
+{
+  "schema": 2,
+  "modelName": "ai-glm-nb3-native-rgba",
+  "version": "1.0.0",
+  "headPivot": [
+    588,
+    292.01
+  ],
+  "neckPivot": [
+    588,
+    305.21
+  ],
+  "eyeLCenter": [
+    613.99,
+    229.51
+  ],
+  "eyeRCenter": [
+    560.36,
+    245.3
+  ],
+  "mouthCenter": [
+    593.39,
+    272.87
+  ],
+  "expressionAxes": {
+    "openMouth": -12,
+    "closedMouth": -14
+  },
+  "bust": false,
+  "canvasWidth": 1152,
+  "canvasHeight": 1536,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        588,
+        200.6
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/back_hair.png",
+      "bounds": {
+        "x": 326,
+        "y": 87,
+        "w": 576,
+        "h": 748
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body Inner",
+      "nameZh": "内搭身体",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        588,
+        597.9
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/ai-glm/parts/body_inner.png",
+      "bounds": {
+        "x": 445,
+        "y": 232,
+        "w": 237,
+        "h": 1218
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        588,
+        305.21
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/neck_shadow.png",
+      "bounds": {
+        "x": 566,
+        "y": 236,
+        "w": 89,
+        "h": 66
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Skirt",
+      "nameZh": "裙摆",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        578.5,
+        544
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 226,
+        "y": 541,
+        "w": 705,
+        "h": 761
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "fox_tail",
+      "name": "Fox Tail",
+      "nameZh": "狐尾",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        692,
+        689
+      ],
+      "meshCols": 16,
+      "meshRows": 18,
+      "src": "./characters/ai-glm/parts/fox_tail.png",
+      "bounds": {
+        "x": 659,
+        "y": 636,
+        "w": 297,
+        "h": 564
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Top",
+      "nameZh": "上衣",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        560.5,
+        354.15
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/ai-glm/parts/jacket_torso.png",
+      "bounds": {
+        "x": 401,
+        "y": 285,
+        "w": 318,
+        "h": 446
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "apron_recovered",
+      "name": "Front Garment",
+      "nameZh": "前片衣饰",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        594,
+        791.5
+      ],
+      "meshCols": 12,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/apron_recovered.png",
+      "bounds": {
+        "x": 557,
+        "y": 668,
+        "w": 73,
+        "h": 246
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "collar_front",
+      "name": "Front Accessory",
+      "nameZh": "胸前饰品",
+      "group": "accessory",
+      "zIndex": 7,
+      "pivot": [
+        587.5,
+        416.5
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/ai-glm/parts/collar_front.png",
+      "bounds": {
+        "x": 513,
+        "y": 300,
+        "w": 150,
+        "h": 233
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm",
+      "nameZh": "右臂",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        571.48,
+        302.64
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/arm_R.png",
+      "bounds": {
+        "x": 419,
+        "y": 285,
+        "w": 175,
+        "h": 249
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm",
+      "nameZh": "左臂",
+      "group": "body",
+      "zIndex": 9,
+      "pivot": [
+        674,
+        366
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/arm_L.png",
+      "bounds": {
+        "x": 443,
+        "y": 339,
+        "w": 300,
+        "h": 284
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底图",
+      "group": "head",
+      "zIndex": 10,
+      "pivot": [
+        588,
+        292.01
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/face_base.png",
+      "bounds": {
+        "x": 530,
+        "y": 161,
+        "w": 115,
+        "h": 138
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        581,
+        256
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/nose.png",
+      "bounds": {
+        "x": 575,
+        "y": 249,
+        "w": 13,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera",
+      "nameZh": "右眼白",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 547,
+        "y": 237,
+        "w": 27,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-glm/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 552,
+        "y": 234,
+        "w": 21,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Highlight",
+      "nameZh": "右高光",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 555,
+        "y": 238,
+        "w": 18,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Eye",
+      "nameZh": "右星星眼",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 556,
+        "y": 234,
+        "w": 18,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 546,
+        "y": 246,
+        "w": 27,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 538,
+        "y": 232,
+        "w": 35,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Crease",
+      "nameZh": "右双眼皮",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 545,
+        "y": 231,
+        "w": 26,
+        "h": 9
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右闭眼",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        560.36,
+        245.3
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 542,
+        "y": 237,
+        "w": 33,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera",
+      "nameZh": "左眼白",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 597,
+        "y": 219,
+        "w": 33,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-glm/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 604,
+        "y": 218,
+        "w": 24,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Highlight",
+      "nameZh": "左高光",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 604,
+        "y": 221,
+        "w": 22,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Eye",
+      "nameZh": "左星星眼",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 606,
+        "y": 217,
+        "w": 20,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 605,
+        "y": 223,
+        "w": 27,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 593,
+        "y": 212,
+        "w": 47,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Crease",
+      "nameZh": "左双眼皮",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 594,
+        "y": 214,
+        "w": 25,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左闭眼",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        613.99,
+        229.51
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 595,
+        "y": 223,
+        "w": 40,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        593.39,
+        272.87
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/ai-glm/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 582,
+        "y": 266,
+        "w": 22,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        593.39,
+        272.87
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 582,
+        "y": 267,
+        "w": 22,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Teeth",
+      "nameZh": "牙齿",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        593.39,
+        272.87
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 583,
+        "y": 267,
+        "w": 20,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lips",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        593.39,
+        272.87
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/ai-glm/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 582,
+        "y": 266,
+        "w": 22,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout",
+      "nameZh": "嘟嘴",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        593.39,
+        272.87
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-glm/parts/mouth_pout.png",
+      "bounds": {
+        "x": 587,
+        "y": 267,
+        "w": 10,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "闭嘴微笑",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        593.39,
+        272.87
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-glm/parts/mouth_closed.png",
+      "bounds": {
+        "x": 582,
+        "y": 267,
+        "w": 21,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Brow",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        548,
+        222
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/brow_R.png",
+      "bounds": {
+        "x": 533,
+        "y": 215,
+        "w": 28,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Brow",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        604,
+        206.5
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/ai-glm/parts/brow_L.png",
+      "bounds": {
+        "x": 582,
+        "y": 200,
+        "w": 46,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "右侧发",
+      "group": "hair",
+      "zIndex": 36,
+      "pivot": [
+        502.5,
+        162
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/hair_side_R.png",
+      "bounds": {
+        "x": 443,
+        "y": 160,
+        "w": 121,
+        "h": 339
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "左侧发",
+      "group": "hair",
+      "zIndex": 37,
+      "pivot": [
+        617.5,
+        157
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-glm/parts/hair_side_L.png",
+      "bounds": {
+        "x": 578,
+        "y": 154,
+        "w": 79,
+        "h": 369
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs",
+      "nameZh": "刘海",
+      "group": "hair",
+      "zIndex": 38,
+      "pivot": [
+        572,
+        154
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/ai-glm/parts/hair_bangs.png",
+      "bounds": {
+        "x": 488,
+        "y": 116,
+        "w": 167,
+        "h": 184
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "headdress_main",
+      "name": "Headwear",
+      "nameZh": "头饰",
+      "group": "accessory",
+      "zIndex": 39,
+      "pivot": [
+        599.5,
+        202.5
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/ai-glm/parts/headdress_main.png",
+      "bounds": {
+        "x": 401,
+        "y": 84,
+        "w": 398,
+        "h": 237
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

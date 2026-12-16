@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-llama-cozy",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 112,
+  "collection": "ai-girls",
+  "accent": "#85645E",
+  "assetBase": "./characters/ai-llama-cozy",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Llama 娘 · 插兜",
+      "studioTitle": "Llama 娘 · 插兜 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "插兜站姿：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "Llama 娘 · 插兜 插兜站姿 llama AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "Llama 娘 · 插兜",
+      "studioTitle": "Llama 娘 · 插兜 Studio",
+      "tagline": "AI 娘合集 · 39 件",
+      "featureHint": "插兜站姿：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "Llama 娘 · 插兜 插兜站姿 llama AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Llama-chan · Hands in Pockets",
+      "studioTitle": "Llama-chan · Hands in Pockets Studio",
+      "tagline": "AI Girls · 39 Parts",
+      "featureHint": "Hands-in-Pockets Pose: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Llama-chan · Hands in Pockets Hands-in-Pockets Pose llama AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "Llama娘・ポケット",
+      "studioTitle": "Llama娘・ポケット Studio",
+      "tagline": "AI娘コレクション · 39パーツ",
+      "featureHint": "ポケットに手：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "Llama娘・ポケット ポケットに手 llama AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "Llama 소녀 · 주머니",
+      "studioTitle": "Llama 소녀 · 주머니 Studio",
+      "tagline": "AI 소녀 컬렉션 · 39파츠",
+      "featureHint": "주머니에 손: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "Llama 소녀 · 주머니 주머니에 손 llama AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

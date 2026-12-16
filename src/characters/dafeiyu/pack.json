@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "id": "dafeiyu",
+  "creator": { "name": "2217173240", "url": "https://github.com/2217173240" },
   "order": 1,
   "accent": "#0EA5E9",
   "assetBase": "./characters/dafeiyu",

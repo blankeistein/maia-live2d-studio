@@ -563,7 +563,7 @@ const parts = [
 }));
 
 const manifest = {
-  modelName: '语核酱 LangCore · Commercial NB3 Live2D v3',
+  modelName: '语核酱 LangCore · NB3 Live2D v3',
   version: '3.0.0-commercial-nb3-full',
   canvasWidth: W,
   canvasHeight: H,

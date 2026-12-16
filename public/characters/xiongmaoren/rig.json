@@ -1,0 +1,628 @@
+{
+  "schema": 2,
+  "modelName": "熊猫人 Pandaman · sheet-sliced 27-part rig",
+  "version": "2.0.0-sheet-sliced",
+  "headPivot": [
+    432,
+    202
+  ],
+  "neckPivot": [
+    432,
+    222
+  ],
+  "eyeLCenter": [
+    452,
+    146
+  ],
+  "eyeRCenter": [
+    412,
+    146
+  ],
+  "mouthCenter": [
+    435,
+    189
+  ],
+  "bust": false,
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发（三段摆锤）",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432,
+        150
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/xiongmaoren/parts/back_hair.png",
+      "bounds": {
+        "x": 348,
+        "y": 61,
+        "w": 168,
+        "h": 145
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body & Extended Neck",
+      "nameZh": "躯干、延伸颈与手",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        432,
+        300
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/xiongmaoren/parts/body_inner.png",
+      "bounds": {
+        "x": 279,
+        "y": 193,
+        "w": 308,
+        "h": 352
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_tee",
+      "name": "Panda Print Tee",
+      "nameZh": "熊猫印花白T",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        432,
+        330
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/xiongmaoren/parts/body_tee.png",
+      "bounds": {
+        "x": 344,
+        "y": 192,
+        "w": 176,
+        "h": 353
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Oversized Hooded Jacket",
+      "nameZh": "黑色连帽机能外套",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        432,
+        330
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/xiongmaoren/parts/jacket_torso.png",
+      "bounds": {
+        "x": 244,
+        "y": 192,
+        "w": 382,
+        "h": 353
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_R",
+      "name": "Right Webbing Strap",
+      "nameZh": "右机能织带（飘带）",
+      "group": "accessory",
+      "zIndex": 4,
+      "pivot": [
+        330,
+        520
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/xiongmaoren/parts/strap_R.png",
+      "bounds": {
+        "x": 242,
+        "y": 536,
+        "w": 194,
+        "h": 502
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_L",
+      "name": "Left Webbing Strap",
+      "nameZh": "左机能织带（飘带）",
+      "group": "accessory",
+      "zIndex": 5,
+      "pivot": [
+        534,
+        520
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/xiongmaoren/parts/strap_L.png",
+      "bounds": {
+        "x": 428,
+        "y": 536,
+        "w": 205,
+        "h": 502
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "skirt_cargo_pants",
+      "name": "Wide-Leg Cargo Pants",
+      "nameZh": "工装宽腿裤（布料物理）",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432,
+        620
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/xiongmaoren/parts/skirt_cargo_pants.png",
+      "bounds": {
+        "x": 242,
+        "y": 536,
+        "w": 391,
+        "h": 502
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "shoe_R",
+      "name": "Right Chunky Sneaker",
+      "nameZh": "右厚底熊猫鞋",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        330,
+        1050
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/shoe_R.png",
+      "bounds": {
+        "x": 224,
+        "y": 1030,
+        "w": 212,
+        "h": 115
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "shoe_L",
+      "name": "Left Chunky Sneaker",
+      "nameZh": "左厚底熊猫鞋",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        530,
+        1050
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/shoe_L.png",
+      "bounds": {
+        "x": 428,
+        "y": 1030,
+        "w": 205,
+        "h": 120
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base (Panda Marking)",
+      "nameZh": "脸模与熊猫眼妆",
+      "group": "head",
+      "zIndex": 9,
+      "pivot": [
+        432,
+        235
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/xiongmaoren/parts/face_base.png",
+      "bounds": {
+        "x": 350,
+        "y": 123,
+        "w": 154,
+        "h": 88
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera (Stencil)",
+      "nameZh": "右眼白（蒙版）",
+      "group": "face",
+      "zIndex": 10,
+      "pivot": [
+        406,
+        165
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 398,
+        "y": 136,
+        "w": 28,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera (Stencil)",
+      "nameZh": "左眼白（蒙版）",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        459,
+        165
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 436,
+        "y": 136,
+        "w": 33,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        406,
+        165
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiongmaoren/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 395,
+        "y": 136,
+        "w": 31,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        459,
+        165
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiongmaoren/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 436,
+        "y": 135,
+        "w": 36,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Lid",
+      "nameZh": "右闭眼（沉入斑纹）",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        406,
+        165
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 395,
+        "y": 136,
+        "w": 31,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Lid",
+      "nameZh": "左闭眼（沉入斑纹）",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        459,
+        165
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 436,
+        "y": 136,
+        "w": 36,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity (Stencil)",
+      "nameZh": "口腔底色（蒙版）",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        432,
+        210
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiongmaoren/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 430,
+        "y": 173,
+        "w": 16,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        432,
+        208
+      ],
+      "meshCols": 4,
+      "meshRows": 2,
+      "src": "./characters/xiongmaoren/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 431,
+        "y": 173,
+        "w": 14,
+        "h": 8
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        432,
+        213
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 432,
+        "y": 176,
+        "w": 13,
+        "h": 9
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "张口唇线（A/I/E）",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        432,
+        210
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/xiongmaoren/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 430,
+        "y": 173,
+        "w": 17,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "闭嘴线",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        432,
+        210
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/xiongmaoren/parts/mouth_closed.png",
+      "bounds": {
+        "x": 414,
+        "y": 183,
+        "w": 43,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cat_ear_R",
+      "name": "Right Panda Ear Bun",
+      "nameZh": "右熊猫耳发团",
+      "group": "accessory",
+      "zIndex": 21,
+      "pivot": [
+        350,
+        128
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiongmaoren/parts/cat_ear_R.png",
+      "bounds": {
+        "x": 358,
+        "y": 66,
+        "w": 47,
+        "h": 46
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cat_ear_L",
+      "name": "Left Panda Ear Bun",
+      "nameZh": "左熊猫耳发团",
+      "group": "accessory",
+      "zIndex": 22,
+      "pivot": [
+        514,
+        128
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiongmaoren/parts/cat_ear_L.png",
+      "bounds": {
+        "x": 456,
+        "y": 66,
+        "w": 48,
+        "h": 46
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair Lock",
+      "nameZh": "右侧鬓发（三段摆）",
+      "group": "hair",
+      "zIndex": 23,
+      "pivot": [
+        350,
+        200
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/xiongmaoren/parts/hair_side_R.png",
+      "bounds": {
+        "x": 348,
+        "y": 104,
+        "w": 49,
+        "h": 104
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair Lock",
+      "nameZh": "左侧鬓发（三段摆）",
+      "group": "hair",
+      "zIndex": 24,
+      "pivot": [
+        514,
+        200
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/xiongmaoren/parts/hair_side_L.png",
+      "bounds": {
+        "x": 466,
+        "y": 104,
+        "w": 50,
+        "h": 104
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs, Crown & White Streak",
+      "nameZh": "前刘海、发冠与白挑染",
+      "group": "hair",
+      "zIndex": 25,
+      "pivot": [
+        432,
+        200
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/xiongmaoren/parts/hair_bangs.png",
+      "bounds": {
+        "x": 348,
+        "y": 61,
+        "w": 166,
+        "h": 79
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "prop_hand_nunchaku",
+      "name": "Nunchaku",
+      "nameZh": "双节棍",
+      "group": "accessory",
+      "zIndex": 26,
+      "pivot": [
+        120,
+        720
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/xiongmaoren/parts/prop_hand_nunchaku.png",
+      "bounds": {
+        "x": 58,
+        "y": 558,
+        "w": 537,
+        "h": 334
+      },
+      "visible": false,
+      "opacity": 1
+    }
+  ]
+}

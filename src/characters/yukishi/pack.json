@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "yukishi",
+  "creator": { "name": "ゆう", "url": "https://github.com/phanhanhngoc220-lab" },
+  "order": 10,
+  "accent": "#60A5FA",
+  "assetBase": "./characters/yukishi",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 7.5
+    }
+  },
+  "props": [
+    {
+      "id": "prop_sleeping_cat",
+      "icon": "🐱",
+      "attach": "shoulder_L",
+      "label": {
+        "zh-CN": "趴肩小白猫",
+        "zh-TW": "趴肩小白貓",
+        "en": "Sleeping White Cat",
+        "ja": "肩のり白猫",
+        "ko": "어깨 위 흰 고양이"
+      },
+      "keywords": "小白猫 趴睡猫 猫咪 肩膀 挂件 sleeping white cat kitten shoulder prop"
+    }
+  ],
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "雪汐",
+      "studioTitle": "雪汐 Studio",
+      "tagline": "雪夜蓝发少女 · 41 件精模（含趴肩小白猫）",
+      "featureHint": "天然呆冷脸萌与丰富内心戏 · 侧编发蓝蝴蝶结与趴肩小白猫联动",
+      "keywords": "雪汐 换雪汐 yukishi 天然呆 冷脸萌 蓝发 雪夜 小白猫 针织开衫 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "雪汐",
+      "studioTitle": "雪汐 Studio",
+      "tagline": "雪夜藍髮少女 · 41 件精模（含趴肩小白貓）",
+      "featureHint": "天然呆冷臉萌與豐富內心戲 · 側編髮藍蝴蝶結與趴肩小白貓聯動",
+      "keywords": "雪汐 換雪汐 yukishi 天然呆 冷臉萌 藍髮 雪夜 小白貓 針織開衫 換角色 switch character"
+    },
+    "en": {
+      "name": "Yukishi",
+      "studioTitle": "Yukishi Studio",
+      "tagline": "Snow-Night Blue-Haired Girl · 41 Parts (Sleeping Cat Prop)",
+      "featureHint": "Kuudere-moe & rich inner monologue · side braid bow & shoulder white kitten",
+      "keywords": "yukishi snow night blue hair kuudere airheaded white cat kitten knit cardigan switch character"
+    },
+    "ja": {
+      "name": "雪汐",
+      "studioTitle": "雪汐 Studio",
+      "tagline": "雪夜の蒼髪少女 · 41パーツ（肩のり白猫付き）",
+      "featureHint": "天然クーデレ＆豊かな心の声 · サイド編み込みリボンと白猫連動",
+      "keywords": "雪汐 ユキシ yukishi 天然 クーデレ 蒼髪 白猫 ニット キャラ切替"
+    },
+    "ko": {
+      "name": "유키시",
+      "studioTitle": "유키시 Studio",
+      "tagline": "눈밤의 푸른 머리 소녀 · 41파츠 (어깨 위 흰 고양이)",
+      "featureHint": "천연 쿨데레 & 풍부한 속마음 · 땋은 머리 리본과 흰 고양이 소품 연동",
+      "keywords": "유키시 yukishi 쿨데레 천연 푸른 머리 흰 고양이 니트 캐릭터 전환"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "idunn",
+  "creator": { "name": "3106852682-stack", "url": "https://github.com/3106852682-stack" },
+  "order": 2,
+  "accent": "#5E9E6E",
+  "assetBase": "./characters/idunn",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 7
+    },
+    "eyeGaze": {
+      "irisX": 2.8,
+      "irisUpY": 1.6,
+      "irisDownY": 1.8,
+      "pupilX": 3.2,
+      "pupilUpY": 1.8,
+      "pupilDownY": 2.0,
+      "highlightMainX": 3.4,
+      "highlightMainY": 2.0,
+      "highlightSubX": 2.2,
+      "highlightSubY": 1.4
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "伊登",
+      "studioTitle": "伊登 Studio",
+      "tagline": "森系花翼精灵 · 48 件无缝精模（原画眼部升级）",
+      "featureHint": "虹膜/瞳孔独立视差、淡金羽翼、双长麻花辫与花瓣裙摆物理联动",
+      "keywords": "伊登 换伊登 idunn 精灵 羽翼 翅膀 绿发 玫瑰 麻花辫 fairy elf wings 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "伊登",
+      "studioTitle": "伊登 Studio",
+      "tagline": "森系花翼精靈 · 48 件無縫精模（原畫眼部升級）",
+      "featureHint": "虹膜/瞳孔獨立視差、淡金羽翼、雙長麻花辮與花瓣裙擺物理聯動",
+      "keywords": "伊登 換伊登 idunn 精靈 羽翼 翅膀 綠髮 玫瑰 麻花辮 fairy elf wings 換角色 switch character"
+    },
+    "en": {
+      "name": "Idunn",
+      "studioTitle": "Idunn Studio",
+      "tagline": "Forest Winged Fairy · 48 Seamless Parts (Refined Original Eyes)",
+      "featureHint": "Separated iris/pupil parallax, golden fairy wings, twin rose braids & petal skirt physics",
+      "keywords": "idunn fairy elf green hair wings braids roses clover petals switch character"
+    },
+    "ja": {
+      "name": "イドゥン",
+      "studioTitle": "イドゥン Studio",
+      "tagline": "森の翼精霊 · 48パーツ シームレス精細モデル（原画準拠アイ改修）",
+      "featureHint": "虹彩・瞳孔の独立パララックス、金の羽根・三つ編み・花びらスカートの物理連動",
+      "keywords": "イドゥン idunn 精霊 妖精 翼 緑髪 バラ 三つ編み キャラ切替"
+    },
+    "ko": {
+      "name": "이둔",
+      "studioTitle": "이둔 Studio",
+      "tagline": "숲의 날개 요정 · 48파츠 심리스 정밀 모델 (원화 눈 리파인)",
+      "featureHint": "홍채·동공 독립 시차, 금빛 날개·장미 양갈래 땋은 머리·꽃잎 치마 물리 연동",
+      "keywords": "이둔 idunn 요정 정령 날개 초록머리 장미 땋은머리 캐릭터 전환"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "ai-claude",
+    "file": "ai-claude.jpg",
+    "sha256": "6fb3d6568ccd23cea1437226947276ab052bcdd47d6b7d55d8b5ca148c779782",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 2,
+    "license": "../../public/characters/ai-claude/LICENSE.md"
+  },
+  {
+    "id": "ai-claude-work",
+    "file": "ai-claude-work.jpg",
+    "sha256": "9d0559b69db7353a89ba415355a56fab12c07ad3d8a8c3ae928697c391109e71",
+    "source": "https://www.pixiv.net/artworks/150718881",
+    "page": 4,
+    "license": "../../public/characters/ai-claude-work/LICENSE.md"
+  },
+  {
+    "id": "ai-deepseek",
+    "file": "ai-deepseek.jpg",
+    "sha256": "73264faff3511347b1b9668d5d937cbb3f2402f8bb03cc158fc8a81bfc2d077c",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 0,
+    "license": "../../public/characters/ai-deepseek/LICENSE.md"
+  },
+  {
+    "id": "ai-deepseek-memo",
+    "file": "ai-deepseek-memo.jpg",
+    "sha256": "4cee881c03347ce2b77218a2f984ab4938c1c53cbcfd47f3aa7b939fda905c4d",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 1,
+    "license": "../../public/characters/ai-deepseek-memo/LICENSE.md"
+  },
+  {
+    "id": "ai-deepseek-mini",
+    "file": "ai-deepseek-mini.jpg",
+    "sha256": "f6bc408a318e710c7555c7c46ca63659d93a56b604eea2794ed45f9e6ec2ac88",
+    "source": "https://www.bilibili.com/opus/1236803362705375305",
+    "page": 7,
+    "license": "../../public/characters/ai-deepseek-mini/LICENSE.md"
+  },
+  {
+    "id": "ai-gemini",
+    "file": "ai-gemini.jpg",
+    "sha256": "1353cf80c62b1841f0b59671a693aef945a297c586c9ad32f1a36efc5e3e15ab",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 4,
+    "license": "../../public/characters/ai-gemini/LICENSE.md"
+  },
+  {
+    "id": "ai-glm",
+    "file": "ai-glm.jpg",
+    "sha256": "b15ddcb0cc9308087182da75e65e77b3ed14b8d20278b36f76e4712d2df965b8",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 6,
+    "license": "../../public/characters/ai-glm/LICENSE.md"
+  },
+  {
+    "id": "ai-gpt",
+    "file": "ai-gpt.jpg",
+    "sha256": "c47948cd25efcf7ad4a5179288c8452445d57d6dfc379fb27ab6e809a6970157",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 3,
+    "license": "../../public/characters/ai-gpt/LICENSE.md"
+  },
+  {
+    "id": "ai-grok",
+    "file": "ai-grok.jpg",
+    "sha256": "a5a4b4c95f905034b64bf80237f1b859ade0e6e31cadf4db40f9642124e171bb",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 7,
+    "license": "../../public/characters/ai-grok/LICENSE.md"
+  },
+  {
+    "id": "ai-hunyuan",
+    "file": "ai-hunyuan.jpg",
+    "sha256": "795b61234e6b7f6d315aaf784e1cbd97c9d4eb2d572d1dba46d23601f2485679",
+    "source": "https://www.pixiv.net/artworks/150718881",
+    "page": 3,
+    "license": "../../public/characters/ai-hunyuan/LICENSE.md"
+  },
+  {
+    "id": "ai-kimi",
+    "file": "ai-kimi.jpg",
+    "sha256": "14eb96127c1c7233d3b649f946decdfd8eebb169da2b357b928dd301624186a7",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 5,
+    "license": "../../public/characters/ai-kimi/LICENSE.md"
+  },
+  {
+    "id": "ai-llama",
+    "file": "ai-llama.jpg",
+    "sha256": "efe928d775e432353cd9067a54f4fe4cf5a5bf7a9dd3611b27fb9f2b3867a120",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 13,
+    "license": "../../public/characters/ai-llama/LICENSE.md"
+  },
+  {
+    "id": "ai-llama-cozy",
+    "file": "ai-llama-cozy.jpg",
+    "sha256": "f144102cedd84852de6fbf5153d646ffb3fa3b5b1982575315b5f2d035eff575",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 14,
+    "license": "../../public/characters/ai-llama-cozy/LICENSE.md"
+  },
+  {
+    "id": "ai-mimo",
+    "file": "ai-mimo.png",
+    "sha256": "93e675bcee1937c06c6b621e84e16dd276420d60b651b3e9cc0928372c6f0cf1",
+    "source": "https://www.bilibili.com/opus/1242097128919007239",
+    "page": null,
+    "license": "../../public/characters/ai-mimo/LICENSE.md"
+  },
+  {
+    "id": "ai-minimax",
+    "file": "ai-minimax.jpg",
+    "sha256": "04febfc86453a5668d20cf2f2bc8ec5e80c5baeb4260df52f705a7926f9001a5",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 15,
+    "license": "../../public/characters/ai-minimax/LICENSE.md"
+  },
+  {
+    "id": "ai-mistral",
+    "file": "ai-mistral.jpg",
+    "sha256": "133844aca2cd82401125a2783207a902b6449f7c759b25905f3b0239cb775d80",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 9,
+    "license": "../../public/characters/ai-mistral/LICENSE.md"
+  },
+  {
+    "id": "ai-seed",
+    "file": "ai-seed.jpg",
+    "sha256": "a923dd580c161ecb0f869b8c0457deaece480a74d0f0f00e4abadf55521d99ce",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "page": 10,
+    "license": "../../public/characters/ai-seed/LICENSE.md"
+  }
+]

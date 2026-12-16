@@ -41,6 +41,12 @@ jobs:
         env:
           VITE_SHOW_DAFEIYU: ${{ github.event.inputs.show_dafeiyu == 'true' && 'true' || vars.VITE_SHOW_DAFEIYU }}
 
+      - name: Install WebP tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp
+
+      - name: Optimize dist textures (lossless WebP)
+        run: node scripts/deploy/optimize-dist.mjs dist
+
       - name: Deploy Workers Static Assets
         uses: cloudflare/wrangler-action@v4
         with:

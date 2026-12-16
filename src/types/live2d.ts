@@ -1,4 +1,4 @@
-import type { CharacterId } from '../characters/types';
+import type { CharacterId, PropAttachAnchor } from '../characters/types';
 
 export type ParamId =
   | 'ParamAngleX'
@@ -10,6 +10,8 @@ export type ParamId =
   | 'ParamEyeRSmile'
   | 'ParamEyeBallX'
   | 'ParamEyeBallY'
+  | 'ParamEyeBallDiffX'
+  | 'ParamEyeBallDiffY'
   | 'ParamEyeStarry'
   | 'ParamBrowLY'
   | 'ParamBrowRY'
@@ -22,16 +24,25 @@ export type ParamId =
   | 'ParamMouthFunnel'
   | 'ParamMouthPucker'
   | 'ParamMouthX'
+  | 'ParamMouthTongueOut'
+  | 'ParamMouthPress'
+  | 'ParamMouthShrug'
+  | 'ParamMouthUpperUp'
+  | 'ParamMouthLowerDown'
+  | 'ParamNoseSneer'
   | 'ParamCheekPuff'
   | 'ParamCheek'
   | 'ParamBodyAngleX'
   | 'ParamBodyAngleY'
   | 'ParamBodyAngleZ'
+  | 'ParamBodyPosX'
+  | 'ParamBodyPosY'
+  | 'ParamBodyPosZ'
   | 'ParamArmL'
   | 'ParamArmR'
   | 'ParamBreath'
   | 'ParamCatEarGlow'
-  // Live2D Physics3 Multi-Stage Pendulum Outputs
+  // Coupled Multi-Stage Pendulum Outputs
   | 'ParamHairFront'
   | 'ParamHairSide1'
   | 'ParamHairSide2'
@@ -78,7 +89,21 @@ export type {
   CharacterRenderConfig,
   ParsedRigManifest as RigManifest,
   RigCapabilities,
+  RigHead9AxisConfig,
 } from '../characters/types';
+
+export type {
+  AngleOpacityAxisRule,
+  Head9AxisGridPose,
+  Head9AxisGridSet,
+  Head9AxisGroupDeform,
+  Head9AxisGroupId,
+  Head9AxisPoseKey,
+  PartAngleOpacity,
+  PartZShiftByAngleX,
+} from '../engine/head9Axis';
+
+import type { PartAngleOpacity, PartZShiftByAngleX } from '../engine/head9Axis';
 
 export interface Live2DPartMeta {
   id: string;
@@ -94,6 +119,27 @@ export interface Live2DPartMeta {
   visible: boolean;
   opacity: number;
   clipBy?: string;
+  /** Keeps this part's `at` point (canvas px) locked onto the live position of the same point on `part`. */
+  grip?: PartGrip;
+  /** Optional smooth opacity ramp driven by ParamAngleX / ParamAngleY (active when 9-axis head is active). */
+  angleOpacity?: PartAngleOpacity;
+  /** Optional yaw-driven zIndex offset so far-side ears/hair tuck behind the face on large turns. */
+  zShiftByAngleX?: PartZShiftByAngleX;
+  /** Optional per-part secondary physics amplitude multiplier in [0, 2] (defaults to 1 when omitted). */
+  physicsScale?: number;
+  /** Optional declarative attachment anchor overriding legacy prop ID heuristics. */
+  attach?: PropAttachAnchor;
+  /** Set false on covered-eye lashes/brows so they do not draw over bangs in the anime through-bangs pass. */
+  overBangs?: boolean;
+  /** Marks a paired emissive overlay part that crossfades in with ParamCatEarGlow (0 = off, >0 = lit). */
+  glowOverlay?: boolean;
+  /** Optional phase offset in radians for breathing shimmer on a glowOverlay part (defaults to 0). */
+  glowPhase?: number;
+}
+
+export interface PartGrip {
+  part: string;
+  at: [number, number];
 }
 
 export interface ExpressionPreset {
@@ -103,6 +149,8 @@ export interface ExpressionPreset {
   accent: string;
   description: string;
   params: Partial<ParamValues>;
+  partVisibility?: Record<string, boolean>;
+  keywords?: string;
 }
 
 export interface VowelPreset {
@@ -156,6 +204,8 @@ export interface SharedStudioControl {
   characterId?: CharacterId;
   expressionId?: string;
   partVisibility?: Record<string, boolean>;
+  basePartVisibility?: Record<string, boolean>;
+  exprPartOverrides?: Record<string, boolean>;
   calibrateSeq?: number;
   trackingConfig?: Partial<FaceTrackingConfig>;
 }
@@ -172,6 +222,66 @@ export interface FaceTrackingConfig {
   audioLipSync: boolean;
 }
 
+export const DEFAULT_FACE_TRACKING_CONFIG: Readonly<FaceTrackingConfig> = Object.freeze({
+  mode: 'cursor',
+  mirror: true,
+  privacyMode: true,
+  smoothing: 0.35,
+  headSensitivity: 1.15,
+  eyeSensitivity: 1.15,
+  mouthSensitivity: 1.15,
+  showLandmarks: true,
+  audioLipSync: false,
+});
+
+const VALID_TRACKING_MODES: ReadonlySet<string> = new Set<TrackingMode>([
+  'cursor',
+  'demo',
+  'webcam',
+  'manual',
+  'gyro',
+]);
+
+function isTrackingMode(value: unknown): value is TrackingMode {
+  return typeof value === 'string' && VALID_TRACKING_MODES.has(value);
+}
+
+/**
+ * Merges a partial tracking config update while ignoring `undefined`, `null`,
+ * or wrong-typed fields (keeping `privacyMode` safely defaulted across bridge syncs).
+ */
+export function mergeTrackingConfig(
+  base: FaceTrackingConfig,
+  patch?: Partial<FaceTrackingConfig> | null
+): FaceTrackingConfig {
+  if (!patch || typeof patch !== 'object') return { ...base };
+  const next: FaceTrackingConfig = { ...base };
+  if (isTrackingMode(patch.mode)) next.mode = patch.mode;
+  if (typeof patch.mirror === 'boolean') next.mirror = patch.mirror;
+  if (typeof patch.privacyMode === 'boolean') next.privacyMode = patch.privacyMode;
+  if (typeof patch.smoothing === 'number' && Number.isFinite(patch.smoothing)) {
+    next.smoothing = patch.smoothing;
+  }
+  if (typeof patch.headSensitivity === 'number' && Number.isFinite(patch.headSensitivity)) {
+    next.headSensitivity = patch.headSensitivity;
+  }
+  if (typeof patch.eyeSensitivity === 'number' && Number.isFinite(patch.eyeSensitivity)) {
+    next.eyeSensitivity = patch.eyeSensitivity;
+  }
+  if (typeof patch.mouthSensitivity === 'number' && Number.isFinite(patch.mouthSensitivity)) {
+    next.mouthSensitivity = patch.mouthSensitivity;
+  }
+  if (typeof patch.showLandmarks === 'boolean') next.showLandmarks = patch.showLandmarks;
+  if (typeof patch.audioLipSync === 'boolean') next.audioLipSync = patch.audioLipSync;
+  return next;
+}
+
+export function createDefaultTrackingConfig(
+  overrides?: Partial<FaceTrackingConfig> | null
+): FaceTrackingConfig {
+  return mergeTrackingConfig(DEFAULT_FACE_TRACKING_CONFIG, overrides);
+}
+
 export interface TrackingTelemetry {
   active: boolean;
   fps: number;
@@ -186,12 +296,45 @@ export interface TrackingTelemetry {
   error?: string;
 }
 
+export type HoloCardBgPreset =
+  | 'crystal_clear'
+  | 'prism_cosmos'
+  | 'sakura_shrine'
+  | 'cyber_holo'
+  | 'custom';
+export type HoloCardFrameStyle = 'ssr' | 'cyber' | 'minimal' | 'none';
+export type HoloCardSubjectMode = 'live2d' | 'imported';
+export type HoloCardDisplayMode = 'flat' | 'slab';
+
+export interface HoloCardSettings {
+  /** Card physical presentation: classic ultra-thin 2.5D holo card vs 6-sided 3D crystal slab. */
+  displayMode: HoloCardDisplayMode;
+  /** Signed parallax depth (-3 recessed inside card frame .. +3 pop-out outside card frame). */
+  depth: number;
+  /** Physical 3D acrylic slab / shadowbox thickness in mm (8..48 in slab mode). */
+  thickness: number;
+  /** Structural contour glow intensity (0 = off .. 3 = intense HDR bloom). */
+  contourGlow: number;
+  /** Holographic rainbow foil & sparkle intensity (0 .. 1.5). */
+  foilPower: number;
+  bgPreset: HoloCardBgPreset;
+  frameStyle: HoloCardFrameStyle;
+  subjectMode: HoloCardSubjectMode;
+  /** When true (default), freezes the character pose cleanly inside the card/acrylic brick. */
+  freezeSubject: boolean;
+  immersive: boolean;
+}
+
 export interface RenderOptions {
   showMeshWireframe: boolean;
   showPivots: boolean;
   showBounds: boolean;
-  backgroundStyle: 'studio' | 'transparent' | 'dark' | 'chroma' | 'image';
+  /** Enables opt-in 9-axis head deformation when supported by the loaded rig (defaults to true; falls back to 3-axis on legacy rigs). */
+  head9AxisEnabled?: boolean;
+  backgroundStyle: 'studio' | 'transparent' | 'dark' | 'chroma' | 'image' | 'md3';
   backgroundImageUrl?: string | null;
+  /** Which MD3 baseline backdrop the 'md3' style shows (an id from src/stage/md3Backdrops.ts). */
+  backgroundColorId?: string | null;
   zoom: number;
   panX: number;
   panY: number;
@@ -210,6 +353,8 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
   { id: 'ParamEyeRSmile', label: 'Right Eye Smile', labelZh: '右眼微笑', group: 'eyes', min: 0, max: 1, defaultValue: 0, step: 0.01 },
   { id: 'ParamEyeBallX', label: 'Gaze X', labelZh: '视线水平', group: 'eyes', min: -1, max: 1, defaultValue: 0, step: 0.01 },
   { id: 'ParamEyeBallY', label: 'Gaze Y', labelZh: '视线垂直', group: 'eyes', min: -1, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamEyeBallDiffX', label: 'Gaze Vergence X', labelZh: '视线聚散 (X)', group: 'eyes', min: -1, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamEyeBallDiffY', label: 'Gaze Offset Y', labelZh: '视线高低差 (Y)', group: 'eyes', min: -1, max: 1, defaultValue: 0, step: 0.01 },
   { id: 'ParamEyeStarry', label: 'Starry Eyes', labelZh: '星星眼', group: 'eyes', min: 0, max: 1, defaultValue: 0, step: 0.01 },
 
   // Brows
@@ -226,6 +371,12 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
   { id: 'ParamMouthFunnel', label: 'Mouth Funnel', labelZh: '圆唇 (O)', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
   { id: 'ParamMouthPucker', label: 'Mouth Pucker', labelZh: '嘟嘴 (U)', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
   { id: 'ParamMouthX', label: 'Mouth X', labelZh: '嘴角偏移', group: 'mouth', min: -1, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamMouthTongueOut', label: 'Tongue Out', labelZh: '吐舌幅度', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamMouthPress', label: 'Mouth Press', labelZh: '抿唇压紧', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamMouthShrug', label: 'Mouth Shrug', labelZh: '耸唇撇嘴', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamMouthUpperUp', label: 'Upper Lip Up', labelZh: '上唇掀开', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamMouthLowerDown', label: 'Lower Lip Down', labelZh: '下唇下拉', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
+  { id: 'ParamNoseSneer', label: 'Nose Sneer', labelZh: '皱鼻', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
   { id: 'ParamCheekPuff', label: 'Cheek Puff', labelZh: '鼓腮', group: 'mouth', min: 0, max: 1, defaultValue: 0, step: 0.01 },
   { id: 'ParamCheek', label: 'Cheek Blush', labelZh: '脸颊红晕', group: 'mouth', min: 0, max: 1, defaultValue: 0.22, step: 0.01 },
 
@@ -233,10 +384,13 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
   { id: 'ParamBodyAngleX', label: 'Body X', labelZh: '身体左右转', group: 'body', min: -15, max: 15, defaultValue: 0, step: 0.5, unit: '°' },
   { id: 'ParamBodyAngleY', label: 'Body Y', labelZh: '身体前后仰', group: 'body', min: -10, max: 10, defaultValue: 0, step: 0.5, unit: '°' },
   { id: 'ParamBodyAngleZ', label: 'Body Z', labelZh: '身体倾斜', group: 'body', min: -12, max: 12, defaultValue: 0, step: 0.5, unit: '°' },
+  { id: 'ParamBodyPosX', label: 'Body Pos X', labelZh: '身体左右移', group: 'body', min: -1, max: 1, defaultValue: 0, step: 0.02 },
+  { id: 'ParamBodyPosY', label: 'Body Pos Y', labelZh: '身体上下移', group: 'body', min: -1, max: 1, defaultValue: 0, step: 0.02 },
+  { id: 'ParamBodyPosZ', label: 'Body Lean Z', labelZh: '身体前后探', group: 'body', min: -1, max: 1, defaultValue: 0, step: 0.02 },
   { id: 'ParamArmL', label: 'Left Arm', labelZh: '左臂摆动', group: 'body', min: -1, max: 1, defaultValue: 0, step: 0.02 },
   { id: 'ParamArmR', label: 'Right Arm', labelZh: '右臂摆动', group: 'body', min: -1, max: 1, defaultValue: 0, step: 0.02 },
   { id: 'ParamBreath', label: 'Breath', labelZh: '呼吸', group: 'body', min: 0, max: 1, defaultValue: 0.5, step: 0.01 },
-  { id: 'ParamCatEarGlow', label: 'Cat Ear LED', labelZh: '猫耳灯效', group: 'body', min: 0, max: 1.5, defaultValue: 0.9, step: 0.01 },
+  { id: 'ParamCatEarGlow', label: 'Ear / Accent Glow', labelZh: '耳饰灯效', group: 'body', min: 0, max: 1.5, defaultValue: 0.9, step: 0.01 },
 
   // Physics Outputs
   { id: 'ParamHairFront', label: 'Bangs', labelZh: '前刘海', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
@@ -245,13 +399,13 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
   { id: 'ParamHairBack1', label: 'Back Hair Mid', labelZh: '后发中段', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamHairBack2', label: 'Back Hair Tip', labelZh: '后发发尾', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamAhoge', label: 'Ahoge', labelZh: '呆毛', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
-  { id: 'ParamCatEarBounce', label: 'Cat Ear', labelZh: '猫耳弹性', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+  { id: 'ParamCatEarBounce', label: 'Ear / Fin Bounce', labelZh: '耳饰弹性', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamEyeJellyX', label: 'Eye Jelly X', labelZh: '眼部高光 X', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamEyeJellyY', label: 'Eye Jelly Y', labelZh: '眼部高光 Y', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamLashWiggle', label: 'Lash Wiggle', labelZh: '睫毛微颤', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamSkirtSway', label: 'Skirt', labelZh: '裙摆', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
-  { id: 'ParamRibbonSway', label: 'Ribbon', labelZh: '飘带与腰包', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
-  { id: 'ParamTailSway', label: 'Whale Tail', labelZh: '鲸鱼尾摆', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+  { id: 'ParamRibbonSway', label: 'Ribbon', labelZh: '飘带与挂饰', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+  { id: 'ParamTailSway', label: 'Tail Sway', labelZh: '尾摆', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamBustX', label: 'Bust Sway', labelZh: '胸部左右摇', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamBustY', label: 'Bust Bounce', labelZh: '胸部上下摇', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
 ];
@@ -265,12 +419,12 @@ export function createDefaultParams(): ParamValues {
 }
 
 export const VOWEL_PRESETS: VowelPreset[] = [
-  { id: 'REST', label: '闭', kana: '–', params: { ParamMouthOpenY: 0, ParamMouthForm: 0.25, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'A', label: 'A', kana: 'あ', params: { ParamMouthOpenY: 0.95, ParamMouthForm: 0.45, ParamMouthFunnel: 0.15, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'I', label: 'I', kana: 'い', params: { ParamMouthOpenY: 0.34, ParamMouthForm: 1.0, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'U', label: 'U', kana: 'う', params: { ParamMouthOpenY: 0.42, ParamMouthForm: -0.45, ParamMouthFunnel: 0.55, ParamMouthPucker: 0.92, ParamMouthX: 0 } },
-  { id: 'E', label: 'E', kana: 'え', params: { ParamMouthOpenY: 0.62, ParamMouthForm: 0.65, ParamMouthFunnel: 0.05, ParamMouthPucker: 0, ParamMouthX: 0 } },
-  { id: 'O', label: 'O', kana: 'お', params: { ParamMouthOpenY: 0.82, ParamMouthForm: -0.35, ParamMouthFunnel: 0.95, ParamMouthPucker: 0.48, ParamMouthX: 0 } },
+  { id: 'REST', label: '闭', kana: '–', params: { ParamMouthOpenY: 0, ParamMouthForm: 0.25, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0, ParamMouthTongueOut: 0, ParamMouthPress: 0, ParamMouthShrug: 0, ParamMouthUpperUp: 0, ParamMouthLowerDown: 0 } },
+  { id: 'A', label: 'A', kana: 'あ', params: { ParamMouthOpenY: 0.95, ParamMouthForm: 0.45, ParamMouthFunnel: 0.15, ParamMouthPucker: 0, ParamMouthX: 0, ParamMouthTongueOut: 0, ParamMouthPress: 0, ParamMouthShrug: 0, ParamMouthUpperUp: 0, ParamMouthLowerDown: 0 } },
+  { id: 'I', label: 'I', kana: 'い', params: { ParamMouthOpenY: 0.34, ParamMouthForm: 1.0, ParamMouthFunnel: 0, ParamMouthPucker: 0, ParamMouthX: 0, ParamMouthTongueOut: 0, ParamMouthPress: 0, ParamMouthShrug: 0, ParamMouthUpperUp: 0, ParamMouthLowerDown: 0 } },
+  { id: 'U', label: 'U', kana: 'う', params: { ParamMouthOpenY: 0.42, ParamMouthForm: -0.45, ParamMouthFunnel: 0.55, ParamMouthPucker: 0.92, ParamMouthX: 0, ParamMouthTongueOut: 0, ParamMouthPress: 0, ParamMouthShrug: 0, ParamMouthUpperUp: 0, ParamMouthLowerDown: 0 } },
+  { id: 'E', label: 'E', kana: 'え', params: { ParamMouthOpenY: 0.62, ParamMouthForm: 0.65, ParamMouthFunnel: 0.05, ParamMouthPucker: 0, ParamMouthX: 0, ParamMouthTongueOut: 0, ParamMouthPress: 0, ParamMouthShrug: 0, ParamMouthUpperUp: 0, ParamMouthLowerDown: 0 } },
+  { id: 'O', label: 'O', kana: 'お', params: { ParamMouthOpenY: 0.82, ParamMouthForm: -0.35, ParamMouthFunnel: 0.95, ParamMouthPucker: 0.48, ParamMouthX: 0, ParamMouthTongueOut: 0, ParamMouthPress: 0, ParamMouthShrug: 0, ParamMouthUpperUp: 0, ParamMouthLowerDown: 0 } },
 ];
 
 export const EXPRESSION_PRESETS: ExpressionPreset[] = [
@@ -297,6 +451,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0,
       ParamMouthPucker: 0,
       ParamMouthX: 0,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0,
       ParamCheek: 0.22,
       ParamCatEarGlow: 0.9,
@@ -325,6 +485,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0.1,
       ParamMouthPucker: 0,
       ParamMouthX: 0,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0,
       ParamCheek: 0.85,
       ParamCatEarGlow: 1.38,
@@ -353,6 +519,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0,
       ParamMouthPucker: 0.18,
       ParamMouthX: 0,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0,
       ParamCheek: 0.1,
       ParamCatEarGlow: 1.05,
@@ -381,6 +553,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0,
       ParamMouthPucker: 0,
       ParamMouthX: 0.45,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0,
       ParamCheek: 0.72,
       ParamCatEarGlow: 1.28,
@@ -409,6 +587,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0.55,
       ParamMouthPucker: 0.35,
       ParamMouthX: 0,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0,
       ParamCheek: 0.52,
       ParamCatEarGlow: 0.32,
@@ -437,6 +621,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0.4,
       ParamMouthPucker: 0.95,
       ParamMouthX: -0.25,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0.92,
       ParamCheek: 1.0,
       ParamCatEarGlow: 0.72,
@@ -447,7 +637,7 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
     name: 'Starry / Wow',
     nameZh: '星芒惊喜',
     accent: '#5FD3F3',
-    description: '语核四芒星亮眼 + 圆唇 O 型 + 猫耳高亮',
+    description: '星芒亮眼 + 圆唇 O 型 + 耳饰高亮',
     params: {
       ParamEyeLOpen: 1.22,
       ParamEyeROpen: 1.22,
@@ -465,6 +655,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0.92,
       ParamMouthPucker: 0.45,
       ParamMouthX: 0,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0,
       ParamCheek: 0.58,
       ParamCatEarGlow: 1.5,
@@ -493,6 +689,12 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamMouthFunnel: 0,
       ParamMouthPucker: 0,
       ParamMouthX: 0.72,
+      ParamMouthTongueOut: 0,
+      ParamMouthPress: 0,
+      ParamMouthShrug: 0,
+      ParamMouthUpperUp: 0,
+      ParamMouthLowerDown: 0,
+      ParamNoseSneer: 0,
       ParamCheekPuff: 0,
       ParamCheek: 0.32,
       ParamCatEarGlow: 1.2,

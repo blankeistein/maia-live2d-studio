@@ -1,18 +1,33 @@
 {
   "schema": 1,
   "id": "langcore",
+  "creator": { "name": "Misakago", "url": "https://github.com/Misakago" },
   "order": 0,
   "accent": "#2E7EF7",
   "assetBase": "./model",
   "rig": "rig.json",
   "avatar": {
-    "candidates": ["parts/cat_ear_L.png", "parts/face_base.png"],
-    "badgeStyle": "icon"
+    "candidates": ["avatar.png"],
+    "badgeStyle": "portrait"
   },
   "render": {
     "bangsShadow": {
       "alpha": 0.2,
       "offsetY": 11
+    },
+    "collarTop": 0.328,
+    "lashBend": true,
+    "eyeGaze": {
+      "irisX": 9.5,
+      "irisUpY": 3.8,
+      "irisDownY": 6.5,
+      "pupilX": 9.5,
+      "pupilUpY": 3.8,
+      "pupilDownY": 6.5,
+      "highlightMainX": 10.0,
+      "highlightMainY": 5.0,
+      "highlightSubX": 9.0,
+      "highlightSubY": 4.6
     }
   },
   "license": "CC-BY-NC-ND-4.0",

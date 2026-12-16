@@ -23,11 +23,14 @@ export interface PetSyncState {
   characterId: string;
   characters: PetCharacterOption[];
   trackingMode: TrackingMode;
+  cursorEyesOnly?: boolean;
   activeExpressionId: string;
   trackingConfig: FaceTrackingConfig;
   physicsConfig: PhysicsConfig;
   partStates: PetPartStateMap;
+  exprPartOverrides?: Record<string, boolean>;
   manualParams: ParamValues;
+  head9AxisEnabled?: boolean;
   /** Initial handoff flags sent on /api/pet/open; omitted on ongoing state:sync updates */
   webcamEnabled?: boolean;
   audioLipSyncEnabled?: boolean;
@@ -45,6 +48,8 @@ export interface PetRuntimeStatus {
   open: boolean;
   visible: boolean;
   clickThroughLocked: boolean;
+  captureProtected: boolean;
+  captureProtectionSupported?: boolean;
   characterId: string;
   webcamActive: boolean;
   audioActive: boolean;
@@ -55,6 +60,7 @@ export type PetCommandAction =
   | 'show'
   | 'toggle-visible'
   | 'toggle-lock'
+  | 'toggle-capture-protection'
   | 'reset-bounds'
   | 'quit';
 
@@ -79,6 +85,7 @@ export interface PetCursorTick {
   normalized: { x: number; y: number };
   local: { x: number; y: number; insideBounds: boolean };
   ctrlPressed: boolean;
+  ctrlPollingAvailable?: boolean;
 }
 
 export interface PetTraySyncPayload {
@@ -94,11 +101,19 @@ export type PetMainAction =
   | { type: 'calibrate' }
   | { type: 'toggle-audio' }
   | { type: 'lock-changed'; locked: boolean }
+  | { type: 'capture-protection-changed'; captureProtected: boolean }
   | { type: 'visibility-changed'; visible: boolean }
   | { type: 'before-quit' };
 
+export interface PetMainStateSnapshot {
+  visible: boolean;
+  clickThroughLocked: boolean;
+  captureProtected: boolean;
+  captureProtectionSupported: boolean;
+}
+
 export interface PetElectronAPI {
-  setMousePassthrough: (passthrough: boolean) => void;
+  setMousePassthrough: (passthrough: boolean, ctrlUnlockArmed?: boolean) => void;
   startDrag: () => void;
   dragMove: () => void;
   endDrag: () => void;
@@ -109,6 +124,7 @@ export interface PetElectronAPI {
   resetBounds: () => void;
   setVisible: (visible: boolean) => void;
   setClickThroughLocked: (locked: boolean) => void;
+  getMainState?: () => Promise<PetMainStateSnapshot>;
   showContextMenu: () => void;
   closePet: () => void;
   syncTrayState: (payload: PetTraySyncPayload) => void;
@@ -156,4 +172,18 @@ export function resolveCanvasPixelCoords(
     glX: px,
     glY: canvasHeight - 1 - py,
   };
+}
+
+export interface ContextMenuSuppressInput {
+  ctrlKey: boolean;
+  nowMs: number;
+  suppressUntilMs: number;
+}
+
+/**
+ * Suppresses macOS's synthetic `contextmenu` event triggered by `Control + Left-Click`
+ * so toggling click-through lock never pops up the right-click menu alongside it.
+ */
+export function shouldSuppressPetContextMenu(input: ContextMenuSuppressInput): boolean {
+  return input.ctrlKey || input.nowMs < input.suppressUntilMs;
 }

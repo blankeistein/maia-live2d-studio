@@ -62,7 +62,9 @@ function applySoftDeadzone(value: number, deadzone: number, innerSlope = 0.14): 
  * and soft gaze centering so looking down-right at a desktop pet stays natural.
  */
 export function computeEyeAndGazeParams(input: EyeGazeRawInput): EyeGazeOutput {
-  const mirrorSign = input.mirror ? -1 : 1;
+  // rawGazeX is positive when the user looks toward their anatomical right (screen right);
+  // ParamEyeBallX > 0 moves the avatar's pupils toward screen right.
+  const gazeXSign = input.mirror ? 1 : -1;
   const eyeSens = input.eyeSensitivity;
 
   const rawGazeX = ((input.lookOutR - input.lookInR) + (input.lookInL - input.lookOutL)) * 0.95;
@@ -74,7 +76,7 @@ export function computeEyeAndGazeParams(input: EyeGazeRawInput): EyeGazeOutput {
     return {
       eyeLOpen: input.mirror ? rawEyeOpenR : rawEyeOpenL,
       eyeROpen: input.mirror ? rawEyeOpenL : rawEyeOpenR,
-      gazeX: clamp(rawGazeX * eyeSens * mirrorSign, -1, 1),
+      gazeX: clamp(rawGazeX * eyeSens * gazeXSign, -1, 1),
       gazeY: clamp(rawGazeY * eyeSens, -1, 1),
       rawGazeX,
       rawGazeY,
@@ -117,7 +119,7 @@ export function computeEyeAndGazeParams(input: EyeGazeRawInput): EyeGazeOutput {
     input.calibrationGazeY !== undefined ? rawGazeY - input.calibrationGazeY : rawGazeY + 0.36;
 
   const gazeX = clamp(
-    applySoftDeadzone(clamp(centeredGazeX * 0.85 * eyeSens, -1, 1), 0.24) * mirrorSign,
+    applySoftDeadzone(clamp(centeredGazeX * 0.85 * eyeSens, -1, 1), 0.24) * gazeXSign,
     -1,
     1
   );

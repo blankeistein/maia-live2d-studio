@@ -1,0 +1,1227 @@
+{
+  "schema": 2,
+  "modelName": "xiaoxiao-cyber-cat-2x",
+  "version": "4.1.0-xiaoxiao-2x-neon",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432.0,
+    218.88
+  ],
+  "neckPivot": [
+    432.0,
+    251.14
+  ],
+  "eyeLCenter": [
+    462.79,
+    165.47
+  ],
+  "eyeRCenter": [
+    404.28,
+    165.98
+  ],
+  "mouthCenter": [
+    433.15,
+    199.42
+  ],
+  "bust": {
+    "left": [
+      462.24,
+      345.6
+    ],
+    "right": [
+      401.76,
+      345.6
+    ],
+    "radius": [
+      34.56,
+      28.8
+    ],
+    "amount": 0.3
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发（2K多层补全）",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432.0,
+        132.48
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/back_hair.png",
+      "bounds": {
+        "x": 286,
+        "y": 37,
+        "w": 288,
+        "h": 232
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_hood_back",
+      "name": "Hood Interior Back",
+      "nameZh": "兜帽后内衬",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        432.0,
+        270.72
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/body_hood_back.png",
+      "bounds": {
+        "x": 365,
+        "y": 223,
+        "w": 137,
+        "h": 72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ribbon_R",
+      "name": "Right Outer Ribbon",
+      "nameZh": "右外侧长飘带",
+      "group": "accessory",
+      "zIndex": 2,
+      "pivot": [
+        319.68,
+        495.36
+      ],
+      "meshCols": 6,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/ribbon_R.png",
+      "bounds": {
+        "x": 256,
+        "y": 432,
+        "w": 95,
+        "h": 339
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hip_pouch_ribbon_L",
+      "name": "Left Outer Ribbon",
+      "nameZh": "左外侧长飘带",
+      "group": "accessory",
+      "zIndex": 3,
+      "pivot": [
+        544.32,
+        495.36
+      ],
+      "meshCols": 6,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/hip_pouch_ribbon_L.png",
+      "bounds": {
+        "x": 519,
+        "y": 432,
+        "w": 89,
+        "h": 339
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Inner Body, Neck & Legs",
+      "nameZh": "内搭素体、颈部与双腿",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432.0,
+        552.96
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/xiaoxiao/parts/body_inner.png",
+      "bounds": {
+        "x": 307,
+        "y": 180,
+        "w": 248,
+        "h": 944
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "左臂与像素卫衣袖",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        552.96,
+        311.04
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/arm_L.png",
+      "bounds": {
+        "x": 442,
+        "y": 21,
+        "w": 422,
+        "h": 575
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "右臂与像素卫衣袖",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        311.04,
+        311.04
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/arm_R.png",
+      "bounds": {
+        "x": 171,
+        "y": 257,
+        "w": 251,
+        "h": 339
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Jaw Shadow",
+      "nameZh": "动态颈部阴影",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        432.0,
+        224.64
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/neck_shadow.png",
+      "bounds": {
+        "x": 392,
+        "y": 195,
+        "w": 83,
+        "h": 54
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Skirt",
+      "nameZh": "百褶裙（独立物理）",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        432.0,
+        432.0
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 291,
+        "y": 404,
+        "w": 282,
+        "h": 192
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Techwear Jacket Torso",
+      "nameZh": "机能卫衣外套衣身",
+      "group": "body",
+      "zIndex": 9,
+      "pivot": [
+        432.0,
+        368.64
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/xiaoxiao/parts/jacket_torso.png",
+      "bounds": {
+        "x": 280,
+        "y": 224,
+        "w": 304,
+        "h": 385
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_R",
+      "name": "Right Front Strap",
+      "nameZh": "右前侧卡扣背带",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        371.52,
+        322.56
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/xiaoxiao/parts/strap_R.png",
+      "bounds": {
+        "x": 327,
+        "y": 327,
+        "w": 67,
+        "h": 314
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_L",
+      "name": "Left Front Strap",
+      "nameZh": "左前侧卡扣背带",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        492.48,
+        322.56
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/xiaoxiao/parts/strap_L.png",
+      "bounds": {
+        "x": 482,
+        "y": 334,
+        "w": 71,
+        "h": 370
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳（负视差）",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        384.48,
+        172.8
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/ear_R.png",
+      "bounds": {
+        "x": 370,
+        "y": 154,
+        "w": 31,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳（负视差）",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        479.52,
+        172.8
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/ear_L.png",
+      "bounds": {
+        "x": 466,
+        "y": 154,
+        "w": 31,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "无瑕疵纯脸底",
+      "group": "head",
+      "zIndex": 14,
+      "pivot": [
+        432.0,
+        167.04
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/face_base.png",
+      "bounds": {
+        "x": 367,
+        "y": 62,
+        "w": 134,
+        "h": 172
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "blush",
+      "name": "Cheek Blush",
+      "nameZh": "自然脸颊红晕",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        432.0,
+        185.47
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/blush.png",
+      "bounds": {
+        "x": 377,
+        "y": 157,
+        "w": 114,
+        "h": 57
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子（高视差）",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        432.86,
+        184.32
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/nose.png",
+      "bounds": {
+        "x": 424,
+        "y": 175,
+        "w": 19,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Eye Sclera",
+      "nameZh": "右眼白（蒙版）",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 382,
+        "y": 149,
+        "w": 44,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Eye Sclera",
+      "nameZh": "左眼白（蒙版）",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 441,
+        "y": 149,
+        "w": 47,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 384,
+        "y": 150,
+        "w": 41,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 443,
+        "y": 149,
+        "w": 41,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Eye Sub Glow",
+      "nameZh": "右眼底高光",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 390,
+        "y": 160,
+        "w": 31,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Eye Sub Glow",
+      "nameZh": "左眼底高光",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 448,
+        "y": 159,
+        "w": 32,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Eye Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 387,
+        "y": 152,
+        "w": 27,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Eye Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 451,
+        "y": 153,
+        "w": 30,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Overlay",
+      "nameZh": "右眼星芒叠加",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 389,
+        "y": 151,
+        "w": 31,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Overlay",
+      "nameZh": "左眼星芒叠加",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 447,
+        "y": 151,
+        "w": 31,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 386,
+        "y": 166,
+        "w": 35,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 446,
+        "y": 161,
+        "w": 40,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛（透眼）",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 372,
+        "y": 145,
+        "w": 56,
+        "h": 38
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛（透眼）",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 440,
+        "y": 145,
+        "w": 55,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右双眼皮",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 384,
+        "y": 143,
+        "w": 42,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左双眼皮",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 441,
+        "y": 143,
+        "w": 49,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右闭眼弧线",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        404.28,
+        165.98
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 371,
+        "y": 153,
+        "w": 57,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左闭眼弧线",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        462.79,
+        165.47
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 439,
+        "y": 152,
+        "w": 56,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔内部（蒙版）",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        433.15,
+        199.42
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 412,
+        "y": 184,
+        "w": 42,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "舌头（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        433.15,
+        199.42
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 415,
+        "y": 192,
+        "w": 36,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        433.15,
+        199.42
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 418,
+        "y": 185,
+        "w": 30,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Mouth Lips",
+      "nameZh": "张口唇线",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        433.15,
+        199.42
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 412,
+        "y": 184,
+        "w": 42,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout Mouth (O/U)",
+      "nameZh": "嘟嘴圆唇",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        433.15,
+        199.42
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/mouth_pout.png",
+      "bounds": {
+        "x": 418,
+        "y": 186,
+        "w": 30,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Smile",
+      "nameZh": "闭口微笑唇线",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        433.15,
+        199.42
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/xiaoxiao/parts/mouth_closed.png",
+      "bounds": {
+        "x": 415,
+        "y": 189,
+        "w": 38,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉毛（透眉）",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        400.9,
+        140.54
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/brow_R.png",
+      "bounds": {
+        "x": 376,
+        "y": 130,
+        "w": 51,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉毛（透眉）",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        463.1,
+        140.54
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/xiaoxiao/parts/brow_L.png",
+      "bounds": {
+        "x": 441,
+        "y": 130,
+        "w": 50,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "右侧发",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        345.6,
+        109.44
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/hair_side_R.png",
+      "bounds": {
+        "x": 321,
+        "y": 56,
+        "w": 119,
+        "h": 192
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "左侧发",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        518.4,
+        109.44
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/xiaoxiao/parts/hair_side_L.png",
+      "bounds": {
+        "x": 424,
+        "y": 56,
+        "w": 119,
+        "h": 193
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs & Clips",
+      "nameZh": "前刘海与发夹",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        432.0,
+        78.34
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/xiaoxiao/parts/hair_bangs.png",
+      "bounds": {
+        "x": 342,
+        "y": 44,
+        "w": 480,
+        "h": 608
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cat_ear_R",
+      "name": "Right Cat Ear (Unlit Base)",
+      "nameZh": "右独立猫耳（不发光底壳）",
+      "group": "accessory",
+      "zIndex": 46,
+      "pivot": [
+        355.97,
+        89.86
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/cat_ear_R.png",
+      "bounds": {
+        "x": 325,
+        "y": 18,
+        "w": 85,
+        "h": 106
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cat_ear_R_glow",
+      "name": "Right Cat Ear Neon Glow",
+      "nameZh": "右猫耳霓虹灯效",
+      "group": "accessory",
+      "zIndex": 47,
+      "pivot": [
+        355.97,
+        89.86
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/cat_ear_R_glow.png",
+      "bounds": {
+        "x": 325,
+        "y": 18,
+        "w": 85,
+        "h": 106
+      },
+      "visible": true,
+      "opacity": 1,
+      "glowOverlay": true,
+      "glowPhase": 0
+    },
+    {
+      "id": "cat_ear_L",
+      "name": "Left Cat Ear (Unlit Base)",
+      "nameZh": "左独立猫耳（不发光底壳）",
+      "group": "accessory",
+      "zIndex": 48,
+      "pivot": [
+        508.03,
+        89.86
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/cat_ear_L.png",
+      "bounds": {
+        "x": 455,
+        "y": 19,
+        "w": 85,
+        "h": 105
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cat_ear_L_glow",
+      "name": "Left Cat Ear Neon Glow",
+      "nameZh": "左猫耳霓虹灯效",
+      "group": "accessory",
+      "zIndex": 49,
+      "pivot": [
+        508.03,
+        89.86
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/cat_ear_L_glow.png",
+      "bounds": {
+        "x": 455,
+        "y": 19,
+        "w": 85,
+        "h": 105
+      },
+      "visible": true,
+      "opacity": 1,
+      "glowOverlay": true,
+      "glowPhase": 0.55
+    },
+    {
+      "id": "headphones",
+      "name": "Cyber Headphones (Unlit Base)",
+      "nameZh": "独立赛博耳机（不发光底壳）",
+      "group": "accessory",
+      "zIndex": 50,
+      "pivot": [
+        432.0,
+        129.02
+      ],
+      "meshCols": 12,
+      "meshRows": 10,
+      "src": "./characters/xiaoxiao/parts/headphones.png",
+      "bounds": {
+        "x": 323,
+        "y": 36,
+        "w": 221,
+        "h": 169
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "headphones_glow",
+      "name": "Cyber Headphones Neon Glow",
+      "nameZh": "赛博耳机霓虹灯效",
+      "group": "accessory",
+      "zIndex": 51,
+      "pivot": [
+        432.0,
+        129.02
+      ],
+      "meshCols": 12,
+      "meshRows": 10,
+      "src": "./characters/xiaoxiao/parts/headphones_glow.png",
+      "bounds": {
+        "x": 323,
+        "y": 36,
+        "w": 221,
+        "h": 169
+      },
+      "visible": true,
+      "opacity": 1,
+      "glowOverlay": true,
+      "glowPhase": 1.15
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge",
+      "nameZh": "头顶独立呆毛",
+      "group": "hair",
+      "zIndex": 52,
+      "pivot": [
+        432.0,
+        51.84
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/xiaoxiao/parts/ahoge.png",
+      "bounds": {
+        "x": 399,
+        "y": 16,
+        "w": 62,
+        "h": 43
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

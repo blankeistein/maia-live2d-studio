@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "xiongmaoren",
+  "creator": { "name": "yihango", "url": "https://github.com/yihango" },
+  "order": 3,
+  "accent": "#E3B341",
+  "assetBase": "./characters/xiongmaoren",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.17,
+      "offsetY": 9
+    }
+  },
+  "props": [
+    {
+      "id": "prop_hand_nunchaku",
+      "icon": "🥋",
+      "attach": "hand_R",
+      "label": {
+        "zh-CN": "双节棍",
+        "zh-TW": "雙節棍",
+        "en": "Nunchaku",
+        "ja": "ヌンチャク",
+        "ko": "쌍절곤"
+      },
+      "keywords": "双节棍 双截棍 武器 打架 熊猫 nunchaku"
+    }
+  ],
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "熊猫人",
+      "studioTitle": "熊猫人 Studio",
+      "tagline": "设定图原画切层 · 27 件精模（含 1 件梗道具）",
+      "featureHint": "熊猫耳发团抖动、白挑染随刘海摆、工装织带飘动与双节棍",
+      "keywords": "熊猫人 换熊猫人 xiongmaoren pandaman panda 熊猫 黑白 挑染 游戏玩家 开黑 暴躁 双节棍 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "熊貓人",
+      "studioTitle": "熊貓人 Studio",
+      "tagline": "設定圖原畫切層 · 27 件精模（含 1 件梗道具）",
+      "featureHint": "熊貓耳髮團抖動、白挑染隨瀏海擺、工裝織帶飄動與雙節棍",
+      "keywords": "熊貓人 換熊貓人 xiongmaoren pandaman panda 熊貓 黑白 挑染 遊戲玩家 開黑 暴躁 雙節棍 換角色 switch character"
+    },
+    "en": {
+      "name": "Pandaman",
+      "studioTitle": "Pandaman Studio",
+      "tagline": "Sheet-Sliced Native Art · 27 Parts (1 Meme Prop)",
+      "featureHint": "Panda ear buns bounce, the white streak rides the bangs, straps sway, nunchaku toggle",
+      "keywords": "pandaman xiongmaoren panda gamer rage black white streak nunchaku switch character"
+    },
+    "ja": {
+      "name": "パンダマン",
+      "studioTitle": "パンダマン Studio",
+      "tagline": "設定画スライス · 27パーツ（小物1種）",
+      "featureHint": "パンダ耳が弾み、白メッシュが前髪に揺れ、ストラップが揺れてヌンチャクが切り替わる",
+      "keywords": "パンダマン xiongmaoren pandaman パンダ ゲーマー 白メッシュ ヌンチャク キャラ切替"
+    },
+    "ko": {
+      "name": "판다맨",
+      "studioTitle": "판다맨 Studio",
+      "tagline": "설정화 슬라이스 · 27파츠 (소품 1종)",
+      "featureHint": "판다 귀가 들썩이고 흰 머리카락이 앞머리와 함께 흔들리며 스트랩이 휘날립니다",
+      "keywords": "판다맨 xiongmaoren pandaman 판다 게이머 흰머리 쌍절곤 캐릭터 전환"
+    }
+  }
+}

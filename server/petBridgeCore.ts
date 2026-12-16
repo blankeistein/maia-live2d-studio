@@ -17,6 +17,7 @@ export interface WsLike {
 
 export interface PetProcessLauncher {
   isElectronAvailable(): boolean;
+  isCaptureProtectionSupported?: () => boolean;
   isRunning(): boolean;
   open(devOrigin: string, characterId?: string): Promise<void>;
   close(): Promise<void>;
@@ -109,17 +110,25 @@ export function createPetBridgeCore(launcher: PetProcessLauncher): PetBridgeCore
   let cachedState: PetSyncState | null = null;
   let visible = true;
   let clickThroughLocked = false;
+  let captureProtected = false;
   let characterId = 'langcore';
   let webcamActive = false;
   let audioActive = false;
 
+  function isCaptureProtectionSupported(): boolean {
+    return launcher.isCaptureProtectionSupported ? launcher.isCaptureProtectionSupported() : true;
+  }
+
   function getStatus(): PetRuntimeStatus {
     const running = launcher.isRunning();
+    const captureProtectionSupported = isCaptureProtectionSupported();
     return {
       available: true,
       open: running,
       visible: running ? visible : false,
       clickThroughLocked: running ? clickThroughLocked : false,
+      captureProtected: running && captureProtectionSupported ? captureProtected : false,
+      captureProtectionSupported,
       characterId,
       webcamActive: running ? webcamActive : false,
       audioActive: running ? audioActive : false,
@@ -140,6 +149,7 @@ export function createPetBridgeCore(launcher: PetProcessLauncher): PetBridgeCore
   function notifyProcessExited(): void {
     visible = false;
     clickThroughLocked = false;
+    captureProtected = false;
     webcamActive = false;
     audioActive = false;
     broadcastStatus();
@@ -191,6 +201,7 @@ export function createPetBridgeCore(launcher: PetProcessLauncher): PetBridgeCore
         if (msg.type === 'pet:status') {
           visible = msg.status.visible;
           clickThroughLocked = msg.status.clickThroughLocked;
+          captureProtected = isCaptureProtectionSupported() && msg.status.captureProtected;
           characterId = msg.status.characterId || characterId;
           webcamActive = msg.status.webcamActive;
           audioActive = msg.status.audioActive;
@@ -279,6 +290,7 @@ export function createPetBridgeCore(launcher: PetProcessLauncher): PetBridgeCore
         await launcher.open(devOrigin, characterId);
         visible = true;
         clickThroughLocked = false;
+        captureProtected = false;
         broadcastStatus();
         sendJson(res, 200, { ok: true, status: getStatus() });
       } catch (err) {
@@ -294,6 +306,7 @@ export function createPetBridgeCore(launcher: PetProcessLauncher): PetBridgeCore
       await launcher.close();
       visible = false;
       clickThroughLocked = false;
+      captureProtected = false;
       webcamActive = false;
       audioActive = false;
       broadcastStatus();
@@ -308,6 +321,7 @@ export function createPetBridgeCore(launcher: PetProcessLauncher): PetBridgeCore
         'show',
         'toggle-visible',
         'toggle-lock',
+        'toggle-capture-protection',
         'reset-bounds',
         'quit',
       ];
@@ -323,6 +337,16 @@ export function createPetBridgeCore(launcher: PetProcessLauncher): PetBridgeCore
         visible = !visible;
       } else if (action === 'toggle-lock') {
         clickThroughLocked = !clickThroughLocked;
+      } else if (action === 'toggle-capture-protection') {
+        if (!isCaptureProtectionSupported()) {
+          sendJson(res, 400, {
+            ok: false,
+            error: 'CAPTURE_PROTECTION_UNSUPPORTED',
+            status: getStatus(),
+          });
+          return true;
+        }
+        captureProtected = !captureProtected;
       }
       launcher.sendCommand(action);
       broadcastTo(petClients, { type: 'pet:command', action });

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-hunyuan",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/150718881"
+  },
+  "order": 109,
+  "collection": "ai-girls",
+  "accent": "#323546",
+  "assetBase": "./characters/ai-hunyuan",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "混元娘",
+      "studioTitle": "混元娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "红围巾长袍：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "混元娘 红围巾长袍 hunyuan AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "混元娘",
+      "studioTitle": "混元娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "紅圍巾長袍：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "混元娘 紅圍巾長袍 hunyuan AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Hunyuan-chan",
+      "studioTitle": "Hunyuan-chan Studio",
+      "tagline": "AI Girls · 41 Parts",
+      "featureHint": "Red Scarf Robe: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Hunyuan-chan Red Scarf Robe hunyuan AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "混元娘",
+      "studioTitle": "混元娘 Studio",
+      "tagline": "AI娘コレクション · 41パーツ",
+      "featureHint": "赤マフラーの長衣：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "混元娘 赤マフラーの長衣 hunyuan AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "훈위안 소녀",
+      "studioTitle": "훈위안 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 41파츠",
+      "featureHint": "빨간 목도리 장포: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "훈위안 소녀 빨간 목도리 장포 hunyuan AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

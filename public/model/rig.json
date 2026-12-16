@@ -1,5 +1,5 @@
 {
-  "modelName": "语核酱 LangCore · Commercial NB3 Live2D v3",
+  "modelName": "语核酱 LangCore · NB3 Live2D v3",
   "version": "3.0.0-commercial-nb3-full",
   "canvasWidth": 864,
   "canvasHeight": 1152,
@@ -145,15 +145,15 @@
         0.5,
         0.3246527777777778
       ],
-      "meshCols": 6,
-      "meshRows": 4,
+      "meshCols": 42,
+      "meshRows": 26,
       "clipBy": "body_inner",
       "src": "./model/parts/neck_shadow.png",
       "bounds": {
-        "x": 401,
-        "y": 353,
-        "w": 63,
-        "h": 30
+        "x": 348,
+        "y": 288,
+        "w": 168,
+        "h": 104
       },
       "visible": true,
       "opacity": 1
@@ -459,10 +459,10 @@
       "clipBy": "eye_R_sclera",
       "src": "./model/parts/eye_R_iris.png",
       "bounds": {
-        "x": 360,
-        "y": 252,
-        "w": 48,
-        "h": 51
+        "x": 366,
+        "y": 262,
+        "w": 36,
+        "h": 35
       },
       "visible": true,
       "opacity": 1
@@ -482,10 +482,10 @@
       "clipBy": "eye_L_sclera",
       "src": "./model/parts/eye_L_iris.png",
       "bounds": {
-        "x": 453,
-        "y": 251,
-        "w": 57,
-        "h": 52
+        "x": 460,
+        "y": 261,
+        "w": 37,
+        "h": 37
       },
       "visible": true,
       "opacity": 1
@@ -505,10 +505,10 @@
       "clipBy": "eye_R_sclera",
       "src": "./model/parts/eye_R_highlight_sub.png",
       "bounds": {
-        "x": 369,
-        "y": 280,
-        "w": 33,
-        "h": 19
+        "x": 366,
+        "y": 262,
+        "w": 36,
+        "h": 35
       },
       "visible": true,
       "opacity": 1
@@ -528,10 +528,10 @@
       "clipBy": "eye_L_sclera",
       "src": "./model/parts/eye_L_highlight_sub.png",
       "bounds": {
-        "x": 461,
-        "y": 279,
-        "w": 40,
-        "h": 20
+        "x": 460,
+        "y": 261,
+        "w": 37,
+        "h": 37
       },
       "visible": true,
       "opacity": 1
@@ -551,10 +551,10 @@
       "clipBy": "eye_R_sclera",
       "src": "./model/parts/eye_R_highlight_main.png",
       "bounds": {
-        "x": 379,
-        "y": 263,
-        "w": 22,
-        "h": 28
+        "x": 366,
+        "y": 262,
+        "w": 36,
+        "h": 35
       },
       "visible": true,
       "opacity": 1
@@ -574,10 +574,10 @@
       "clipBy": "eye_L_sclera",
       "src": "./model/parts/eye_L_highlight_main.png",
       "bounds": {
-        "x": 458,
-        "y": 263,
-        "w": 46,
-        "h": 28
+        "x": 460,
+        "y": 261,
+        "w": 37,
+        "h": 37
       },
       "visible": true,
       "opacity": 1
@@ -682,8 +682,8 @@
         0.4437607509541472,
         0.2421875
       ],
-      "meshCols": 8,
-      "meshRows": 4,
+      "meshCols": 24,
+      "meshRows": 10,
       "src": "./model/parts/eye_R_lashes_upper.png",
       "bounds": {
         "x": 334,
@@ -704,8 +704,8 @@
         0.5560960563252739,
         0.24111357307796796
       ],
-      "meshCols": 8,
-      "meshRows": 4,
+      "meshCols": 24,
+      "meshRows": 10,
       "src": "./model/parts/eye_L_lashes_upper.png",
       "bounds": {
         "x": 449,
@@ -865,9 +865,9 @@
       "src": "./model/parts/mouth_teeth.png",
       "bounds": {
         "x": 416,
-        "y": 322,
-        "w": 31,
-        "h": 11
+        "y": 323,
+        "w": 32,
+        "h": 25
       },
       "visible": true,
       "opacity": 1
@@ -889,7 +889,7 @@
         "x": 406,
         "y": 319,
         "w": 52,
-        "h": 38
+        "h": 40
       },
       "visible": true,
       "opacity": 1
@@ -1070,5 +1070,8 @@
       "visible": true,
       "opacity": 1
     }
-  ]
+  ],
+  "faceTurn": {
+    "chinHeight": 0.98
+  }
 }

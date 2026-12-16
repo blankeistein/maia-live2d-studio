@@ -84,14 +84,15 @@ async function scanBilibili(knownHrefs) {
 }
 
 function scanDiscussion49(pieces) {
-  const query = `query { repository(owner: "${REPO_OWNER}", name: "${REPO_NAME}") { discussion(number: ${DISCUSSION_NUM}) { body comments(first: 50) { nodes { author { login } url body } } } } }`;
+  const query = `query { repository(owner: "${REPO_OWNER}", name: "${REPO_NAME}") { discussion(number: ${DISCUSSION_NUM}) { body comments(first: 100) { nodes { author { login } url body } } } } }`;
   const out = execFileSync('gh', ['api', 'graphql', '-f', `query=${query}`], { encoding: 'utf8' });
   const disc = JSON.parse(out).data.repository.discussion;
   const body = disc.body || '';
 
   const missingInD49 = pieces.filter((p) => !body.includes(p.cover) && !body.includes(p.href));
   const newComments = (disc.comments?.nodes || []).filter(
-    (c) => c.author?.login !== REPO_OWNER && !pieces.some((p) => p.author.toLowerCase().includes(c.author.login.toLowerCase())),
+    (c) => c.author?.login !== REPO_OWNER && !body.includes(c.url) &&
+      !pieces.some((p) => c.body.includes(p.href)),
   );
   return { missingInD49, newComments };
 }

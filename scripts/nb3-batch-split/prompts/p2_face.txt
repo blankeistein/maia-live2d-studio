@@ -1,0 +1,9 @@
+Decompose this close-up of an anime character's head into 5 separate full-canvas registered layers for Live2D rigging of the face. Keep every layer at the exact original position, scale, line art and colors. Do not redraw or restyle anything that is visible in the original. 
+
+Layer 0: everything that is not listed below: background, all hair, head accessories, neck and clothes.
+Layer 1: the face base only: the bare skin-colored face shape with the face outline, chin, blush and human ears, with NO eyes, NO eyebrows, NO nose, NO mouth and NO hair. Complete the forehead, temples and cheeks under hair, eyes and brows. Continue the same skin and shading behind the nose, lips and entire mouth opening so expression changes reveal clean skin.
+Layer 2: both eyebrows only, painted complete where the bangs cover them.
+Layer 3: both eyes only: eye whites, irises, pupils, highlights, upper and lower eyelashes and eyelid lines, painted complete where the bangs cover them.
+Layer 4: the nose and mouth only: nose line and nose highlight, lip lines and the mouth interior.
+
+Layers 1 to 4 must be transparent RGBA PNG with clean antialiased edges, no white halo, no checkerboard, and nothing from other layers. Stacked in order 0 to 4 they must reproduce the original image.

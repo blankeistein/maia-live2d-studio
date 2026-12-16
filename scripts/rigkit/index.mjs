@@ -374,7 +374,7 @@ export function createAtomicPackWriter(targetDir, packId, width, height) {
 
   function registerPart({
     id, name, nameZh, group, png, pivotPx, meshCols = 8, meshRows = 8,
-    clipBy, opacity = 1, visible = true, includeInSanity = true,
+    clipBy, grip, opacity = 1, visible = true, includeInSanity = true,
   }) {
     const bounds = cropAndSave(png, id, 2);
     const meta = {
@@ -392,6 +392,7 @@ export function createAtomicPackWriter(targetDir, packId, width, height) {
       opacity,
     };
     if (clipBy) meta.clipBy = clipBy;
+    if (grip) meta.grip = { part: grip.part, at: [Number(grip.at[0].toFixed(2)), Number(grip.at[1].toFixed(2))] };
     partsMeta.push(meta);
     if (includeInSanity && visible && opacity > 0) {
       for (let i = 0; i < width * height * 4; i += 4) {

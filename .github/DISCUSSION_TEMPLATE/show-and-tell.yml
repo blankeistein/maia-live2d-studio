@@ -4,6 +4,7 @@ body:
     attributes:
       value: |
         Show us what you built! Characters rigged with the studio or the Agent Skill, forks, VTuber setups, experiments…
+        Only share assets you have the rights to share.
         晒出你的作品：用本项目或 Agent Skill 制作的角色、二创、VTuber 方案等。请只分享你拥有权利的素材。
   - type: textarea
     id: what

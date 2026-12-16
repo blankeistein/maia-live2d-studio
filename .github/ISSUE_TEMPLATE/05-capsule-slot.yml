@@ -1,0 +1,60 @@
+name: 🌟 Character Capsule Slot / 顶栏角色胶囊位特批申请
+description: Apply for a maintainer-approved top-bar character capsule slot in LangCore Live2D Studio. 申请 Studio 顶栏角色胶囊特批席位（需附人设文案、设定图与原作者声明）。
+title: "[Capsule]: "
+labels: ["enhancement", "area: rig-model", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include a written bio, reference sheet and rights declaration. Wait for **maintainer approval** before opening a PR for a top-bar character slot.
+        Studio 顶栏角色胶囊位属于**主站精选特批席位**，进入评审必须提供**完整的人设文案、设定图与原作者声明**；请等待维护者特批确认后再提交 PR。
+  - type: textarea
+    id: bio
+    attributes:
+      label: Complete Character Bio & Lore / 完整人设文案
+      description: Provide character name (zh-CN / en), backstory, personality, visual traits, and tagline. 请提供中英文角色名、背景设定、性格特征与标语。
+      placeholder: |
+        - 角色名 / Name:
+        - 定位 / Tagline:
+        - 人设与背景 / Backstory & Personality:
+    validations:
+      required: true
+  - type: textarea
+    id: sheet
+    attributes:
+      label: Character Reference Sheet / 完整设定图
+      description: Paste or drag-and-drop the full character reference sheet / design art (and optional rigged preview). 请直接粘贴/拖拽角色完整设定图（可附 Studio 绑定效果预览图）。
+    validations:
+      required: true
+  - type: textarea
+    id: author_declaration
+    attributes:
+      label: Original Author & Rights Declaration / 原作者声明与授权协议
+      description: |
+        请注明原作者、作品来源和授权依据。署名后可用于非商业宣传，商业推广及其他商用须事先取得原作者书面授权。
+        Identify the creator, source and authority to grant permission. Non-commercial promotion requires credit. Commercial use, including commercial promotion, requires the original creator’s prior written permission.
+        [角色胶囊宣传授权 / Capsule terms](https://github.com/Misakago/langcore-live2d-studio/blob/main/docs/ASSETS_LICENSE.md#character-capsule-promotion--角色胶囊宣传授权)
+      placeholder: |
+        - 原作者及来源 / Original creator and source:
+        - 授权声明：本人拥有角色设定和立绘的相关权利或已获授权，同意按 CC BY-NC-ND 4.0 展示和分发角色包，并允许署名用于非商业宣传。任何商用须事先另获原作者书面授权。
+        - Rights declaration: I own the relevant rights or have permission to share this pack under CC BY-NC-ND 4.0. I permit credited non-commercial promotion. All commercial use requires separate prior written permission from the original creator.
+    validations:
+      required: true
+  - type: textarea
+    id: technical
+    attributes:
+      label: Rig Summary (Optional) / 绑定信息（选填）
+      description: Layer count, props/accessories, physics highlights, or test notes. 图层数量、挂件道具、物理亮点或自测情况。
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Submission Confirmation / 申请确认
+      options:
+        - label: I have provided complete bio copy, reference sheet art, and original author rights declaration. 我已提供完整人设文案、设定图与原作者声明。
+          required: true
+        - label: I authorize credited non-commercial promotion and understand that commercial use requires the original creator’s prior written permission. 我同意署名用于非商业宣传，商用须事先取得原作者书面授权。
+          required: true
+        - label: I understand top-bar capsule slots require maintainer approval before opening a PR. 我知晓顶栏胶囊位需经维护者特批确认后再提交 PR。
+          required: true

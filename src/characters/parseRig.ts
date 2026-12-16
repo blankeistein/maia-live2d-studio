@@ -1,5 +1,27 @@
-import type { Live2DPartMeta } from '../types/live2d';
-import type { CharacterId, ParsedRigManifest, RigBustConfig, RigCapabilities } from './types';
+import type { Live2DPartMeta, PartRect } from '../types/live2d';
+import type {
+  CharacterId,
+  ParsedRigManifest,
+  PropAttachAnchor,
+  RigBustConfig,
+  RigCapabilities,
+} from './types';
+import { normalizeManifestPartOpacity } from '../engine/eyeLayerOpacity.ts';
+import { isHead9AxisEligiblePart, isTailPartId } from '../engine/partRole.ts';
+import {
+  HEAD_9_AXIS_GROUP_IDS,
+  HEAD_9_AXIS_POSE_KEYS,
+  type AngleOpacityAxisRule,
+  type Head9AxisGridPose,
+  type Head9AxisGridSet,
+  type Head9AxisGroupDeform,
+  type Head9AxisGroupId,
+  type Head9AxisPoseKey,
+  type PartAngleOpacity,
+  type PartZShiftByAngleX,
+  type RigHead9AxisConfig,
+} from '../engine/head9Axis.ts';
+import { normalizeTongueManifestOpacity } from '../engine/tongueOut.ts';
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -34,6 +56,14 @@ function toCanvasPixels(pair: [number, number], width: number, height: number): 
 }
 
 const VALID_GROUPS = new Set<Live2DPartMeta['group']>(['hair', 'head', 'face', 'accessory', 'body']);
+const VALID_PART_ATTACH = new Set<PropAttachAnchor>([
+  'head',
+  'head_float',
+  'shoulder_L',
+  'shoulder_R',
+  'hand_L',
+  'hand_R',
+]);
 
 function fnv1aHash(str: string): string {
   let h = 0x811c9dc5;
@@ -118,31 +148,506 @@ export function resolveRigBust(
   };
 }
 
+const VALID_HEAD_9_AXIS_POSE_KEYS = new Set<string>(HEAD_9_AXIS_POSE_KEYS);
+const VALID_HEAD_9_AXIS_GROUP_IDS = new Set<string>(HEAD_9_AXIS_GROUP_IDS);
+const VALID_ANGLE_OPACITY_AXIS_KEYS = new Set([
+  'minOpacity',
+  'maxOpacity',
+  'fadeInStart',
+  'fadeInEnd',
+  'fadeOutStart',
+  'fadeOutEnd',
+]);
+const VALID_BOUNDS_KEYS = new Set(['x', 'y', 'w', 'h']);
+
+function parseAngleOpacityAxisRule(raw: unknown, field: string): AngleOpacityAxisRule {
+  if (!isRecord(raw)) {
+    throw new Error(`Invalid "${field}" in rig.json: expected an object`);
+  }
+  for (const key of Object.keys(raw)) {
+    if (!VALID_ANGLE_OPACITY_AXIS_KEYS.has(key)) {
+      throw new Error(`Unknown key "${key}" in "${field}"`);
+    }
+  }
+  const minOpacity = raw.minOpacity === undefined ? 0 : asNumber(raw.minOpacity, `${field}.minOpacity`);
+  const maxOpacity = raw.maxOpacity === undefined ? 1 : asNumber(raw.maxOpacity, `${field}.maxOpacity`);
+  if (minOpacity < 0 || minOpacity > 1 || maxOpacity < 0 || maxOpacity > 1 || minOpacity > maxOpacity) {
+    throw new Error(`Invalid opacity range in "${field}": expected 0 <= minOpacity <= maxOpacity <= 1`);
+  }
+
+  const hasFadeIn = raw.fadeInStart !== undefined || raw.fadeInEnd !== undefined;
+  const hasFadeOut = raw.fadeOutStart !== undefined || raw.fadeOutEnd !== undefined;
+  if (!hasFadeIn && !hasFadeOut) {
+    throw new Error(`Invalid "${field}": expected fadeInStart/fadeInEnd and/or fadeOutStart/fadeOutEnd`);
+  }
+
+  let fadeInStart: number | undefined;
+  let fadeInEnd: number | undefined;
+  if (hasFadeIn) {
+    fadeInStart = asNumber(raw.fadeInStart, `${field}.fadeInStart`);
+    fadeInEnd = asNumber(raw.fadeInEnd, `${field}.fadeInEnd`);
+    if (fadeInStart >= fadeInEnd) {
+      throw new Error(`Invalid "${field}": fadeInStart must be less than fadeInEnd`);
+    }
+  }
+
+  let fadeOutStart: number | undefined;
+  let fadeOutEnd: number | undefined;
+  if (hasFadeOut) {
+    fadeOutStart = asNumber(raw.fadeOutStart, `${field}.fadeOutStart`);
+    fadeOutEnd = asNumber(raw.fadeOutEnd, `${field}.fadeOutEnd`);
+    if (fadeOutStart >= fadeOutEnd) {
+      throw new Error(`Invalid "${field}": fadeOutStart must be less than fadeOutEnd`);
+    }
+  }
+
+  if (fadeInEnd !== undefined && fadeOutStart !== undefined && fadeInEnd > fadeOutStart) {
+    throw new Error(`Invalid "${field}": fadeInEnd must be <= fadeOutStart`);
+  }
+
+  return {
+    minOpacity,
+    maxOpacity,
+    ...(fadeInStart !== undefined ? { fadeInStart, fadeInEnd } : {}),
+    ...(fadeOutStart !== undefined ? { fadeOutStart, fadeOutEnd } : {}),
+  };
+}
+
+function parsePartAngleOpacity(raw: unknown, field: string): PartAngleOpacity {
+  if (!isRecord(raw)) {
+    throw new Error(`Invalid "${field}" in rig.json: expected an object`);
+  }
+  for (const key of Object.keys(raw)) {
+    if (key !== 'x' && key !== 'y') {
+      throw new Error(`Unknown key "${key}" in "${field}"`);
+    }
+  }
+  const x = raw.x !== undefined ? parseAngleOpacityAxisRule(raw.x, `${field}.x`) : undefined;
+  const y = raw.y !== undefined ? parseAngleOpacityAxisRule(raw.y, `${field}.y`) : undefined;
+  if (!x && !y) {
+    throw new Error(`Invalid "${field}": expected at least one of "x" or "y"`);
+  }
+  return { ...(x ? { x } : {}), ...(y ? { y } : {}) };
+}
+
+function parsePartZShiftByAngleX(raw: unknown, field: string): PartZShiftByAngleX {
+  if (!isRecord(raw)) {
+    throw new Error(`Invalid "${field}" in rig.json: expected an object`);
+  }
+  for (const key of Object.keys(raw)) {
+    if (key !== 'neg' && key !== 'pos' && key !== 'threshold') {
+      throw new Error(`Unknown key "${key}" in "${field}"`);
+    }
+  }
+  const neg = raw.neg === undefined ? 0 : asNumber(raw.neg, `${field}.neg`);
+  const pos = raw.pos === undefined ? 0 : asNumber(raw.pos, `${field}.pos`);
+  const threshold = raw.threshold === undefined ? 12 : asNumber(raw.threshold, `${field}.threshold`);
+  if (threshold < 0 || threshold > 30) {
+    throw new Error(`Invalid "${field}.threshold": expected a number in [0, 30]`);
+  }
+  if (neg === 0 && pos === 0) {
+    throw new Error(`Invalid "${field}": at least one of "neg" or "pos" must be non-zero`);
+  }
+  return { neg, pos, threshold };
+}
+
+function parseGrid16(raw: unknown, field: string, maxAbsDelta: number): number[] {
+  if (!Array.isArray(raw) || raw.length !== 16) {
+    throw new Error(`Invalid "${field}" in rig.json: expected a 16-number 4x4 grid`);
+  }
+  const out = new Array<number>(16);
+  for (let i = 0; i < 16; i++) {
+    const val = asNumber(raw[i], `${field}[${i}]`);
+    if (Math.abs(val) > maxAbsDelta) {
+      throw new Error(`Invalid "${field}[${i}]": delta magnitude exceeds limit (${maxAbsDelta}px)`);
+    }
+    out[i] = val;
+  }
+  return out;
+}
+
+function parseHead9AxisGridPose(
+  raw: unknown,
+  field: string,
+  maxAbsDelta: number
+): Head9AxisGridPose {
+  if (!isRecord(raw)) {
+    throw new Error(`Invalid "${field}" in rig.json: expected an object with dx and dy`);
+  }
+  for (const key of Object.keys(raw)) {
+    if (key !== 'dx' && key !== 'dy') {
+      throw new Error(`Unknown key "${key}" in "${field}"`);
+    }
+  }
+  return {
+    dx: parseGrid16(raw.dx, `${field}.dx`, maxAbsDelta),
+    dy: parseGrid16(raw.dy, `${field}.dy`, maxAbsDelta),
+  };
+}
+
+function parseHead9AxisGridSet(
+  raw: Record<string, unknown>,
+  field: string,
+  maxAbsDelta: number,
+  ignoreKeys?: ReadonlySet<string>
+): Head9AxisGridSet {
+  const out: Partial<Record<Head9AxisPoseKey, Head9AxisGridPose>> = {};
+  let poseCount = 0;
+  for (const [key, value] of Object.entries(raw)) {
+    if (ignoreKeys?.has(key) || value === undefined) continue;
+    if (!VALID_HEAD_9_AXIS_POSE_KEYS.has(key)) {
+      throw new Error(`Unknown pose key "${key}" in "${field}"`);
+    }
+    out[key as Head9AxisPoseKey] = parseHead9AxisGridPose(value, `${field}.${key}`, maxAbsDelta);
+    poseCount++;
+  }
+  if (poseCount === 0) {
+    throw new Error(`Invalid "${field}": expected at least one 3x3 pose grid`);
+  }
+  return out;
+}
+
+const GROUP_META_KEYS = new Set(['bounds', 'exclude']);
+const HEAD_9_AXIS_ROOT_KEYS = new Set(['version', 'parallaxScale', 'groups', 'parts']);
+
+function resolveRigHead9Axis(
+  raw: unknown,
+  parts: readonly Live2DPartMeta[],
+  canvasWidth: number,
+  canvasHeight: number
+): RigHead9AxisConfig | null {
+  if (raw === undefined || raw === false || raw === null) return null;
+  if (!isRecord(raw)) {
+    throw new Error('Invalid "head9Axis" in rig.json: expected an object, false, or null');
+  }
+  for (const key of Object.keys(raw)) {
+    if (!HEAD_9_AXIS_ROOT_KEYS.has(key)) {
+      throw new Error(`Unknown key "${key}" in "head9Axis"`);
+    }
+  }
+  if (raw.version !== undefined && raw.version !== 1) {
+    throw new Error(`Unsupported "head9Axis.version" in rig.json: ${String(raw.version)}`);
+  }
+  const parallaxScale =
+    raw.parallaxScale === undefined ? 1 : asNumber(raw.parallaxScale, 'head9Axis.parallaxScale');
+  if (parallaxScale < 0 || parallaxScale > 1) {
+    throw new Error('Invalid "head9Axis.parallaxScale": expected a number in [0, 1]');
+  }
+
+  const maxAbsDelta = Math.max(canvasWidth, canvasHeight) * 2;
+  const partById = new Map(parts.map((p) => [p.id, p]));
+  const parsedParts: Record<string, Head9AxisGridSet> = {};
+  if (raw.parts !== undefined) {
+    if (!isRecord(raw.parts)) {
+      throw new Error('Invalid "head9Axis.parts" in rig.json: expected an object');
+    }
+    for (const [partId, rawGrid] of Object.entries(raw.parts)) {
+      const targetPart = partById.get(partId);
+      if (!targetPart) {
+        throw new Error(`Unknown part "${partId}" in "head9Axis.parts"`);
+      }
+      if (!isHead9AxisEligiblePart(targetPart)) {
+        throw new Error(
+          `Invalid part "${partId}" in "head9Axis.parts": part is not bound to the head transform`
+        );
+      }
+      if (!isRecord(rawGrid)) {
+        throw new Error(`Invalid "head9Axis.parts.${partId}": expected an object`);
+      }
+      Object.defineProperty(parsedParts, partId, {
+        value: parseHead9AxisGridSet(rawGrid, `head9Axis.parts.${partId}`, maxAbsDelta),
+        enumerable: true,
+        configurable: true,
+        writable: true,
+      });
+    }
+  }
+
+  const parsedGroups: Partial<Record<Head9AxisGroupId, Head9AxisGroupDeform>> = {};
+  if (raw.groups !== undefined) {
+    if (!isRecord(raw.groups)) {
+      throw new Error('Invalid "head9Axis.groups" in rig.json: expected an object');
+    }
+    for (const [groupKey, rawGroup] of Object.entries(raw.groups)) {
+      if (!VALID_HEAD_9_AXIS_GROUP_IDS.has(groupKey)) {
+        throw new Error(`Invalid group "${groupKey}" in "head9Axis.groups"`);
+      }
+      if (!isRecord(rawGroup)) {
+        throw new Error(`Invalid "head9Axis.groups.${groupKey}": expected an object`);
+      }
+
+      let exclude: string[] | undefined;
+      if (rawGroup.exclude !== undefined) {
+        if (
+          !Array.isArray(rawGroup.exclude) ||
+          rawGroup.exclude.some((id) => typeof id !== 'string' || id.length === 0)
+        ) {
+          throw new Error(
+            `Invalid "head9Axis.groups.${groupKey}.exclude": expected an array of non-empty part IDs`
+          );
+        }
+        for (const excludedId of rawGroup.exclude) {
+          if (!partById.has(excludedId)) {
+            throw new Error(
+              `Unknown part "${excludedId}" in "head9Axis.groups.${groupKey}.exclude"`
+            );
+          }
+        }
+        exclude = [...rawGroup.exclude];
+      }
+
+      const excludeSet = exclude ? new Set(exclude) : null;
+      let hasBindablePart = false;
+      for (const p of parts) {
+        if (p.group !== groupKey) continue;
+        if (excludeSet?.has(p.id)) continue;
+        if (!isHead9AxisEligiblePart(p)) continue;
+        hasBindablePart = true;
+        break;
+      }
+      if (!hasBindablePart) {
+        throw new Error(
+          `Invalid "head9Axis.groups.${groupKey}": no bindable head-attached parts found`
+        );
+      }
+
+      let bounds: PartRect | undefined;
+      if (rawGroup.bounds !== undefined) {
+        if (!isRecord(rawGroup.bounds)) {
+          throw new Error(`Invalid "head9Axis.groups.${groupKey}.bounds": expected an object`);
+        }
+        for (const key of Object.keys(rawGroup.bounds)) {
+          if (!VALID_BOUNDS_KEYS.has(key)) {
+            throw new Error(`Unknown key "${key}" in "head9Axis.groups.${groupKey}.bounds"`);
+          }
+        }
+        const bx = asNumber(rawGroup.bounds.x, `head9Axis.groups.${groupKey}.bounds.x`);
+        const by = asNumber(rawGroup.bounds.y, `head9Axis.groups.${groupKey}.bounds.y`);
+        const bw = asNumber(rawGroup.bounds.w, `head9Axis.groups.${groupKey}.bounds.w`);
+        const bh = asNumber(rawGroup.bounds.h, `head9Axis.groups.${groupKey}.bounds.h`);
+        if (bw <= 0 || bh <= 0) {
+          throw new Error(`Invalid "head9Axis.groups.${groupKey}.bounds": w and h must be positive`);
+        }
+        bounds = { x: bx, y: by, w: bw, h: bh };
+      }
+
+      const gridSet = parseHead9AxisGridSet(
+        rawGroup,
+        `head9Axis.groups.${groupKey}`,
+        maxAbsDelta,
+        GROUP_META_KEYS
+      );
+      parsedGroups[groupKey as Head9AxisGroupId] = {
+        ...gridSet,
+        ...(bounds ? { bounds } : {}),
+        ...(exclude && exclude.length > 0 ? { exclude } : {}),
+      };
+    }
+  }
+
+  if (Object.keys(parsedParts).length === 0 && Object.keys(parsedGroups).length === 0) {
+    throw new Error('Invalid "head9Axis" in rig.json: expected at least one part or group grid');
+  }
+
+  return {
+    version: 1,
+    parallaxScale,
+    groups: parsedGroups,
+    parts: parsedParts,
+  };
+}
+
+function fingerprintAxisOpacity(rule: AngleOpacityAxisRule): string {
+  return `${rule.minOpacity.toFixed(3)},${rule.maxOpacity.toFixed(3)},${rule.fadeInStart ?? ''},${rule.fadeInEnd ?? ''},${rule.fadeOutStart ?? ''},${rule.fadeOutEnd ?? ''}`;
+}
+
+function fingerprintPartAngleOpacity(ao: PartAngleOpacity): string {
+  return `${ao.x ? `x(${fingerprintAxisOpacity(ao.x)})` : ''}${ao.y ? `y(${fingerprintAxisOpacity(ao.y)})` : ''}`;
+}
+
+function fingerprintGridSet(gridSet: Head9AxisGridSet): string {
+  const tokens: string[] = [];
+  for (const key of HEAD_9_AXIS_POSE_KEYS) {
+    const pose = gridSet[key];
+    if (!pose) continue;
+    tokens.push(`${key}:${Array.from(pose.dx, (n) => n.toFixed(2)).join(',')};${Array.from(pose.dy, (n) => n.toFixed(2)).join(',')}`);
+  }
+  return tokens.join('/');
+}
+
+function fingerprintHead9Axis(cfg: RigHead9AxisConfig | null): string {
+  if (!cfg) return 'no9axis';
+  return JSON.stringify({
+    v: cfg.version,
+    ps: cfg.parallaxScale,
+    groups: HEAD_9_AXIS_GROUP_IDS.filter((g) => cfg.groups[g]).map((g) => {
+      const entry = cfg.groups[g]!;
+      return {
+        g,
+        b: entry.bounds
+          ? [entry.bounds.x, entry.bounds.y, entry.bounds.w, entry.bounds.h]
+          : null,
+        ex: entry.exclude ?? [],
+        grid: fingerprintGridSet(entry),
+      };
+    }),
+    parts: Object.keys(cfg.parts)
+      .sort()
+      .map((id) => [id, fingerprintGridSet(cfg.parts[id])]),
+  });
+}
+
 export function deriveRigCapabilities(
   parts: readonly Live2DPartMeta[],
-  bust: RigBustConfig | null = null
+  bust: RigBustConfig | null = null,
+  head9Axis: RigHead9AxisConfig | null = null
 ): RigCapabilities {
   let catEars = false;
-  let whaleTail = false;
+  let tail = false;
   let headFins = false;
   let starryEyes = false;
+  let hasPartHead9Axis = false;
+  let hasGlowOverlay = false;
 
   for (const p of parts) {
     const id = p.id;
     if (id.startsWith('cat_ear')) catEars = true;
-    if (id.startsWith('whale_tail')) whaleTail = true;
+    if (isTailPartId(id)) tail = true;
     if (id.startsWith('head_fin')) headFins = true;
     if (id.endsWith('_starry')) starryEyes = true;
+    if (p.angleOpacity || p.zShiftByAngleX) hasPartHead9Axis = true;
+    if (p.glowOverlay) hasGlowOverlay = true;
   }
 
   return {
-    ledGlow: catEars,
-    whaleTail,
+    ledGlow: catEars || hasGlowOverlay,
+    tail,
     headFins,
     catEars,
     starryEyes,
     bust: bust !== null && bust.amount > 0,
+    head9Axis: head9Axis !== null || hasPartHead9Axis,
   };
+}
+
+export interface RemoteRigRebindConfig {
+  readonly owner: string;
+  readonly repo: string;
+  /** Original floating ref from the package spec (e.g. `main`). */
+  readonly floatingRef: string;
+  /** Selected repo-root CDN URL to rebind matching absolute URLs onto (e.g. `https://cdn.jsdelivr.net/gh/o/r@<sha>`). */
+  readonly targetRepoBaseUrl: string;
+}
+
+export interface ParseRigOptions {
+  /** When loading a remote GitHub character rig, resolves relative part paths against this HTTPS CDN base URL. */
+  assetBaseUrl?: string;
+  /** Maximum number of parts allowed (guards client GPU memory for untrusted remote rigs). */
+  maxParts?: number;
+  /** Maximum canvas width/height allowed. */
+  maxCanvasDim?: number;
+  /**
+   * When true (used for floating remote git refs like `main`), tags relative part URLs (and
+   * rebound same-repo floating URLs) with `?v=<contentHash>` so browser HTTP/memory caches never
+   * pair an updated `rig.json` with stale PNGs from an earlier commit on the same branch.
+   */
+  cacheTagByRigHash?: boolean;
+  /** Rebinds absolute GitHub CDN URLs targeting the same repo's current floating ref to the resolved SHA/mirror. */
+  rebindSameRepoFloatingUrls?: RemoteRigRebindConfig;
+}
+
+const REMOTE_SAFE_PART_PATH_RE = /^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\.(?:png|webp)$/i;
+
+function isAllowedGitHubCdnOriginBase(rawUrl: string): boolean {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  return (
+    parsed.hostname === 'raw.githubusercontent.com' ||
+    (parsed.hostname === 'cdn.jsdelivr.net' && parsed.pathname.startsWith('/gh/'))
+  );
+}
+
+function rebindSameRepoFloatingUrl(parsed: URL, cfg: RemoteRigRebindConfig): string | null {
+  const targetRoot = cfg.targetRepoBaseUrl.replace(/\/+$/, '');
+  if (!cfg.floatingRef || !isAllowedGitHubCdnOriginBase(targetRoot)) return null;
+  const ownerLower = cfg.owner.toLowerCase();
+  const repoLower = cfg.repo.toLowerCase();
+  const refPrefix = `${cfg.floatingRef}/`;
+
+  let relPath: string | null = null;
+  if (parsed.hostname === 'raw.githubusercontent.com') {
+    const repoPrefix = `/${ownerLower}/${repoLower}/`;
+    if (parsed.pathname.slice(0, repoPrefix.length).toLowerCase() === repoPrefix) {
+      const rest = parsed.pathname.slice(repoPrefix.length);
+      if (rest.startsWith(refPrefix)) {
+        relPath = rest.slice(refPrefix.length);
+      } else if (rest.startsWith(`refs/heads/${refPrefix}`)) {
+        relPath = rest.slice(`refs/heads/${refPrefix}`.length);
+      } else if (rest.startsWith(`refs/tags/${refPrefix}`)) {
+        relPath = rest.slice(`refs/tags/${refPrefix}`.length);
+      }
+    }
+  } else if (parsed.hostname === 'cdn.jsdelivr.net') {
+    const repoPrefix = `/gh/${ownerLower}/${repoLower}@`;
+    if (parsed.pathname.slice(0, repoPrefix.length).toLowerCase() === repoPrefix) {
+      const rest = parsed.pathname.slice(repoPrefix.length);
+      if (rest.startsWith(refPrefix)) {
+        relPath = rest.slice(refPrefix.length);
+      }
+    }
+  }
+
+  if (!relPath || relPath.startsWith('/') || relPath.includes('//')) return null;
+  return `${targetRoot}/${relPath}`;
+}
+
+function resolveRemotePartSrc(
+  rawSrc: string,
+  assetBaseUrl: string,
+  rebind?: RemoteRigRebindConfig
+): string {
+  const trimmed = rawSrc.trim();
+  if (trimmed.includes('..') || trimmed.includes('\\')) {
+    throw new Error(`Unsafe remote part path: "${rawSrc}"`);
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    let parsed: URL;
+    try {
+      parsed = new URL(trimmed);
+    } catch {
+      throw new Error(`Invalid remote part URL: "${rawSrc}"`);
+    }
+    const allowedHost =
+      parsed.hostname === 'raw.githubusercontent.com' ||
+      (parsed.hostname === 'cdn.jsdelivr.net' && parsed.pathname.startsWith('/gh/'));
+    if (parsed.protocol !== 'https:' || !allowedHost || !/\.(?:png|webp)$/i.test(parsed.pathname)) {
+      throw new Error(`Disallowed remote part URL: "${rawSrc}"`);
+    }
+    if (rebind) {
+      const rebound = rebindSameRepoFloatingUrl(parsed, rebind);
+      if (rebound) return rebound;
+    }
+    return trimmed;
+  }
+
+  let rel = trimmed.replace(/^\.\//, '');
+  if (rel.startsWith('/')) {
+    throw new Error(`Absolute path not allowed in remote rig: "${rawSrc}"`);
+  }
+  // Support rigs copied from local `./model/parts/...` or `./characters/<id>/parts/...`
+  const partsIdx = rel.indexOf('parts/');
+  if (partsIdx > 0 && !rel.startsWith('parts/')) {
+    rel = rel.slice(partsIdx);
+  }
+  if (!REMOTE_SAFE_PART_PATH_RE.test(rel)) {
+    throw new Error(`Invalid remote part asset path: "${rawSrc}"`);
+  }
+  return `${assetBaseUrl.replace(/\/+$/, '')}/${rel}`;
 }
 
 /**
@@ -150,7 +655,11 @@ export function deriveRigCapabilities(
  * Accepts schema:2 (explicit pixel coordinates) and transparently normalizes legacy schema:1 rigs
  * so internal engine code never guesses pixel vs normalized units.
  */
-export function parseRigManifest(raw: unknown, packId: CharacterId): ParsedRigManifest {
+export function parseRigManifest(
+  raw: unknown,
+  packId: CharacterId,
+  options?: ParseRigOptions
+): ParsedRigManifest {
   if (!isRecord(raw)) {
     throw new Error('rig.json root must be an object');
   }
@@ -164,6 +673,20 @@ export function parseRigManifest(raw: unknown, packId: CharacterId): ParsedRigMa
   if (canvasWidth <= 0 || canvasHeight <= 0) {
     throw new Error('rig.json canvas dimensions must be positive');
   }
+  if (options?.maxCanvasDim && (canvasWidth > options.maxCanvasDim || canvasHeight > options.maxCanvasDim)) {
+    throw new Error(`rig.json canvas dimensions exceed limit (${options.maxCanvasDim}px)`);
+  }
+
+  const faceTurn = isRecord(raw.faceTurn) &&
+      typeof raw.faceTurn.chinHeight === 'number' &&
+      raw.faceTurn.chinHeight >= 0.5 && raw.faceTurn.chinHeight <= 1.5
+    ? {
+        chinHeight: raw.faceTurn.chinHeight,
+        neckJoin: raw.faceTurn.neckJoin === undefined
+          ? undefined
+          : asPair(raw.faceTurn.neckJoin, 'faceTurn.neckJoin'),
+      }
+    : undefined;
 
   const rawHead = asPair(raw.headPivot, 'headPivot');
   const headPivot: [number, number] =
@@ -187,8 +710,22 @@ export function parseRigManifest(raw: unknown, packId: CharacterId): ParsedRigMa
   const mouthCenter: [number, number] =
     schema === 2 ? rawMouth : toCanvasPixels(rawMouth, canvasWidth, canvasHeight);
 
+  let expressionAxes: ParsedRigManifest['expressionAxes'];
+  if (raw.expressionAxes !== undefined) {
+    if (!isRecord(raw.expressionAxes)) throw new Error('Invalid expressionAxes in rig.json');
+    const openMouth = asNumber(raw.expressionAxes.openMouth, 'expressionAxes.openMouth');
+    const closedMouth = asNumber(raw.expressionAxes.closedMouth, 'expressionAxes.closedMouth');
+    if (Math.abs(openMouth) > 90 || Math.abs(closedMouth) > 90 || eyeLCenter[0] <= eyeRCenter[0]) {
+      throw new Error('Invalid expressionAxes angles or eye centers in rig.json');
+    }
+    expressionAxes = { openMouth, closedMouth };
+  }
+
   if (!Array.isArray(raw.parts) || raw.parts.length === 0) {
     throw new Error('rig.json must include a non-empty parts array');
+  }
+  if (options?.maxParts && raw.parts.length > options.maxParts) {
+    throw new Error(`rig.json parts count (${raw.parts.length}) exceeds limit (${options.maxParts})`);
   }
 
   const legacyLocalPivots =
@@ -209,7 +746,10 @@ export function parseRigManifest(raw: unknown, packId: CharacterId): ParsedRigMa
     const rawPivot = asPair(entry.pivot, `parts[${idx}].pivot`);
     const meshCols = Math.max(1, Math.round(asNumber(entry.meshCols, `parts[${idx}].meshCols`)));
     const meshRows = Math.max(1, Math.round(asNumber(entry.meshRows, `parts[${idx}].meshRows`)));
-    const src = asString(entry.src, `parts[${idx}].src`);
+    const rawPartSrc = asString(entry.src, `parts[${idx}].src`);
+    const src = options?.assetBaseUrl
+      ? resolveRemotePartSrc(rawPartSrc, options.assetBaseUrl, options.rebindSameRepoFloatingUrls)
+      : rawPartSrc;
 
     if (!isRecord(entry.bounds)) {
       throw new Error(`Invalid bounds on part "${id}"`);
@@ -242,13 +782,84 @@ export function parseRigManifest(raw: unknown, packId: CharacterId): ParsedRigMa
       src,
       bounds,
       visible: entry.visible !== false,
-      opacity: typeof entry.opacity === 'number' && Number.isFinite(entry.opacity) ? entry.opacity : 1,
+      opacity: normalizeTongueManifestOpacity(id, normalizeManifestPartOpacity(id, entry.opacity)),
     };
     if (typeof entry.clipBy === 'string' && entry.clipBy.length > 0) {
       meta.clipBy = entry.clipBy;
     }
+    if (entry.grip !== undefined) {
+      const grip = entry.grip;
+      if (!isRecord(grip) || !Array.isArray(grip.at) || grip.at.length !== 2) {
+        throw new Error(`Invalid grip on part "${id}"`);
+      }
+      const part = asString(grip.part, `parts[${idx}].grip.part`);
+      const at = asPair(grip.at, `parts[${idx}].grip.at`);
+      if (part === id || Math.hypot(at[0] - pivotPx[0], at[1] - pivotPx[1]) < 1e-3) {
+        throw new Error(`Invalid grip on part "${id}": target and anchor must be distinct from the part and pivot`);
+      }
+      meta.grip = { part, at };
+    }
+    if (entry.angleOpacity !== undefined) {
+      meta.angleOpacity = parsePartAngleOpacity(entry.angleOpacity, `parts[${idx}].angleOpacity`);
+    }
+    if (entry.zShiftByAngleX !== undefined) {
+      meta.zShiftByAngleX = parsePartZShiftByAngleX(entry.zShiftByAngleX, `parts[${idx}].zShiftByAngleX`);
+    }
+    if (entry.physicsScale !== undefined) {
+      const physicsScale = asNumber(entry.physicsScale, `parts[${idx}].physicsScale`);
+      if (physicsScale < 0 || physicsScale > 2) {
+        throw new Error(`Invalid physicsScale on part "${id}": expected number in [0, 2]`);
+      }
+      meta.physicsScale = physicsScale;
+    }
+    if (entry.attach !== undefined) {
+      if (typeof entry.attach !== 'string' || !VALID_PART_ATTACH.has(entry.attach as PropAttachAnchor)) {
+        throw new Error(`Invalid attach "${String(entry.attach)}" on part "${id}"`);
+      }
+      meta.attach = entry.attach as PropAttachAnchor;
+    }
+    if (entry.overBangs !== undefined) {
+      if (typeof entry.overBangs !== 'boolean') {
+        throw new Error(`Invalid overBangs on part "${id}": expected boolean`);
+      }
+      if (entry.overBangs === false) {
+        meta.overBangs = false;
+      }
+    }
+    if (entry.glowOverlay !== undefined) {
+      if (typeof entry.glowOverlay !== 'boolean') {
+        throw new Error(`Invalid glowOverlay on part "${id}": expected boolean`);
+      }
+      if (entry.glowOverlay) {
+        meta.glowOverlay = true;
+      }
+    }
+    if (entry.glowPhase !== undefined) {
+      const glowPhase = asNumber(entry.glowPhase, `parts[${idx}].glowPhase`);
+      meta.glowPhase = glowPhase;
+    }
     return meta;
   });
+
+  // Grip targets may come after the source part, so check them after all parts are read.
+  for (const source of parts) {
+    const { grip } = source;
+    if (!grip) continue;
+    const targets = parts.filter((p) => p.id === grip.part);
+    if (targets.length !== 1 || targets[0].grip) {
+      throw new Error(`Invalid grip on "${source.id}": expected one unbound target "${grip.part}"`);
+    }
+    const [gx, gy] = grip.at;
+    if (gx < 0 || gy < 0 || gx > canvasWidth || gy > canvasHeight) {
+      throw new Error(`Invalid grip on "${source.id}": point outside canvas`);
+    }
+    for (const part of [source, targets[0]]) {
+      const { x, y, w, h } = part.bounds;
+      if (gx < x || gy < y || gx > x + w || gy > y + h) {
+        throw new Error(`Invalid grip on "${source.id}": point outside "${part.id}" bounds`);
+      }
+    }
+  }
 
   parts.sort((a, b) => a.zIndex - b.zIndex);
 
@@ -263,32 +874,63 @@ export function parseRigManifest(raw: unknown, packId: CharacterId): ParsedRigMa
     parts
   );
 
+  const head9Axis = resolveRigHead9Axis(raw.head9Axis, parts, canvasWidth, canvasHeight);
+
   const hashPayload = [
     packId,
     modelName,
     version,
     `${canvasWidth}x${canvasHeight}`,
     headPivot.join(','),
+    ...(faceTurn ? [JSON.stringify(faceTurn)] : []),
     neckPivot.join(','),
+    ...(expressionAxes ? [eyeLCenter.join(','), eyeRCenter.join(','), mouthCenter.join(','),
+      String(expressionAxes.openMouth), String(expressionAxes.closedMouth)] : []),
     bust ? `${bust.left.join(',')}|${bust.right.join(',')}|${bust.radius.join(',')}|${bust.amount}` : 'nobust',
-    parts.map((p) => `${p.id}:${p.zIndex}:${p.bounds.x},${p.bounds.y},${p.bounds.w},${p.bounds.h}:${p.pivot[0].toFixed(1)},${p.pivot[1].toFixed(1)}:${p.meshCols}x${p.meshRows}:${p.src}:${p.clipBy ?? ''}`).join('|'),
+    fingerprintHead9Axis(head9Axis),
+    parts
+      .map(
+        (p) =>
+          `${p.id}:${p.group}:${p.zIndex}:${p.bounds.x},${p.bounds.y},${p.bounds.w},${p.bounds.h}:${p.pivot[0].toFixed(1)},${p.pivot[1].toFixed(1)}:${p.meshCols}x${p.meshRows}:${p.src}:${p.clipBy ?? ''}${p.grip ? `:${p.grip.part}@${p.grip.at.join(',')}` : ''}${p.angleOpacity ? `:ao(${fingerprintPartAngleOpacity(p.angleOpacity)})` : ''}${p.zShiftByAngleX ? `:zs(${p.zShiftByAngleX.neg},${p.zShiftByAngleX.pos},${p.zShiftByAngleX.threshold})` : ''}${p.physicsScale !== undefined ? `:ps(${p.physicsScale})` : ''}${p.attach ? `:att(${p.attach})` : ''}${p.overBangs === false ? ':ob(0)' : ''}${p.glowOverlay ? ':go(1)' : ''}${p.glowPhase !== undefined ? `:gp(${p.glowPhase})` : ''}`
+      )
+      .join('|'),
   ].join('#');
+
+  const contentHash = fnv1aHash(hashPayload);
+
+  if (options?.cacheTagByRigHash && options.assetBaseUrl) {
+    const normalizedBase = `${options.assetBaseUrl.replace(/\/+$/, '')}/`;
+    const normalizedRepoBase = options.rebindSameRepoFloatingUrls?.targetRepoBaseUrl
+      ? `${options.rebindSameRepoFloatingUrls.targetRepoBaseUrl.replace(/\/+$/, '')}/`
+      : null;
+    for (const part of parts) {
+      const ownedByCurrentRepo =
+        part.src.startsWith(normalizedBase) ||
+        (normalizedRepoBase !== null && part.src.startsWith(normalizedRepoBase));
+      if (ownedByCurrentRepo && !part.src.includes('?') && !part.src.includes('#')) {
+        part.src = `${part.src}?v=${contentHash}`;
+      }
+    }
+  }
 
   return {
     schema: 2,
     packId,
-    contentHash: fnv1aHash(hashPayload),
+    contentHash,
     modelName,
     version,
     canvasWidth,
     canvasHeight,
     headPivot,
+    faceTurn,
     neckPivot,
     eyeLCenter,
     eyeRCenter,
     mouthCenter,
+    ...(expressionAxes ? { expressionAxes } : {}),
     parts,
     bust,
-    capabilities: deriveRigCapabilities(parts, bust),
+    head9Axis,
+    capabilities: deriveRigCapabilities(parts, bust, head9Axis),
   };
 }

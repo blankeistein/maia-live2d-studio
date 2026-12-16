@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-mistral",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 115,
+  "collection": "ai-girls",
+  "accent": "#FAC586",
+  "assetBase": "./characters/ai-mistral",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Mistral 娘",
+      "studioTitle": "Mistral 娘 Studio",
+      "tagline": "AI 娘合集 · 40 件",
+      "featureHint": "红帽法棍：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "Mistral 娘 红帽法棍 mistral AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "Mistral 娘",
+      "studioTitle": "Mistral 娘 Studio",
+      "tagline": "AI 娘合集 · 40 件",
+      "featureHint": "紅帽法棍：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "Mistral 娘 紅帽法棍 mistral AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Mistral-chan",
+      "studioTitle": "Mistral-chan Studio",
+      "tagline": "AI Girls · 40 Parts",
+      "featureHint": "Red Hat & Baguette: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Mistral-chan Red Hat & Baguette mistral AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "Mistral娘",
+      "studioTitle": "Mistral娘 Studio",
+      "tagline": "AI娘コレクション · 40パーツ",
+      "featureHint": "赤帽とバゲット：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "Mistral娘 赤帽とバゲット mistral AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "Mistral 소녀",
+      "studioTitle": "Mistral 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 40파츠",
+      "featureHint": "빨간 모자와 바게트: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "Mistral 소녀 빨간 모자와 바게트 mistral AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

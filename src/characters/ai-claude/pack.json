@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-claude",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 100,
+  "collection": "ai-girls",
+  "accent": "#DF7A4C",
+  "assetBase": "./characters/ai-claude",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Claude 娘",
+      "studioTitle": "Claude 娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "书卷礼裙：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "Claude 娘 书卷礼裙 claude AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "Claude 娘",
+      "studioTitle": "Claude 娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "書卷禮裙：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "Claude 娘 書卷禮裙 claude AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Claude-chan",
+      "studioTitle": "Claude-chan Studio",
+      "tagline": "AI Girls · 41 Parts",
+      "featureHint": "Bookish Gown: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Claude-chan Bookish Gown claude AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "Claude娘",
+      "studioTitle": "Claude娘 Studio",
+      "tagline": "AI娘コレクション · 41パーツ",
+      "featureHint": "本と礼装ドレス：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "Claude娘 本と礼装ドレス claude AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "Claude 소녀",
+      "studioTitle": "Claude 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 41파츠",
+      "featureHint": "책과 예복 드레스: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "Claude 소녀 책과 예복 드레스 claude AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

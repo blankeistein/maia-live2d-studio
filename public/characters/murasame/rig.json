@@ -1,0 +1,1177 @@
+{
+  "schema": 2,
+  "modelName": "murasame-takumihime-native-rgba",
+  "version": "1.0.0",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432.0,
+    314.0
+  ],
+  "neckPivot": [
+    432.0,
+    340.0
+  ],
+  "eyeLCenter": [
+    466.0,
+    238.0
+  ],
+  "eyeRCenter": [
+    398.0,
+    238.0
+  ],
+  "mouthCenter": [
+    432.0,
+    292.0
+  ],
+  "bust": {
+    "left": [
+      470,
+      480
+    ],
+    "right": [
+      394,
+      480
+    ],
+    "radius": [
+      46,
+      52
+    ],
+    "amount": 0.85
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432.0,
+        250.0
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/murasame/parts/back_hair.png",
+      "bounds": {
+        "x": 316,
+        "y": 84,
+        "w": 232,
+        "h": 295
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ribbon_R",
+      "name": "Rear Ribbon Tail R",
+      "nameZh": "后腰缎带右",
+      "group": "accessory",
+      "zIndex": 1,
+      "pivot": [
+        364.0,
+        588.0
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/murasame/parts/ribbon_R.png",
+      "bounds": {
+        "x": 354,
+        "y": 552,
+        "w": 70,
+        "h": 197
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Puff Sleeve",
+      "nameZh": "右臂与泡泡袖",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        358.0,
+        412.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/murasame/parts/arm_R.png",
+      "bounds": {
+        "x": 217,
+        "y": 384,
+        "w": 189,
+        "h": 425
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Puff Sleeve",
+      "nameZh": "左臂与泡泡袖",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        506.0,
+        412.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/murasame/parts/arm_L.png",
+      "bounds": {
+        "x": 458,
+        "y": 384,
+        "w": 192,
+        "h": 425
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body, Neck, Tights & Boots",
+      "nameZh": "躯干、延伸颈、黑丝与短靴",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432.0,
+        560.0
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/murasame/parts/body_inner.png",
+      "bounds": {
+        "x": 338,
+        "y": 275,
+        "w": 188,
+        "h": 864
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432.0,
+        318.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/neck_shadow.png",
+      "bounds": {
+        "x": 388,
+        "y": 285,
+        "w": 93,
+        "h": 80
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Skirt & Apron Hem",
+      "nameZh": "百褶裙与围裙下摆",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432.0,
+        584.0
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/murasame/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 200,
+        "y": 558,
+        "w": 464,
+        "h": 359
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Bodice, High Collar & Apron Bib",
+      "nameZh": "上衣、高领与围裙胸襟",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        432.0,
+        445.0
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/murasame/parts/jacket_torso.png",
+      "bounds": {
+        "x": 335,
+        "y": 323,
+        "w": 195,
+        "h": 275
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_R",
+      "name": "Right Harness Strap",
+      "nameZh": "右侧背带",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        380.0,
+        400.0
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/murasame/parts/strap_R.png",
+      "bounds": {
+        "x": 360,
+        "y": 380,
+        "w": 56,
+        "h": 190
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_L",
+      "name": "Left Harness Strap",
+      "nameZh": "左侧背带",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        484.0,
+        400.0
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/murasame/parts/strap_L.png",
+      "bounds": {
+        "x": 448,
+        "y": 380,
+        "w": 56,
+        "h": 190
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hip_pouch_L",
+      "name": "Hip Pouch & UNIT-04 Tag",
+      "nameZh": "腰包与 UNIT-04 标识牌",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        508.0,
+        620.0
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./characters/murasame/parts/hip_pouch_L.png",
+      "bounds": {
+        "x": 482,
+        "y": 601,
+        "w": 79,
+        "h": 207
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "bow_head_L",
+      "name": "Silver Head Bow",
+      "nameZh": "银色发结",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        548.0,
+        196.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/murasame/parts/bow_head_L.png",
+      "bounds": {
+        "x": 502,
+        "y": 166,
+        "w": 96,
+        "h": 83
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ribbon_L",
+      "name": "Rear Ribbon Tail L",
+      "nameZh": "后腰缎带左",
+      "group": "accessory",
+      "zIndex": 12,
+      "pivot": [
+        500.0,
+        588.0
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/murasame/parts/ribbon_L.png",
+      "bounds": {
+        "x": 439,
+        "y": 552,
+        "w": 71,
+        "h": 197
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        354.0,
+        240.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/ear_R.png",
+      "bounds": {
+        "x": 320,
+        "y": 198,
+        "w": 49,
+        "h": 77
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 14,
+      "pivot": [
+        510.0,
+        240.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/ear_L.png",
+      "bounds": {
+        "x": 495,
+        "y": 198,
+        "w": 49,
+        "h": 76
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "面部基底",
+      "group": "head",
+      "zIndex": 15,
+      "pivot": [
+        432.0,
+        238.0
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/murasame/parts/face_base.png",
+      "bounds": {
+        "x": 326,
+        "y": 78,
+        "w": 212,
+        "h": 252
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻尖",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        432.0,
+        274.0
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/nose.png",
+      "bounds": {
+        "x": 419,
+        "y": 255,
+        "w": 31,
+        "h": 32
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera (Stencil)",
+      "nameZh": "右眼白（遮罩）",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        398.0,
+        238.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 361,
+        "y": 209,
+        "w": 73,
+        "h": 61
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera (Stencil)",
+      "nameZh": "左眼白（遮罩）",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        466.0,
+        238.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 430,
+        "y": 209,
+        "w": 73,
+        "h": 61
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        398.0,
+        238.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/murasame/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 369,
+        "y": 213,
+        "w": 57,
+        "h": 58
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        466.0,
+        238.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/murasame/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 438,
+        "y": 213,
+        "w": 57,
+        "h": 58
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub Highlight",
+      "nameZh": "右副高光",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        398.0,
+        238.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 375,
+        "y": 235,
+        "w": 28,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub Highlight",
+      "nameZh": "左副高光",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        466.0,
+        238.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 461,
+        "y": 235,
+        "w": 28,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右主高光",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        398.0,
+        238.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 389,
+        "y": 213,
+        "w": 34,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左主高光",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        466.0,
+        238.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 441,
+        "y": 213,
+        "w": 34,
+        "h": 36
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Overlay",
+      "nameZh": "右星芒叠加",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        398.0,
+        238.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 375,
+        "y": 218,
+        "w": 47,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Overlay",
+      "nameZh": "左星芒叠加",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        466.0,
+        238.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 442,
+        "y": 218,
+        "w": 47,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        398.0,
+        240.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 371,
+        "y": 239,
+        "w": 48,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        466.0,
+        240.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 445,
+        "y": 239,
+        "w": 48,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        398.0,
+        232.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 355,
+        "y": 202,
+        "w": 79,
+        "h": 52
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        466.0,
+        232.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 430,
+        "y": 202,
+        "w": 80,
+        "h": 52
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右双眼皮褶",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        398.0,
+        220.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 375,
+        "y": 201,
+        "w": 44,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左双眼皮褶",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        466.0,
+        220.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 445,
+        "y": 201,
+        "w": 44,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右闭眼",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        398.0,
+        238.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 367,
+        "y": 229,
+        "w": 64,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左闭眼",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        466.0,
+        238.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 434,
+        "y": 229,
+        "w": 63,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity (Stencil)",
+      "nameZh": "口腔（遮罩）",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432.0,
+        292.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/murasame/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 411,
+        "y": 278,
+        "w": 42,
+        "h": 38
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        432.0,
+        296.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 414,
+        "y": 283,
+        "w": 36,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上齿",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        432.0,
+        287.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 413,
+        "y": 279,
+        "w": 38,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "张口唇线",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        432.0,
+        292.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/murasame/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 409,
+        "y": 276,
+        "w": 46,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout / O Mouth",
+      "nameZh": "嘟嘴 / O 口",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        432.0,
+        292.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/mouth_pout.png",
+      "bounds": {
+        "x": 416,
+        "y": 280,
+        "w": 33,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Smile",
+      "nameZh": "抿唇微笑",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        432.0,
+        292.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/mouth_closed.png",
+      "bounds": {
+        "x": 408,
+        "y": 281,
+        "w": 48,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        398.0,
+        206.0
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/brow_R.png",
+      "bounds": {
+        "x": 365,
+        "y": 187,
+        "w": 66,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        466.0,
+        206.0
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/murasame/parts/brow_L.png",
+      "bounds": {
+        "x": 433,
+        "y": 187,
+        "w": 66,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Lock",
+      "nameZh": "右侧发",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        352.0,
+        240.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/murasame/parts/hair_side_R.png",
+      "bounds": {
+        "x": 311,
+        "y": 141,
+        "w": 67,
+        "h": 200
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Lock",
+      "nameZh": "左侧发",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        512.0,
+        240.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/murasame/parts/hair_side_L.png",
+      "bounds": {
+        "x": 486,
+        "y": 141,
+        "w": 67,
+        "h": 200
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs & Crown",
+      "nameZh": "前刘海与头顶",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        432.0,
+        132.0
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/murasame/parts/hair_bangs.png",
+      "bounds": {
+        "x": 323,
+        "y": 81,
+        "w": 223,
+        "h": 120
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge Strand",
+      "nameZh": "呆毛",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        432.0,
+        92.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/murasame/parts/ahoge.png",
+      "bounds": {
+        "x": 367,
+        "y": 25,
+        "w": 93,
+        "h": 91
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "prop_unit_tag",
+      "name": "UNIT-04 Credential",
+      "nameZh": "UNIT-04 工牌",
+      "group": "accessory",
+      "zIndex": 47,
+      "pivot": [
+        664.0,
+        206.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/murasame/parts/prop_unit_tag.png",
+      "bounds": {
+        "x": 620,
+        "y": 163,
+        "w": 89,
+        "h": 126
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_t_particle_alert",
+      "name": "T-Particle Alert",
+      "nameZh": "T 粒子警报",
+      "group": "accessory",
+      "zIndex": 48,
+      "pivot": [
+        196.0,
+        208.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/murasame/parts/prop_t_particle_alert.png",
+      "bounds": {
+        "x": 122,
+        "y": 151,
+        "w": 156,
+        "h": 118
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_old_photo",
+      "name": "Old Photograph",
+      "nameZh": "旧照片",
+      "group": "accessory",
+      "zIndex": 49,
+      "pivot": [
+        250.0,
+        700.0
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/murasame/parts/prop_old_photo.png",
+      "bounds": {
+        "x": 544,
+        "y": 681,
+        "w": 98,
+        "h": 106
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_paintbrush",
+      "name": "Paintbrush",
+      "nameZh": "画笔",
+      "group": "accessory",
+      "zIndex": 50,
+      "pivot": [
+        640.0,
+        690.0
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/murasame/parts/prop_paintbrush.png",
+      "bounds": {
+        "x": 245,
+        "y": 658,
+        "w": 61,
+        "h": 155
+      },
+      "visible": false,
+      "opacity": 1
+    }
+  ]
+}

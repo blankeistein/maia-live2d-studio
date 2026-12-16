@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-kimi",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 110,
+  "collection": "ai-girls",
+  "accent": "#5B5170",
+  "assetBase": "./characters/ai-kimi",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Kimi 娘",
+      "studioTitle": "Kimi 娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "月夜长裙：头发、裙摆随动作摆动，支持眨眼、口型同步与星星眼",
+      "keywords": "Kimi 娘 月夜长裙 kimi AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "Kimi 娘",
+      "studioTitle": "Kimi 娘 Studio",
+      "tagline": "AI 娘合集 · 41 件",
+      "featureHint": "月夜長裙：頭髮、裙擺隨動作擺動，支援眨眼、口型同步與星星眼",
+      "keywords": "Kimi 娘 月夜長裙 kimi AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "Kimi-chan",
+      "studioTitle": "Kimi-chan Studio",
+      "tagline": "AI Girls · 41 Parts",
+      "featureHint": "Moonlit Gown: hair and skirt sway as she moves, with blinking, lip sync and starry eyes",
+      "keywords": "Kimi-chan Moonlit Gown kimi AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "Kimi娘",
+      "studioTitle": "Kimi娘 Studio",
+      "tagline": "AI娘コレクション · 41パーツ",
+      "featureHint": "月夜のドレス：髪とスカートが揺れ、まばたき・リップシンク・星目に対応",
+      "keywords": "Kimi娘 月夜のドレス kimi AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "Kimi 소녀",
+      "studioTitle": "Kimi 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 41파츠",
+      "featureHint": "달밤 드레스: 머리카락과 치마가 흔들리고 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "Kimi 소녀 달밤 드레스 kimi AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

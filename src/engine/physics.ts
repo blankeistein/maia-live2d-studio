@@ -3,25 +3,25 @@ import {
   type ParamValues,
   type PhysicsConfig,
   type PhysicsExternalForce,
-} from '../types/live2d';
-import { MultiPendulumChain } from './bezierWarp';
+} from '../types/live2d.ts';
+import { MultiPendulumChain } from './bezierWarp.ts';
 
 /**
- * Commercial Live2D Physics3 Engine
+ * WebGL2 Coupled Pendulum Physics Engine
  *
- * Implements coupled multi-stage pendulum chains (Live2D Cubism Physics3 spec):
- * - 2-step Bangs chain
- * - 3-step Side Hair chain (mid + trailing sky-cyan tips)
- * - 3-step Back Hair chain (mid + trailing fluffy tips)
- * - 2-step High-Bounce Ahoge chain
- * - 2-step Cybernetic Cat-Ear metallic spring
- * - 2D Liquid "Eye Jelly" X/Y wobble oscillator (for glossy iris highlights)
- * - High-frequency Outer Eyelash Wing micro-wiggle
- * - 2-step Heavy Pleated Skirt cloth pendulum
- * - 3-step Light Dangling Ribbon & Hip Pouch pendulum
- * - 3-step Aquatic Whale Tail coupled S-wave pendulum (Dafeiyu)
- * - Smooth Shoulder/Sleeve Arm follow-through
- * - 2D under-damped Bust spring (drives the renderer's local chest mesh-deform field)
+ * Implements 11 coupled damped spring-pendulum chains plus a 2D bust spring:
+ * - 1-stage front bangs chain
+ * - 2-stage side hair chain (mid + trailing tips)
+ * - 2-stage back hair chain (mid + trailing tips)
+ * - 1-stage ahoge spring chain
+ * - 1-stage articulated head ear / headgear spring
+ * - 2D "Eye Jelly" X/Y wobble oscillator (two 1-stage chains for iris highlights)
+ * - 1-stage high-frequency outer eyelash micro-wiggle
+ * - 1-stage heavy skirt cloth pendulum
+ * - 2-stage light dangling ribbon & accessory pendulum
+ * - 3-stage articulated tail coupled S-wave pendulum
+ * - Smooth shoulder/sleeve arm follow-through
+ * - 2D under-damped bust spring (drives the renderer's local chest mesh-deform field)
  */
 export class Live2DPhysicsEngine {
   private hairFrontChain = new MultiPendulumChain([
@@ -67,7 +67,7 @@ export class Live2DPhysicsEngine {
     { length: 1.4, reaction: 1.35, damping: 3.1, stiffness: 26, scale: 1.2 },
   ]);
 
-  private whaleTailChain = new MultiPendulumChain([
+  private tailChain = new MultiPendulumChain([
     { length: 1.05, reaction: 0.9, damping: 3.4, stiffness: 28, scale: 0.85 },
     { length: 1.35, reaction: 1.15, damping: 2.8, stiffness: 22, scale: 1.05 },
     { length: 1.65, reaction: 1.35, damping: 2.3, stiffness: 17, scale: 1.2 },
@@ -86,6 +86,9 @@ export class Live2DPhysicsEngine {
   private prevAngleZ = 0;
   private prevBodyX = 0;
   private prevBodyZ = 0;
+  private prevPosX = 0;
+  private prevPosY = 0;
+  private prevPosZ = 0;
   private prevGazeX = 0;
   private prevGazeY = 0;
   private prevEyeOpen = 1;
@@ -108,7 +111,7 @@ export class Live2DPhysicsEngine {
     this.lashWiggleChain.reset();
     this.skirtChain.reset();
     this.ribbonChain.reset();
-    this.whaleTailChain.reset();
+    this.tailChain.reset();
     this.bustX = 0;
     this.bustVX = 0;
     this.bustY = 0;
@@ -137,10 +140,10 @@ export class Live2DPhysicsEngine {
       out.ParamBreath = Math.min(1, Math.max(0, wave * Math.min(1.4, config.breathAmp)));
     }
 
-    // 2. Cybernetic Cat-Ear LED subtle alive pulse
-    if (config.ledPulse) {
-      const pulse = 0.09 * Math.sin(this.elapsed * 2.55) + 0.03 * Math.sin(this.elapsed * 5.2);
-      out.ParamCatEarGlow = Math.max(0, Math.min(1.5, out.ParamCatEarGlow + pulse));
+    // 2. Optional emissive ear / headgear glow pulse (stays off when glow slider is at 0)
+    if (config.ledPulse && out.ParamCatEarGlow > 0.01) {
+      const pulse = 0.16 * Math.sin(this.elapsed * 2.4) + 0.06 * Math.sin(this.elapsed * 5.3);
+      out.ParamCatEarGlow = Math.max(0.05, Math.min(1.5, out.ParamCatEarGlow + pulse));
     }
 
     // 3. Natural Asymmetric Anime Auto-Blink (occasional double-blink!)
@@ -171,9 +174,12 @@ export class Live2DPhysicsEngine {
       }
     }
 
-    // 4. Multi-Stage Coupled Pendulum Physics3 Simulation
+    // 4. Multi-Stage Coupled Pendulum Physics Simulation
     if (config.enabled) {
       const avgEyeOpen = (out.ParamEyeLOpen + out.ParamEyeROpen) * 0.5;
+      const curPosX = Number.isFinite(out.ParamBodyPosX) ? out.ParamBodyPosX : 0;
+      const curPosY = Number.isFinite(out.ParamBodyPosY) ? out.ParamBodyPosY : 0;
+      const curPosZ = Number.isFinite(out.ParamBodyPosZ) ? out.ParamBodyPosZ : 0;
       if (!this.prevInitialized) {
         this.prevAngleX = out.ParamAngleX;
         this.prevAngleY = out.ParamAngleY;
@@ -181,6 +187,9 @@ export class Live2DPhysicsEngine {
         this.prevBodyX = out.ParamBodyAngleX;
         this.prevBodyZ = out.ParamBodyAngleZ;
         this.prevBodyY = out.ParamBodyAngleY;
+        this.prevPosX = curPosX;
+        this.prevPosY = curPosY;
+        this.prevPosZ = curPosZ;
         this.prevBreath = out.ParamBreath;
         this.prevGazeX = out.ParamEyeBallX;
         this.prevGazeY = out.ParamEyeBallY;
@@ -192,6 +201,9 @@ export class Live2DPhysicsEngine {
       const vz = (out.ParamAngleZ - this.prevAngleZ) / dt;
       const vbx = (out.ParamBodyAngleX - this.prevBodyX) / dt;
       const vbz = (out.ParamBodyAngleZ - this.prevBodyZ) / dt;
+      const vpx = Math.max(-8, Math.min(8, (curPosX - this.prevPosX) / dt));
+      const vpy = Math.max(-8, Math.min(8, (curPosY - this.prevPosY) / dt));
+      const vpz = Math.max(-8, Math.min(8, (curPosZ - this.prevPosZ) / dt));
       const vgx = (out.ParamEyeBallX - this.prevGazeX) / dt;
       const vgy = (out.ParamEyeBallY - this.prevGazeY) / dt;
       const vEyeOpen = (avgEyeOpen - this.prevEyeOpen) / dt;
@@ -223,9 +235,11 @@ export class Live2DPhysicsEngine {
           ? Math.max(-1.5, Math.min(1.5, externalForce.impulseY))
           : 0;
 
+      // Static gravity in the rolled head/body frame (+AngleZ / +BodyAngleZ rotate clockwise
+      // in +Y-down canvas space, so world gravity (0, +1) projects onto +X — matching stepBust).
       const headGravityTilt =
-        (-out.ParamAngleZ / 30) * 0.72 + (-out.ParamBodyAngleZ / 15) * 0.35 + extGravX * 0.55;
-      const hairImpulse = (-vx * 0.017 - vz * 0.025 - vbz * 0.032) * 16 - extImpX * 14;
+        (out.ParamAngleZ / 30) * 0.72 + (out.ParamBodyAngleZ / 15) * 0.35 + extGravX * 0.72;
+      const hairImpulse = (-vx * 0.017 - vz * 0.025 - vbz * 0.032) * 16 - vpx * 7.5 - extImpX * 14;
 
       // Front Bangs
       this.hairFrontChain.stepInto(
@@ -238,7 +252,7 @@ export class Live2DPhysicsEngine {
       );
       out.ParamHairFront = this.stageScratch[0];
 
-      // Side Hair 2-Stage Coupled Chain (Mid -> Sky-Cyan Tips cascading lag!)
+      // Side Hair 2-Stage Coupled Chain (mid -> tips cascading lag)
       this.hairSideChain.stepInto(
         dt,
         headGravityTilt + breeze1,
@@ -262,9 +276,15 @@ export class Live2DPhysicsEngine {
       out.ParamHairBack1 = this.stageScratch[0];
       out.ParamHairBack2 = this.stageScratch[1];
 
-      // Bouncy Ahoge reacts delightfully to nods, head rolls, breathing & happy emotions!
-      const happyPerk = ((out.ParamEyeLSmile + out.ParamEyeRSmile) * 0.5) * 0.2;
-      const ahogeImpulse = (-vx * 0.024 - vz * 0.038 + vy * 0.022) * 18 - extImpX * 16 + extImpY * 14;
+      // Bouncy Ahoge reacts delightfully to nods, head rolls, breathing & happy/starry emotions!
+      const happyPerk = ((out.ParamEyeLSmile + out.ParamEyeRSmile) * 0.5) * 0.2 + out.ParamEyeStarry * 0.28;
+      const ahogeImpulse =
+        (-vx * 0.024 - vz * 0.038 + vy * 0.022) * 18 -
+        vpx * 9.0 +
+        vpy * 6.5 +
+        vpz * 3.2 -
+        extImpX * 16 +
+        extImpY * 14;
       this.ahogeChain.stepInto(
         dt,
         headGravityTilt * 0.85 + breeze1 * 1.6 + happyPerk,
@@ -275,15 +295,17 @@ export class Live2DPhysicsEngine {
       );
       out.ParamAhoge = this.stageScratch[0];
 
-      // Cybernetic Cat Ears / Dafeiyu Head Fins
-      const earImpulse = (-vy * 0.036 + Math.abs(vz) * 0.014) * 20 * config.earBounce + extImpY * 14 * config.earBounce;
+      // Articulated Head Ears / Headgear Fins
+      const earImpulse =
+        ((-vy * 0.036 + Math.abs(vz) * 0.014) * 20 + vpy * 7.5 + vpz * 3.8 + extImpY * 14) * config.earBounce;
       const earTarget = (out.ParamBreath - 0.5) * 0.14 * config.earBounce + extGravY * 0.16 * config.earBounce;
       this.catEarChain.stepInto(dt, earTarget, earImpulse, kMult, dMult, this.stageScratch);
       out.ParamCatEarBounce = this.stageScratch[0];
 
       // Eye Jelly 2D Liquid Wobble (driven by gaze flicks, head movement, and blink bounce!)
-      const jellyImpulseX = (-vgx * 0.95 - vx * 0.016 - vz * 0.018) * 18 * jellyMult - extImpX * 12 * jellyMult;
-      const jellyImpulseY = (-vgy * 0.95 + vy * 0.018 + vEyeOpen * 0.55) * 18 * jellyMult + extImpY * 12 * jellyMult;
+      const jellyImpulseX = ((-vgx * 0.95 - vx * 0.016 - vz * 0.018) * 18 - vpx * 5.0 - extImpX * 12) * jellyMult;
+      const jellyImpulseY =
+        ((-vgy * 0.95 + vy * 0.018 + vEyeOpen * 0.55) * 18 + vpy * 4.5 + vpz * 2.2 + extImpY * 12) * jellyMult;
       this.eyeJellyXChain.stepInto(dt, 0, jellyImpulseX, 1.0, 0.85, this.stageScratch);
       out.ParamEyeJellyX = this.stageScratch[0];
       this.eyeJellyYChain.stepInto(dt, 0, jellyImpulseY, 1.0, 0.85, this.stageScratch);
@@ -296,8 +318,8 @@ export class Live2DPhysicsEngine {
 
       // Pleated Skirt Heavy Cloth Sway (driven by body turn, lean, and head follow-through)
       const bodyGravityTilt =
-        (-out.ParamBodyAngleZ / 12) * 0.85 + (-out.ParamBodyAngleX / 15) * 0.25 + extGravX * 0.48;
-      const clothImpulse = (-vbx * 0.042 - vbz * 0.055 - vx * 0.008) * 18 * clothMult - extImpX * 16 * clothMult;
+        (out.ParamBodyAngleZ / 12) * 0.52 + (-out.ParamBodyAngleX / 15) * 0.25 + extGravX * 0.68;
+      const clothImpulse = ((-vbx * 0.042 - vbz * 0.055 - vx * 0.008) * 18 - vpx * 9.5 - extImpX * 16) * clothMult;
       this.skirtChain.stepInto(
         dt,
         (bodyGravityTilt + breeze2 * 0.65) * clothMult,
@@ -308,7 +330,7 @@ export class Live2DPhysicsEngine {
       );
       out.ParamSkirtSway = this.stageScratch[0];
 
-      // Dangling Tech Ribbons & Hip Pouch 2-Stage Chain
+      // Dangling Ribbons & Accessories 2-Stage Chain
       this.ribbonChain.stepInto(
         dt,
         (bodyGravityTilt * 1.15 + breeze1 * 1.25) * clothMult,
@@ -319,16 +341,16 @@ export class Live2DPhysicsEngine {
       );
       out.ParamRibbonSway = this.stageScratch[1];
 
-      // Dafeiyu 3-Stage Aquatic Whale Tail S-Wave Pendulum (BodyAngleX/Z + gentle breath buoyancy)
-      const aquaticWave =
+      // 3-Stage Articulated Tail S-Wave Pendulum (BodyAngleX/Z + gentle breath sway)
+      const tailWave =
         Math.sin(this.elapsed * 1.35) * 0.14 +
         Math.sin(this.elapsed * 0.68 + 1.1) * 0.06 +
         (out.ParamBreath - 0.5) * 0.12;
       const tailGravityTarget =
-        ((-out.ParamBodyAngleZ / 12) * 0.72 + (-out.ParamBodyAngleX / 15) * 0.45 + extGravX * 0.42) * clothMult +
-        aquaticWave * (0.65 + 0.35 * clothMult);
-      const tailImpulse = (-vbx * 0.048 - vbz * 0.052) * 16 * clothMult - extImpX * 14 * clothMult;
-      this.whaleTailChain.stepInto(
+        ((out.ParamBodyAngleZ / 12) * 0.48 + (-out.ParamBodyAngleX / 15) * 0.25 + extGravX * 0.65) * clothMult +
+        tailWave * (0.65 + 0.35 * clothMult);
+      const tailImpulse = ((-vbx * 0.048 - vbz * 0.052) * 16 - vpx * 8.5 - extImpX * 14) * clothMult;
+      this.tailChain.stepInto(
         dt,
         tailGravityTarget,
         tailImpulse,
@@ -338,7 +360,7 @@ export class Live2DPhysicsEngine {
       );
       out.ParamTailSway = Math.max(-1.2, Math.min(1.2, this.stageScratch[2]));
 
-      this.stepBust(dt, out, config, vx, vy, vbx, vbz, extGravX, extGravY, extImpX, extImpY);
+      this.stepBust(dt, out, config, vx, vy, vbx, vbz, vpx, vpy, vpz, extGravX, extGravY, extImpX, extImpY);
     } else {
       // Drop the spring state too, so re-enabling starts from rest instead of a frozen jolt.
       this.bustX = this.bustVX = this.bustY = this.bustVY = 0;
@@ -352,6 +374,9 @@ export class Live2DPhysicsEngine {
     this.prevBodyX = out.ParamBodyAngleX;
     this.prevBodyZ = out.ParamBodyAngleZ;
     this.prevBodyY = out.ParamBodyAngleY;
+    this.prevPosX = Number.isFinite(out.ParamBodyPosX) ? out.ParamBodyPosX : 0;
+    this.prevPosY = Number.isFinite(out.ParamBodyPosY) ? out.ParamBodyPosY : 0;
+    this.prevPosZ = Number.isFinite(out.ParamBodyPosZ) ? out.ParamBodyPosZ : 0;
     this.prevBreath = out.ParamBreath;
     this.prevGazeX = out.ParamEyeBallX;
     this.prevGazeY = out.ParamEyeBallY;
@@ -376,6 +401,9 @@ export class Live2DPhysicsEngine {
     vy: number,
     vbx: number,
     vbz: number,
+    vpx = 0,
+    vpy = 0,
+    vpz = 0,
     extGravX = 0,
     extGravY = 0,
     extImpX = 0,
@@ -398,10 +426,10 @@ export class Live2DPhysicsEngine {
     const kX = 118 / (soft * soft);
     const c = 5.2 / soft;
 
-    // Chest rises with BodyAngleY / inhale → tissue lags downward (+Y).
-    let fy = vby * 2.7 + vBreath * 13 + vy * 0.3 + extImpY * 22;
-    // Chest swings toward +X with BodyAngleX / +roll → tissue lags toward −X.
-    let fx = -vbx * 1.45 - vbz * 1.8 - vx * 0.25 - extImpX * 18;
+    // Chest rises with BodyAngleY / BodyPosY / inhale → tissue lags downward (+Y).
+    let fy = vby * 2.7 + vBreath * 13 + vy * 0.3 + vpy * 18 + vpz * 11 + extImpY * 22;
+    // Chest swings toward +X with BodyAngleX / BodyPosX / +roll → tissue lags toward −X.
+    let fx = -vbx * 1.45 - vbz * 1.8 - vx * 0.25 - vpx * 16 - extImpX * 18;
     // Clamp tracker spikes so a single noisy frame can't fling the mesh.
     const fyMax = kY * 1.4;
     const fxMax = kX * 1.4;

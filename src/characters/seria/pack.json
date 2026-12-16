@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "seria",
+  "creator": { "name": "YOUTH368", "url": "https://github.com/YOUTH368" },
+  "order": 12,
+  "accent": "#8B5CF6",
+  "assetBase": "./characters/seria",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": ["avatar.png", "parts/face_base.png"],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.065,
+      "offsetY": 6.5
+    },
+    "eyeGaze": {
+      "irisX": 4,
+      "irisUpY": 2.5,
+      "irisDownY": 2.6,
+      "pupilX": 4,
+      "pupilUpY": 2.5,
+      "pupilDownY": 2.6,
+      "highlightMainX": 4.3,
+      "highlightMainY": 2.7,
+      "highlightSubX": 3.7,
+      "highlightSubY": 2.3
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "塞莉娅",
+      "studioTitle": "塞莉娅 Studio",
+      "tagline": "白紫非对称哥特礼服 · 84 件全身精模",
+      "featureHint": "原画比例 84 层，独立眼睑高光、玫瑰花饰麻花辫、5 层裙摆与全身过膝袜",
+      "keywords": "塞莉娅 换塞莉娅 吸血鬼小姐 seria vampire 吸血鬼 哥特 白紫 礼服 红瞳 虎牙 蝙蝠 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "塞莉婭",
+      "studioTitle": "塞莉婭 Studio",
+      "tagline": "白紫非對稱哥德禮服 · 84 件全身精模",
+      "featureHint": "原畫比例 84 層，獨立眼瞼高光、玫瑰花飾麻花辮、5 層裙擺與全身過膝襪",
+      "keywords": "塞莉婭 換塞莉婭 吸血鬼小姐 seria vampire 吸血鬼 哥德 白紫 禮服 紅瞳 虎牙 蝙蝠 換角色 switch character"
+    },
+    "en": {
+      "name": "Seria",
+      "studioTitle": "Seria Studio",
+      "tagline": "Asymmetric Violet & Ivory Gothic Dress · 84 Parts",
+      "featureHint": "Reference proportions with 84 layers, independent eyelids, rose-tied braid, 5-tier skirt & full legs",
+      "keywords": "seria vampire gothic purple silver fang bat rose chains switch character"
+    },
+    "ja": {
+      "name": "セリア",
+      "studioTitle": "セリア Studio",
+      "tagline": "白紫アシンメトリーゴシックドレス · 84パーツ",
+      "featureHint": "原画比率84層、独立まぶた・バラ髪飾り付き三つ編み・5段スカート＆全身ニーソ",
+      "keywords": "セリア seria 吸血鬼 ヴァンパイア ゴシック 八重歯 蝙蝠 キャラ切替"
+    },
+    "ko": {
+      "name": "세리아",
+      "studioTitle": "세리아 Studio",
+      "tagline": "백자색 비대칭 고딕 드레스 · 84파츠",
+      "featureHint": "원화 비율 84레이어, 독립 눈꺼풀·장미 머리끈 땋은 머리·5단 스커트 및 전신 스타킹",
+      "keywords": "세리아 seria 뱀파이어 흡혈귀 고딕 송곳니 박쥐 캐릭터 전환"
+    }
+  }
+}

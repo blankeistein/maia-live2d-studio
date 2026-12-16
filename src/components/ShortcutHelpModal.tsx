@@ -1,3 +1,4 @@
+import { useModalDialog } from '../hooks/useModalDialog';
 import React from 'react';
 import { Keyboard, X } from 'lucide-react';
 import { useI18n } from '../i18n/translations';
@@ -12,15 +13,16 @@ export const ShortcutHelpModal: React.FC<ShortcutHelpModalProps> = React.memo(({
   const { locale, t } = useI18n();
   const extras = useStudioExtras(locale);
 
+  const dialog = useModalDialog(open);
+  const apple = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
   if (!open) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialog}
       aria-label={extras.shortcutsTitle}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(10, 15, 28, 0.44)', backdropFilter: 'blur(6px)' }}
+      className="studio-keyboard-dialog items-center p-4"
+      onCancel={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -68,7 +70,7 @@ export const ShortcutHelpModal: React.FC<ShortcutHelpModalProps> = React.memo(({
               <div className="flex items-center gap-1 shrink-0">
                 {item.keys.map((k, ki) => (
                   <kbd key={ki} className="studio-kbd">
-                    {k}
+                    {k === '⌘' && !apple ? 'Ctrl' : k}
                   </kbd>
                 ))}
               </div>
@@ -83,6 +85,6 @@ export const ShortcutHelpModal: React.FC<ShortcutHelpModalProps> = React.memo(({
           {extras.shortcutPressHint}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 });

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "moling",
+  "creator": { "name": "LLL", "url": "https://github.com/Misakago/langcore-live2d-studio/issues/178" },
+  "order": 11,
+  "accent": "#A92945",
+  "assetBase": "./characters/moling",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": ["avatar.png", "parts/face_base.png"],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": { "alpha": 0.12, "offsetY": 6 }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "墨铃",
+      "studioTitle": "墨铃 Studio",
+      "tagline": "红瞳猫耳 · 白衣红边",
+      "featureHint": "黑色短发、绒球发带与箭头尾巴",
+      "keywords": "墨铃 猫耳 红眼 红瞳 白衣 红发带 moling"
+    },
+    "zh-TW": {
+      "name": "墨鈴",
+      "studioTitle": "墨鈴 Studio",
+      "tagline": "紅瞳貓耳 · 白衣紅邊",
+      "featureHint": "黑色短髮、絨球髮帶與箭頭尾巴",
+      "keywords": "墨鈴 貓耳 紅眼 紅瞳 白衣 紅髮帶 moling"
+    },
+    "en": {
+      "name": "Moling",
+      "studioTitle": "Moling Studio",
+      "tagline": "Crimson eyes and cat ears",
+      "featureHint": "Black bob, pom-pom ribbons, and an arrow-tipped tail",
+      "keywords": "moling cat ears red eyes white dress ribbon tail"
+    },
+    "ja": {
+      "name": "モーリン",
+      "studioTitle": "モーリン Studio",
+      "tagline": "赤い瞳と猫耳、赤縁の白い衣装",
+      "featureHint": "黒髪ボブ、ポンポン付きリボンと矢じり形のしっぽ",
+      "keywords": "モーリン 猫耳 赤い瞳 白い衣装 リボン moling"
+    },
+    "ko": {
+      "name": "모링",
+      "studioTitle": "모링 Studio",
+      "tagline": "붉은 눈과 고양이 귀, 붉은 테두리의 흰 의상",
+      "featureHint": "검은 단발, 폼폼 리본, 화살촉 모양 꼬리",
+      "keywords": "모링 고양이 귀 붉은 눈 흰 의상 리본 꼬리 moling"
+    }
+  }
+}

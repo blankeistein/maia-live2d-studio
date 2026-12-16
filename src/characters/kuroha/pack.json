@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "kuroha",
+  "creator": { "name": "sukecom", "url": "https://github.com/sukecom-code" },
+  "order": 9,
+  "accent": "#DC2626",
+  "assetBase": "./characters/kuroha",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 6.0
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "黑羽",
+      "studioTitle": "黑羽 Studio",
+      "tagline": "力量系黑发红瞳 · 38 件精拆模型",
+      "featureHint": "双段发丝摆动、柔体呼吸律动与六层 AIUEO 口型",
+      "keywords": "黑羽 kuroha 换角色 switch character 黑发 红瞳 运动 肌肉"
+    },
+    "zh-TW": {
+      "name": "黑羽",
+      "studioTitle": "黑羽 Studio",
+      "tagline": "力量系黑髮紅瞳 · 38 件精拆模型",
+      "featureHint": "雙段髮絲擺動、柔體呼吸律動與六層 AIUEO 口型",
+      "keywords": "黑羽 kuroha 換角色 switch character 黑髮 紅瞳 運動 肌肉"
+    },
+    "en": {
+      "name": "Kuroha",
+      "studioTitle": "Kuroha Studio",
+      "tagline": "Athletic Black-Haired Fighter · 38 Parts",
+      "featureHint": "Coupled hair physics, natural breathing & 6-layer AIUEO lip-sync",
+      "keywords": "kuroha athletic muscle black hair crimson eyes switch character"
+    },
+    "ja": {
+      "name": "黒羽",
+      "studioTitle": "黒羽 Studio",
+      "tagline": "黒髪赤眼アスリート · 38パーツ",
+      "featureHint": "二段揺れ髪・自然な呼吸連動・6層AIUEOリップシンク",
+      "keywords": "黒羽 クロハ kuroha 黒髪 赤眼 筋肉 キャラ切替"
+    },
+    "ko": {
+      "name": "쿠로하",
+      "studioTitle": "쿠로하 Studio",
+      "tagline": "흑발 적안 애슬릿 · 38파츠",
+      "featureHint": "이중 머리 흔들림, 자연스러운 호흡 연동 및 6레이어 AIUEO 립싱크",
+      "keywords": "쿠로하 kuroha 흑발 적안 근육 캐릭터 전환"
+    }
+  }
+}

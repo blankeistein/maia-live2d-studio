@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "sori",
+  "creator": { "name": "Jake-wide7god", "url": "https://github.com/Jake-wide7god" },
+  "order": 7,
+  "accent": "#F2704A",
+  "assetBase": "./characters/sori",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.12,
+      "offsetY": 7
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "索莉",
+      "studioTitle": "索莉 Studio",
+      "tagline": "声波偶像 · 46 件",
+      "featureHint": "颈挂耳机、双马尾与拉链坠随动作摆动",
+      "keywords": "索莉 换索莉 sori 声波 偶像 电台 耳机 双马尾 银发 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "索莉",
+      "studioTitle": "索莉 Studio",
+      "tagline": "聲波偶像 · 46 件",
+      "featureHint": "頸掛耳機、雙馬尾與拉鍊墜隨動作擺動",
+      "keywords": "索莉 換索莉 sori 聲波 偶像 電台 耳機 雙馬尾 銀髮 換角色 switch character"
+    },
+    "en": {
+      "name": "Sori",
+      "studioTitle": "Sori Studio",
+      "tagline": "Voice-Wave Idol · 46 Parts",
+      "featureHint": "Twin tails, neck headphones and zipper pulls sway as she moves",
+      "keywords": "sori voice wave idol radio headphones twin tails silver hair switch character"
+    },
+    "ja": {
+      "name": "ソリ",
+      "studioTitle": "ソリ Studio",
+      "tagline": "音波アイドル · 46パーツ",
+      "featureHint": "ツインテール・首かけヘッドホン・ジッパータブが動きに合わせて揺れる",
+      "keywords": "ソリ sori 音波 アイドル ラジオ ヘッドホン ツインテール 銀髪 キャラ切替"
+    },
+    "ko": {
+      "name": "소리",
+      "studioTitle": "소리 Studio",
+      "tagline": "음파 아이돌 · 46파츠",
+      "featureHint": "양갈래 머리, 목에 건 헤드폰, 지퍼 고리가 움직임에 따라 흔들립니다",
+      "keywords": "소리 sori 음파 아이돌 라디오 헤드폰 양갈래 은발 캐릭터 전환"
+    }
+  }
+}

@@ -1,8 +1,279 @@
 import dgram from 'node:dgram';
+import { isIPv4, isIPv6 } from 'node:net';
 import os from 'node:os';
 
 const DEFAULT_IPHONE_PORT = 21412;
 const PREFERRED_LISTEN_PORT = 11125;
+const MAX_PART_VISIBILITY_KEYS = 512;
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const VALID_TRACKING_MODES = new Set(['cursor', 'gyro', 'demo', 'webcam', 'manual']);
+const BOOLEAN_TRACKING_CONFIG_KEYS = ['mirror', 'privacyMode', 'showLandmarks', 'audioLipSync'];
+const NUMERIC_TRACKING_CONFIG_KEYS = [
+  'smoothing',
+  'headSensitivity',
+  'eyeSensitivity',
+  'mouthSensitivity',
+];
+
+function isPlainObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function createBridgeError(message, statusCode) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+
+function isLoopbackHostname(hostname) {
+  const host = String(hostname || '').trim().toLowerCase();
+  if (host === 'localhost' || host === '::1' || host === '[::1]') {
+    return true;
+  }
+  return isIPv4(host) && host.startsWith('127.');
+}
+
+function isPrivateIpv4(ip) {
+  if (!isIPv4(ip)) return false;
+  const [a, b] = ip.split('.').map(Number);
+  return (
+    a === 10 || // 10.0.0.0/8 (RFC 1918)
+    (a === 172 && b >= 16 && b <= 31) || // 172.16.0.0/12 (RFC 1918)
+    (a === 192 && b === 168) || // 192.168.0.0/16 (RFC 1918)
+    (a === 100 && b >= 64 && b <= 127) || // 100.64.0.0/10 (RFC 6598 CGNAT / Tailscale)
+    (a === 169 && b === 254) // 169.254.0.0/16 (RFC 3927 link-local)
+  );
+}
+
+function isPrivateIpHostname(hostname) {
+  const raw = String(hostname || '').trim().toLowerCase();
+  const bare = raw.startsWith('[') && raw.endsWith(']') ? raw.slice(1, -1) : raw;
+  if (isPrivateIpv4(bare)) {
+    return true;
+  }
+  if (!isIPv6(bare)) {
+    return false;
+  }
+  // IPv4-mapped IPv6 (WHATWG URL normalizes ::ffff:a.b.c.d to ::ffff:hhhh:hhhh)
+  const v4MappedHex = bare.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (v4MappedHex) {
+    const hi = parseInt(v4MappedHex[1], 16);
+    const lo = parseInt(v4MappedHex[2], 16);
+    const mappedIpv4 = `${hi >> 8}.${hi & 0xff}.${lo >> 8}.${lo & 0xff}`;
+    return isPrivateIpv4(mappedIpv4) || mappedIpv4.startsWith('127.');
+  }
+  if (bare.startsWith('::ffff:')) {
+    const mapped = bare.slice(7);
+    return isPrivateIpv4(mapped) || (isIPv4(mapped) && mapped.startsWith('127.'));
+  }
+  // Leading "::" means first 16-bit group is 0x0000 (not ULA or link-local).
+  if (bare.startsWith(':')) {
+    return false;
+  }
+  const firstGroup = bare.split(':', 1)[0];
+  if (!/^[0-9a-f]{1,4}$/.test(firstGroup)) {
+    return false;
+  }
+  const h0 = parseInt(firstGroup, 16);
+  // fc00::/7 (ULA: fc00..fdff) or fe80::/10 (link-local: fe80..febf)
+  return (h0 & 0xfe00) === 0xfc00 || (h0 & 0xffc0) === 0xfe80;
+}
+
+export function isAllowedBridgeOrigin(req, localLanIps = []) {
+  const headers = req?.headers ?? {};
+  if (Array.isArray(headers.origin) && headers.origin.length > 1) {
+    return false;
+  }
+  const rawOrigin = Array.isArray(headers.origin) ? headers.origin[0] : headers.origin;
+  const secFetchSites = Array.isArray(headers['sec-fetch-site'])
+    ? headers['sec-fetch-site']
+    : headers['sec-fetch-site'] === undefined
+      ? []
+      : [headers['sec-fetch-site']];
+  const isCrossSiteFetch = secFetchSites.some((val) =>
+    String(val || '')
+      .split(',')
+      .some((part) => part.trim().toLowerCase() === 'cross-site')
+  );
+
+  // Non-browser clients (curl, local scripts) omit Origin; still reject browser cross-site fetches.
+  if (rawOrigin === undefined) {
+    return !isCrossSiteFetch;
+  }
+  if (typeof rawOrigin !== 'string') {
+    return false;
+  }
+  const trimmedOrigin = rawOrigin.trim();
+  if (!trimmedOrigin || /\s/.test(trimmedOrigin)) {
+    return false;
+  }
+
+  let parsed;
+  try {
+    parsed = new URL(trimmedOrigin);
+  } catch {
+    return false;
+  }
+  if (
+    (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') ||
+    parsed.username ||
+    parsed.password ||
+    parsed.pathname !== '/' ||
+    parsed.search ||
+    parsed.hash
+  ) {
+    return false;
+  }
+  if (isLoopbackHostname(parsed.hostname)) {
+    return true;
+  }
+
+  // Allow same-origin access via this machine's LAN IPs or any private IP literal
+  // (supports Vite `host: true`, Docker/WSL2/VM NAT port forwarding, Tailscale, IPv6 ULA/link-local).
+  // IP literals bypass DNS (no DNS rebinding) and requiring Origin host === Host blocks LAN CSRF.
+  if (Array.isArray(headers.host) && headers.host.length !== 1) {
+    return false;
+  }
+  const rawHost = Array.isArray(headers.host) ? headers.host[0] : headers.host;
+  if (typeof rawHost !== 'string') {
+    return false;
+  }
+  const trimmedHost = rawHost.trim();
+  if (!trimmedHost || /\s/.test(trimmedHost)) {
+    return false;
+  }
+  let parsedHost;
+  try {
+    parsedHost = new URL(`${parsed.protocol}//${trimmedHost}`);
+  } catch {
+    return false;
+  }
+  if (
+    parsedHost.username ||
+    parsedHost.password ||
+    parsedHost.pathname !== '/' ||
+    parsedHost.search ||
+    parsedHost.hash
+  ) {
+    return false;
+  }
+  if (parsed.host.toLowerCase() !== parsedHost.host.toLowerCase()) {
+    return false;
+  }
+  return localLanIps.includes(parsed.hostname) || isPrivateIpHostname(parsed.hostname);
+}
+
+function sanitizeTrackingConfigPatch(raw) {
+  if (raw === null) return null;
+  if (!isPlainObject(raw)) return undefined;
+  const clean = {};
+  let hasField = false;
+  if (typeof raw.mode === 'string' && VALID_TRACKING_MODES.has(raw.mode)) {
+    clean.mode = raw.mode;
+    hasField = true;
+  }
+  for (const key of BOOLEAN_TRACKING_CONFIG_KEYS) {
+    if (typeof raw[key] === 'boolean') {
+      clean[key] = raw[key];
+      hasField = true;
+    }
+  }
+  for (const key of NUMERIC_TRACKING_CONFIG_KEYS) {
+    if (typeof raw[key] === 'number' && Number.isFinite(raw[key])) {
+      clean[key] = raw[key];
+      hasField = true;
+    }
+  }
+  return hasField ? clean : undefined;
+}
+
+function sanitizeBooleanMap(raw, { allowEmpty = false } = {}) {
+  if (!isPlainObject(raw)) return undefined;
+  const entries = Object.entries(raw);
+  if (entries.length === 0) {
+    return allowEmpty ? {} : undefined;
+  }
+  const clean = {};
+  let count = 0;
+  for (const [key, val] of entries) {
+    if (count >= MAX_PART_VISIBILITY_KEYS) break;
+    if (
+      !key ||
+      key.length > 128 ||
+      FORBIDDEN_KEYS.has(key) ||
+      typeof val !== 'boolean'
+    ) {
+      continue;
+    }
+    clean[key] = val;
+    count++;
+  }
+  return count > 0 ? clean : undefined;
+}
+
+function mergeCappedBooleanMap(prev, next) {
+  if (!next) return prev;
+  const merged = { ...prev, ...next };
+  const entries = Object.entries(merged);
+  return entries.length > MAX_PART_VISIBILITY_KEYS
+    ? Object.fromEntries(entries.slice(-MAX_PART_VISIBILITY_KEYS))
+    : merged;
+}
+
+export function sanitizeControlPatch(raw) {
+  if (!isPlainObject(raw)) return null;
+  const clean = {};
+  let hasField = false;
+
+  if (typeof raw.characterId === 'string') {
+    const id = raw.characterId.trim();
+    if (id.length > 0 && id.length <= 200) {
+      clean.characterId = id;
+      hasField = true;
+    }
+  }
+
+  if (typeof raw.expressionId === 'string') {
+    const id = raw.expressionId.trim();
+    if (id.length > 0 && id.length <= 100) {
+      clean.expressionId = id;
+      hasField = true;
+    }
+  }
+
+  if (typeof raw.calibrateSeq === 'number' && Number.isFinite(raw.calibrateSeq)) {
+    clean.calibrateSeq = raw.calibrateSeq;
+    hasField = true;
+  }
+
+  const partVis = sanitizeBooleanMap(raw.partVisibility);
+  if (partVis) {
+    clean.partVisibility = partVis;
+    hasField = true;
+  }
+
+  const basePartVis = sanitizeBooleanMap(raw.basePartVisibility);
+  if (basePartVis) {
+    clean.basePartVisibility = basePartVis;
+    hasField = true;
+  }
+
+  const exprOverrides = sanitizeBooleanMap(raw.exprPartOverrides, { allowEmpty: true });
+  if (exprOverrides !== undefined) {
+    clean.exprPartOverrides = exprOverrides;
+    hasField = true;
+  }
+
+  if (Object.prototype.hasOwnProperty.call(raw, 'trackingConfig')) {
+    const cfg = sanitizeTrackingConfigPatch(raw.trackingConfig);
+    if (cfg !== undefined) {
+      clean.trackingConfig = cfg;
+      hasField = true;
+    }
+  }
+
+  return hasField ? clean : null;
+}
 
 function getLocalLanIps() {
   const ifaces = os.networkInterfaces();
@@ -95,11 +366,20 @@ function normalizeTrackingPayload(raw) {
   };
 }
 
-function createBridgeController() {
+export function createBridgeController(deps = {}) {
+  const createSocket = deps.createSocket ?? ((type) => dgram.createSocket(type));
+  const setIntervalImpl = deps.setInterval ?? setInterval;
+  const clearIntervalImpl = deps.clearInterval ?? clearInterval;
+  const now = deps.now ?? (() => Date.now());
+  const getLanIps = deps.getLocalLanIps ?? getLocalLanIps;
+
   let udpSocket = null;
+  let pendingSocketPromise = null;
   let listenPort = 0;
   let keepaliveTimer = null;
   let statusTimer = null;
+  let connectionSeq = 0;
+  let closed = false;
 
   let connected = false;
   let iphoneIp = '';
@@ -109,19 +389,21 @@ function createBridgeController() {
   let pps = 0;
   let lastError = null;
 
-  const sseClients = new Set();
+  const sseClients = new Map();
 
   let controlState = {
     characterId: 'langcore',
     expressionId: 'default',
     partVisibility: {},
+    basePartVisibility: {},
+    exprPartOverrides: {},
     calibrateSeq: 0,
     trackingConfig: null,
   };
 
   function getStatus() {
-    const now = Date.now();
-    const receiving = connected && lastPacketAt > 0 && now - lastPacketAt < 1800;
+    const ts = now();
+    const receiving = connected && lastPacketAt > 0 && ts - lastPacketAt < 1800;
     return {
       connected,
       receiving,
@@ -129,39 +411,53 @@ function createBridgeController() {
       iphonePort,
       listenPort,
       pps: receiving ? pps : 0,
-      pcIps: getLocalLanIps(),
+      pcIps: getLanIps(),
       lastError,
       controlState,
     };
   }
 
+  function removeSseClient(res) {
+    const heartbeat = sseClients.get(res);
+    if (heartbeat) {
+      clearIntervalImpl(heartbeat);
+    }
+    sseClients.delete(res);
+  }
+
   function broadcastEvent(eventName, payload) {
     if (sseClients.size === 0) return;
     const msg = `event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`;
-    for (const res of sseClients) {
+    for (const res of [...sseClients.keys()]) {
       try {
         res.write(msg);
       } catch {
-        sseClients.delete(res);
+        removeSseClient(res);
       }
     }
   }
 
   function ensureUdpSocket() {
-    return new Promise((resolve, reject) => {
-      if (udpSocket && listenPort > 0) {
-        resolve(listenPort);
-        return;
-      }
+    if (closed) {
+      return Promise.reject(createBridgeError('BRIDGE_CLOSED', 503));
+    }
+    if (udpSocket && listenPort > 0) {
+      return Promise.resolve(listenPort);
+    }
+    if (pendingSocketPromise) {
+      return pendingSocketPromise;
+    }
+    pendingSocketPromise = new Promise((resolve, reject) => {
       const tryBind = (portToBind, allowFallback) => {
-        const sock = dgram.createSocket('udp4');
+        const sock = createSocket('udp4');
         let bound = false;
 
         sock.on('message', (msg) => {
+          if (!connected || sock !== udpSocket) return;
           try {
             const parsed = JSON.parse(msg.toString('utf8'));
             const normalized = normalizeTrackingPayload(parsed);
-            lastPacketAt = Date.now();
+            lastPacketAt = now();
             packetsInWindow++;
             lastError = null;
             broadcastEvent('tracking', { ...normalized, pps });
@@ -177,16 +473,46 @@ function createBridgeController() {
             } catch {
               // ignore
             }
+            if (closed) {
+              pendingSocketPromise = null;
+              reject(createBridgeError('BRIDGE_CLOSED', 503));
+              return;
+            }
             tryBind(0, false);
             return;
           }
-          lastError = err.message;
-          broadcastEvent('status', getStatus());
-          if (!bound) reject(err);
+          if (!bound) {
+            try {
+              sock.close();
+            } catch {
+              // ignore
+            }
+            pendingSocketPromise = null;
+            reject(err);
+            if (!closed) {
+              lastError = err.message;
+              broadcastEvent('status', getStatus());
+            }
+            return;
+          }
+          if (!closed && sock === udpSocket) {
+            lastError = err.message;
+            broadcastEvent('status', getStatus());
+          }
         });
 
         sock.bind(portToBind, '0.0.0.0', () => {
           bound = true;
+          pendingSocketPromise = null;
+          if (closed) {
+            try {
+              sock.close();
+            } catch {
+              // ignore
+            }
+            reject(createBridgeError('BRIDGE_CLOSED', 503));
+            return;
+          }
           udpSocket = sock;
           listenPort = sock.address().port;
           resolve(listenPort);
@@ -195,10 +521,12 @@ function createBridgeController() {
 
       tryBind(PREFERRED_LISTEN_PORT, true);
     });
+    return pendingSocketPromise;
   }
 
   function sendKeepalive() {
     if (!connected || !udpSocket || !iphoneIp || listenPort <= 0) return;
+    const sendSeq = connectionSeq;
     const reqPayload = JSON.stringify({
       messageType: 'iOSTrackingDataRequest',
       time: 4.5,
@@ -207,7 +535,7 @@ function createBridgeController() {
     });
     const buf = Buffer.from(reqPayload, 'ascii');
     udpSocket.send(buf, 0, buf.length, iphonePort, iphoneIp, (err) => {
-      if (err) {
+      if (err && connected && sendSeq === connectionSeq) {
         lastError = err.message;
       }
     });
@@ -223,7 +551,14 @@ function createBridgeController() {
       throw new Error('INVALID_IPV4');
     }
     const cleanPort = Number(port) || DEFAULT_IPHONE_PORT;
+    const seq = ++connectionSeq;
     await ensureUdpSocket();
+    if (closed) {
+      throw createBridgeError('BRIDGE_CLOSED', 503);
+    }
+    if (seq !== connectionSeq) {
+      throw createBridgeError('CONNECT_CANCELLED', 409);
+    }
 
     iphoneIp = cleanIp;
     iphonePort = Math.max(1, Math.min(65535, cleanPort));
@@ -233,17 +568,17 @@ function createBridgeController() {
     pps = 0;
     lastError = null;
 
-    if (keepaliveTimer) clearInterval(keepaliveTimer);
+    if (keepaliveTimer) clearIntervalImpl(keepaliveTimer);
     sendKeepalive();
-    keepaliveTimer = setInterval(sendKeepalive, 1000);
+    keepaliveTimer = setIntervalImpl(sendKeepalive, 1000);
 
-    if (!statusTimer) {
-      statusTimer = setInterval(() => {
-        pps = packetsInWindow;
-        packetsInWindow = 0;
-        broadcastEvent('status', getStatus());
-      }, 1000);
-    }
+    if (statusTimer) clearIntervalImpl(statusTimer);
+    statusTimer = setIntervalImpl(() => {
+      if (!connected) return;
+      pps = packetsInWindow;
+      packetsInWindow = 0;
+      broadcastEvent('status', getStatus());
+    }, 1000);
 
     const st = getStatus();
     broadcastEvent('status', st);
@@ -251,33 +586,71 @@ function createBridgeController() {
   }
 
   function disconnect() {
+    connectionSeq++;
     connected = false;
     if (keepaliveTimer) {
-      clearInterval(keepaliveTimer);
+      clearIntervalImpl(keepaliveTimer);
       keepaliveTimer = null;
+    }
+    if (statusTimer) {
+      clearIntervalImpl(statusTimer);
+      statusTimer = null;
     }
     lastPacketAt = 0;
     pps = 0;
     packetsInWindow = 0;
+    lastError = null;
     const st = getStatus();
     broadcastEvent('status', st);
     return st;
   }
 
   function updateControl(patch) {
-    if (patch && typeof patch === 'object') {
-      const mergedPartVisibility =
-        patch.partVisibility && typeof patch.partVisibility === 'object'
-          ? { ...controlState.partVisibility, ...patch.partVisibility }
-          : controlState.partVisibility;
-      controlState = {
-        ...controlState,
-        ...patch,
-        partVisibility: mergedPartVisibility,
-      };
-      broadcastEvent('control', controlState);
+    const clean = sanitizeControlPatch(patch);
+    if (!clean) {
+      return controlState;
     }
+    const charChanged =
+      clean.characterId !== undefined && clean.characterId !== controlState.characterId;
+    const exprChanged =
+      clean.expressionId !== undefined && clean.expressionId !== controlState.expressionId;
+    const prevPartVis = charChanged ? {} : controlState.partVisibility;
+    const prevBaseVis = charChanged ? {} : controlState.basePartVisibility;
+    const nextPartVisibility = mergeCappedBooleanMap(prevPartVis, clean.partVisibility);
+    const nextBasePartVisibility = mergeCappedBooleanMap(prevBaseVis, clean.basePartVisibility);
+    const nextExprPartOverrides = clean.exprPartOverrides
+      ? clean.exprPartOverrides
+      : charChanged || exprChanged
+        ? {}
+        : controlState.exprPartOverrides;
+    let nextTrackingConfig = controlState.trackingConfig;
+    if (Object.prototype.hasOwnProperty.call(clean, 'trackingConfig')) {
+      nextTrackingConfig =
+        clean.trackingConfig === null
+          ? null
+          : { ...(controlState.trackingConfig ?? {}), ...clean.trackingConfig };
+    }
+    controlState = {
+      characterId: clean.characterId ?? controlState.characterId,
+      expressionId: clean.expressionId ?? controlState.expressionId,
+      partVisibility: nextPartVisibility,
+      basePartVisibility: nextBasePartVisibility,
+      exprPartOverrides: nextExprPartOverrides,
+      calibrateSeq: clean.calibrateSeq ?? controlState.calibrateSeq,
+      trackingConfig: nextTrackingConfig,
+    };
+    broadcastEvent('control', controlState);
     return controlState;
+  }
+
+  function rejectForbiddenOrigin(req, res) {
+    if (isAllowedBridgeOrigin(req, getLanIps())) {
+      return false;
+    }
+    res.statusCode = 403;
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify({ ok: false, error: 'FORBIDDEN_ORIGIN' }));
+    return true;
   }
 
   function middleware(req, res, next) {
@@ -296,21 +669,33 @@ function createBridgeController() {
     }
 
     if (urlPath === '/api/iphone/connect' && req.method === 'POST') {
+      if (rejectForbiddenOrigin(req, res)) return;
       readJsonBody(req).then(async (body) => {
         try {
-          const st = await connect(body.ip, body.port);
+          const st = await connect(body?.ip, body?.port);
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
           res.end(JSON.stringify({ ok: true, status: st }));
         } catch (err) {
-          res.statusCode = 400;
+          const statusCode =
+            err && typeof err === 'object' && typeof err.statusCode === 'number'
+              ? err.statusCode
+              : 400;
+          res.statusCode = statusCode;
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
-          res.end(JSON.stringify({ ok: false, error: err instanceof Error ? err.message : String(err) }));
+          res.end(
+            JSON.stringify({
+              ok: false,
+              error: err instanceof Error ? err.message : String(err),
+              status: getStatus(),
+            })
+          );
         }
       });
       return;
     }
 
     if (urlPath === '/api/iphone/disconnect' && req.method === 'POST') {
+      if (rejectForbiddenOrigin(req, res)) return;
       const st = disconnect();
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.end(JSON.stringify({ ok: true, status: st }));
@@ -318,6 +703,7 @@ function createBridgeController() {
     }
 
     if (urlPath === '/api/iphone/control' && req.method === 'POST') {
+      if (rejectForbiddenOrigin(req, res)) return;
       readJsonBody(req).then((body) => {
         const nextCtrl = updateControl(body);
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -327,6 +713,11 @@ function createBridgeController() {
     }
 
     if (urlPath === '/api/iphone/stream' && req.method === 'GET') {
+      if (closed) {
+        res.statusCode = 503;
+        res.end('Bridge closed');
+        return;
+      }
       res.writeHead(200, {
         'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache, no-transform',
@@ -339,23 +730,27 @@ function createBridgeController() {
       if (typeof res.flushHeaders === 'function') {
         res.flushHeaders();
       }
-      sseClients.add(res);
-      res.write(`event: status\ndata: ${JSON.stringify(getStatus())}\n\n`);
-      res.write(`event: control\ndata: ${JSON.stringify(controlState)}\n\n`);
-
-      const heartbeat = setInterval(() => {
+      const heartbeat = setIntervalImpl(() => {
         try {
           res.write(': ping\n\n');
         } catch {
-          clearInterval(heartbeat);
-          sseClients.delete(res);
+          removeSseClient(res);
         }
       }, 15000);
+      sseClients.set(res, heartbeat);
+      try {
+        res.write(`event: status\ndata: ${JSON.stringify(getStatus())}\n\n`);
+        res.write(`event: control\ndata: ${JSON.stringify(controlState)}\n\n`);
+      } catch {
+        removeSseClient(res);
+        return;
+      }
 
-      req.on('close', () => {
-        clearInterval(heartbeat);
-        sseClients.delete(res);
-      });
+      const cleanup = () => removeSseClient(res);
+      req.on('close', cleanup);
+      if (typeof res.on === 'function') {
+        res.on('close', cleanup);
+      }
       return;
     }
 
@@ -364,11 +759,9 @@ function createBridgeController() {
   }
 
   function close() {
+    closed = true;
+    pendingSocketPromise = null;
     disconnect();
-    if (statusTimer) {
-      clearInterval(statusTimer);
-      statusTimer = null;
-    }
     if (udpSocket) {
       try {
         udpSocket.close();
@@ -378,7 +771,8 @@ function createBridgeController() {
       udpSocket = null;
       listenPort = 0;
     }
-    for (const res of sseClients) {
+    for (const res of [...sseClients.keys()]) {
+      removeSseClient(res);
       try {
         res.end();
       } catch {
@@ -388,7 +782,7 @@ function createBridgeController() {
     sseClients.clear();
   }
 
-  return { middleware, close };
+  return { middleware, close, connect, disconnect, getStatus };
 }
 
 export function vtsIphoneBridgePlugin() {

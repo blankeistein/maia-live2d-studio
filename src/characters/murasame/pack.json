@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "murasame",
+  "creator": { "name": "#148", "url": "https://github.com/Misakago/langcore-live2d-studio/issues/148" },
+  "order": 6,
+  "disabled": true,
+  "accent": "#8B7CB5",
+  "assetBase": "./characters/murasame",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.18,
+      "offsetY": 9
+    }
+  },
+  "props": [
+    {
+      "id": "prop_unit_tag",
+      "icon": "🪪",
+      "attach": "head_float",
+      "label": {
+        "zh-CN": "UNIT-04 工牌",
+        "zh-TW": "UNIT-04 識別證",
+        "en": "UNIT-04 Badge",
+        "ja": "UNIT-04 のIDカード",
+        "ko": "UNIT-04 사원증"
+      },
+      "keywords": "工牌 识别证 研究所 编号 吊牌 badge id card unit-04 institute"
+    },
+    {
+      "id": "prop_t_particle_alert",
+      "icon": "⚠️",
+      "attach": "head_float",
+      "label": {
+        "zh-CN": "T 粒子警报",
+        "zh-TW": "T 粒子警報",
+        "en": "T-Particle Alert",
+        "ja": "T粒子警報",
+        "ko": "T 입자 경보"
+      },
+      "keywords": "T粒子 浓度 警报 辐射 驾驶舱 警告 particle radiation alert warning"
+    },
+    {
+      "id": "prop_old_photo",
+      "icon": "🖼️",
+      "attach": "hand_L",
+      "label": {
+        "zh-CN": "旧照片",
+        "zh-TW": "舊照片",
+        "en": "Old Photograph",
+        "ja": "古い写真",
+        "ko": "오래된 사진"
+      },
+      "keywords": "旧照片 合影 回忆 镜原 照片 photo memory picture"
+    },
+    {
+      "id": "prop_paintbrush",
+      "icon": "🖌️",
+      "attach": "hand_R",
+      "label": {
+        "zh-CN": "画笔",
+        "zh-TW": "畫筆",
+        "en": "Paintbrush",
+        "ja": "絵筆",
+        "ko": "붓"
+      },
+      "keywords": "画笔 美术 幼儿园 老师 画画 paintbrush brush art teacher"
+    }
+  ],
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "匠姬村雨",
+      "studioTitle": "匠姬村雨 Studio",
+      "tagline": "研究所 UNIT-04 · 47 件原型机驾驶员模型",
+      "featureHint": "注射抗性血清的银发少女，眼瞳里沉着一点 T 粒子的光",
+      "keywords": "匠姬村雨 换匠姬村雨 murasame 村雨 原型机 抗性血清 研究员 驾驶员 UNIT-04 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "匠姬村雨",
+      "studioTitle": "匠姬村雨 Studio",
+      "tagline": "研究所 UNIT-04 · 47 件原型機駕駛員模型",
+      "featureHint": "注射抗性血清的銀髮少女，眼瞳裡沉著一點 T 粒子的光",
+      "keywords": "匠姬村雨 換匠姬村雨 murasame 村雨 原型機 抗性血清 研究員 駕駛員 UNIT-04 換角色 switch character"
+    },
+    "en": {
+      "name": "Murasame",
+      "studioTitle": "Murasame Studio",
+      "tagline": "Institute UNIT-04 · 47-Part Prototype Pilot",
+      "featureHint": "The silver-haired pilot of the early prototype frame, T-particle light low in her eyes",
+      "keywords": "murasame takumihime prototype pilot serum institute unit-04 silver bob switch character"
+    },
+    "ja": {
+      "name": "匠姫村雨",
+      "studioTitle": "匠姫村雨 Studio",
+      "tagline": "研究所 UNIT-04 · 47パーツの原型機パイロット",
+      "featureHint": "抗性血清を打った銀髪の少女。瞳の奥にT粒子の光が滲む",
+      "keywords": "匠姫村雨 ムラサメ murasame 村雨 原型機 抗性血清 研究員 パイロット UNIT-04 キャラ切替"
+    },
+    "ko": {
+      "name": "무라사메",
+      "studioTitle": "무라사메 Studio",
+      "tagline": "연구소 UNIT-04 · 47파츠 프로토타입 파일럿",
+      "featureHint": "항성 혈청을 주입한 은발 소녀, 눈동자 깊은 곳에 T 입자의 빛이 어린다",
+      "keywords": "무라사메 murasame 타쿠미히메 프로토타입 파일럿 항성 혈청 연구소 UNIT-04 캐릭터 전환"
+    }
+  }
+}

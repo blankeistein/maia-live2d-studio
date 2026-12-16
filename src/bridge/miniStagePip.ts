@@ -1,4 +1,19 @@
-export type MiniStageBackground = 'theme' | 'dark' | 'chroma';
+export type MiniStageBackground = 'stage' | 'theme' | 'dark' | 'chroma';
+
+export interface MiniStageCustomBackgroundInput {
+  backgroundStyle: string;
+  backgroundImageUrl?: string | null;
+  md3Color?: string | null;
+  stageThemeImageUrl?: string | null;
+  stageThemeCss?: string | null;
+  /** Base URL used to resolve relative image paths for about:blank Document PiP windows. */
+  baseUrl?: string;
+}
+
+export interface MiniStageCustomBackground {
+  key: string;
+  style: Record<string, string>;
+}
 
 export interface MiniStageWindowOptions {
   width?: number;
@@ -24,6 +39,81 @@ export const MINI_STAGE_DEFAULT_PAN_X = 0;
 export const MINI_STAGE_DEFAULT_PAN_Y = -0.04;
 
 const BG_ORDER: readonly MiniStageBackground[] = ['theme', 'dark', 'chroma'];
+const BG_ORDER_WITH_STAGE: readonly MiniStageBackground[] = ['stage', 'theme', 'dark', 'chroma'];
+
+const SAFE_BG_PROTOCOLS = new Set(['http:', 'https:', 'blob:', 'data:']);
+
+function resolveSafeBackgroundUrl(rawUrl: string, baseUrl?: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed || /[\r\n]/.test(trimmed)) return null;
+  try {
+    const resolved = baseUrl ? new URL(trimmed, baseUrl) : new URL(trimmed);
+    if (!SAFE_BG_PROTOCOLS.has(resolved.protocol)) return null;
+    return resolved.href;
+  } catch {
+    return null;
+  }
+}
+
+function buildImageBgStyle(resolvedUrl: string): Record<string, string> {
+  const escaped = resolvedUrl.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  return {
+    backgroundColor: '#10141c',
+    backgroundImage: `url("${escaped}")`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  };
+}
+
+export function buildMiniStageCustomBackground(
+  input: MiniStageCustomBackgroundInput
+): MiniStageCustomBackground | null {
+  const baseUrl =
+    input.baseUrl ?? (typeof window !== 'undefined' ? window.location.href : undefined);
+
+  if (input.backgroundStyle === 'md3' && input.md3Color) {
+    return {
+      key: `md3:${input.md3Color}`,
+      style: { background: input.md3Color },
+    };
+  }
+  if (input.stageThemeImageUrl) {
+    const resolved = resolveSafeBackgroundUrl(input.stageThemeImageUrl, baseUrl);
+    if (resolved) {
+      return {
+        key: `theme-img:${resolved}`,
+        style: buildImageBgStyle(resolved),
+      };
+    }
+  }
+  if (input.stageThemeCss) {
+    return {
+      key: `theme-css:${input.stageThemeCss}`,
+      style: { background: input.stageThemeCss },
+    };
+  }
+  if (input.backgroundStyle === 'image' && input.backgroundImageUrl) {
+    const resolved = resolveSafeBackgroundUrl(input.backgroundImageUrl, baseUrl);
+    if (resolved) {
+      return {
+        key: `image:${resolved}`,
+        style: buildImageBgStyle(resolved),
+      };
+    }
+  }
+  return null;
+}
+
+export function resolveMiniStageBackground(
+  current: MiniStageBackground,
+  hasStageBackground: boolean
+): MiniStageBackground {
+  if (current === 'stage' && !hasStageBackground) {
+    return 'theme';
+  }
+  return current;
+}
 
 export function isDocumentPipSupported(targetWindow?: Pick<Window, 'documentPictureInPicture'> | null): boolean {
   const win = targetWindow === undefined ? (typeof window !== 'undefined' ? window : null) : targetWindow;
@@ -38,9 +128,14 @@ export function shouldShowMiniStageButton(input: MiniStageVisibilityInput): bool
   return input.petBridgeChecked && !input.petBridgeAvailable && !input.isMobile && input.pipSupported;
 }
 
-export function cycleMiniStageBackground(current: MiniStageBackground): MiniStageBackground {
-  const idx = BG_ORDER.indexOf(current);
-  return BG_ORDER[(idx + 1) % BG_ORDER.length];
+export function cycleMiniStageBackground(
+  current: MiniStageBackground,
+  hasStageBackground = false
+): MiniStageBackground {
+  const order = hasStageBackground ? BG_ORDER_WITH_STAGE : BG_ORDER;
+  const effective = resolveMiniStageBackground(current, hasStageBackground);
+  const idx = order.indexOf(effective);
+  return order[(idx + 1) % order.length];
 }
 
 export function clampMiniStageZoom(zoom: number): number {
@@ -66,6 +161,7 @@ export interface StyleSourceNode {
   media?: string;
   crossOrigin?: string | null;
   textContent?: string | null;
+  sheet?: { cssRules: ArrayLike<{ cssText: string }> } | null;
 }
 
 export interface StyleSyncTargetElement {
@@ -102,6 +198,22 @@ export function syncDocumentStyles<TNode extends StyleSyncTargetElement>(
       targetDoc.head.appendChild(styleEl);
       copied++;
     } else if (tag === 'link' && node.href) {
+      // A second request for a stylesheet in an about:blank PiP window can stall or be
+      // cancelled. Reuse the opener's loaded rules. Cross-origin sheets still need a link.
+      let css = '';
+      try {
+        if (node.sheet) css = Array.from(node.sheet.cssRules, (rule) => rule.cssText).join('\n');
+      } catch {
+        // Access to a cross-origin CSSOM is restricted.
+      }
+      if (css) {
+        const style = targetDoc.createElement('style');
+        if (node.media) style.media = node.media;
+        style.textContent = css;
+        targetDoc.head.appendChild(style);
+        copied++;
+        continue;
+      }
       const linkEl = targetDoc.createElement('link');
       linkEl.rel = 'stylesheet';
       linkEl.href = node.href;

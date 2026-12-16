@@ -3,6 +3,7 @@ import { useI18n } from '../i18n/translations';
 
 interface StudioSliderProps {
   label: string;
+  parameterId?: string;
   sublabel?: string;
   value: number;
   min: number;
@@ -16,6 +17,7 @@ interface StudioSliderProps {
 
 export const StudioSlider: React.FC<StudioSliderProps> = React.memo(({
   label,
+  parameterId,
   sublabel,
   value,
   min,
@@ -37,7 +39,7 @@ export const StudioSlider: React.FC<StudioSliderProps> = React.memo(({
       : `${value >= 0 && hasZeroCenter ? '+' : ''}${value.toFixed(2)}${unit}`;
 
   return (
-    <div className="group py-1.5" title={readOnly ? t.sliderPhysicsTip : undefined}>
+    <div data-parameter={parameterId} tabIndex={parameterId && readOnly ? -1 : undefined} className="group py-1.5" data-tooltip={readOnly ? t.sliderPhysicsTip : undefined}>
       <div className="flex items-baseline justify-between gap-2 mb-1">
         <div className="flex items-baseline gap-1.5 min-w-0">
           <span className="text-[12px] font-medium truncate text-[var(--md-sys-color-on-surface)]">
@@ -108,6 +110,8 @@ export const StudioSlider: React.FC<StudioSliderProps> = React.memo(({
 
         <input
           type="range"
+          aria-label={label}
+          aria-valuetext={formatted}
           className="studio-slider studio-slider--overlay relative z-10"
           min={min}
           max={max}

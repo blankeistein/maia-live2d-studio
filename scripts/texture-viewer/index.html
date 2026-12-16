@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mouth Texture Viewer — LangCore Live2D Studio</title>
+  <style>
+    :root {
+      --bg: #0f1420;
+      --surface: #171e2e;
+      --surface-2: #1f2940;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      font-size: 13px;
+      overflow: hidden;
+    }
+    .app { display: flex; flex-direction: column; height: 100vh; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    select:focus { border-color: var(--accent); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn:hover:not(:disabled) { background: #293654; border-color: rgba(148, 163, 184, 0.38); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.sm { padding: 4px 8px; font-size: 11.5px; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn.ok { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .btn.ok:hover:not(:disabled) { background: rgba(16, 185, 129, 0.28); }
+    .btn.danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.42); color: #fca5a5; }
+    .btn.danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.26); }
+    .btn.active-chip { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+    }
+
+    /* Left sidebar: 6 mouth layers */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .panel-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .part-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .part-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .part-item:hover { border-color: rgba(148, 163, 184, 0.35); }
+    .part-item.selected { border-color: var(--accent); background: rgba(99, 102, 241, 0.14); }
+    .part-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background-image:
+        linear-gradient(45deg, #273248 25%, transparent 25%),
+        linear-gradient(-45deg, #273248 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #273248 75%),
+        linear-gradient(-45deg, transparent 75%, #273248 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+      background-color: #182032;
+    }
+    .part-meta { flex: 1; min-width: 0; }
+    .part-row { display: flex; align-items: center; gap: 6px; }
+    .part-id {
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tag-staged {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      flex-shrink: 0;
+    }
+    .part-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .part-clip {
+      font-size: 10.5px;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+    .vis-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+    .vis-btn.off { opacity: 0.35; }
+
+    /* Center: texture inspector */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .subbar label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; }
+    .banner {
+      padding: 7px 12px;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .banner.show { display: flex; }
+    .banner.warn { background: rgba(245, 158, 11, 0.14); color: #fde68a; }
+    .banner.info { background: rgba(99, 102, 241, 0.14); color: #c7d2fe; }
+    .canvas-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: #0b101b;
+      cursor: grab;
+    }
+    .canvas-wrap:active { cursor: grabbing; }
+    .canvas-wrap.dragover { outline: 2px dashed var(--ok); outline-offset: -8px; }
+    #texCanvas { width: 100%; height: 100%; display: block; }
+    .footer-bar {
+      padding: 7px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Right panel: live composite preview & bounds/draw order readout */
+    .preview-col {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .preview-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .mode-pills { display: flex; gap: 6px; }
+    .mode-pills .btn { flex: 1; justify-content: center; }
+    .comp-box {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-image:
+        linear-gradient(45deg, #222c40 25%, transparent 25%),
+        linear-gradient(-45deg, #222c40 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #222c40 75%),
+        linear-gradient(-45deg, transparent 75%, #222c40 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #141c2c;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+    }
+    #compCanvas { width: 100%; height: 100%; display: block; }
+    .meta-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .meta-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .meta-kv { display: flex; justify-content: space-between; gap: 8px; font-family: ui-monospace, monospace; }
+    .meta-kv span:first-child { color: var(--muted); }
+    .action-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #d1fae5;
+      font-size: 12.5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.16s, transform 0.16s;
+      max-width: 420px;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.err { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span>Mouth Texture Viewer</span>
+      <span class="badge" id="packBadge">Loading...</span>
+      <span class="badge warn" id="stagedBadge" style="display:none">0 unsaved</span>
+    </div>
+    <div class="header-actions">
+      <select id="charSelect" title="Character Pack"></select>
+      <button class="btn" id="reloadBtn" title="Reload mouth textures from disk">Reload Disk</button>
+      <a class="btn primary" id="openStudioLink" href="#" target="_blank" rel="noopener">Open Studio ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <div class="panel-head">
+        <span>Mouth Layers (Draw Order)</span>
+        <span id="layerCountBadge">0 / 6</span>
+      </div>
+      <div class="part-list" id="partList"></div>
+    </aside>
+
+    <section class="stage-col">
+      <div class="subbar">
+        <button class="btn sm" id="fitBtn">Fit</button>
+        <button class="btn sm" data-zoom="1">100%</button>
+        <button class="btn sm" data-zoom="2">200%</button>
+        <button class="btn sm" data-zoom="4">400%</button>
+        <button class="btn sm" data-zoom="8">800%</button>
+        <span id="zoomLabel" style="color:var(--muted);font-family:monospace;min-width:46px">100%</span>
+        <span style="color:var(--border)">|</span>
+        <select id="bgSelect" title="Backdrop">
+          <option value="checker">Checkerboard</option>
+          <option value="dark">Dark (#111827)</option>
+          <option value="light">White (#FFFFFF)</option>
+          <option value="green">Chroma Green</option>
+          <option value="red">Halo Check Red</option>
+        </select>
+        <select id="chanSelect" title="Channel">
+          <option value="rgba">RGBA</option>
+          <option value="rgb">RGB Only</option>
+          <option value="alpha">Alpha Mask</option>
+        </select>
+        <label><input type="checkbox" id="pivotChk" checked /> Pivot</label>
+        <label><input type="checkbox" id="gridChk" checked /> Pixel Grid</label>
+        <label id="compareWrap" style="display:none">
+          <input type="checkbox" id="compareChk" /> Show Original (Disk)
+        </label>
+      </div>
+
+      <div class="banner info" id="stagedBanner">
+        <span id="stagedBannerText">In-memory replacement staged (not written to disk yet).</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm danger" id="bannerDiscardBtn">Discard</button>
+          <button class="btn sm ok" id="bannerSaveBtn">Save to Disk</button>
+        </div>
+      </div>
+
+      <div class="banner warn" id="aspectBanner">
+        <span id="aspectBannerText"></span>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="texCanvas"></canvas>
+      </div>
+
+      <div class="footer-bar">
+        <span id="infoLeft">Select a mouth layer to inspect.</span>
+        <span id="infoRight">Drop a .png to stage in memory · Scroll to zoom · Drag to pan</span>
+      </div>
+    </section>
+
+    <aside class="preview-col">
+      <div class="panel-head">
+        <span>Composite Preview (Bounds & Clipping)</span>
+      </div>
+      <div class="preview-body">
+        <div class="mode-pills">
+          <button class="btn sm active-chip" data-mode="open">Open (A/I/E)</button>
+          <button class="btn sm" data-mode="pout">Pout (U/O)</button>
+          <button class="btn sm" data-mode="closed">Closed</button>
+        </div>
+        <div class="comp-box">
+          <canvas id="compCanvas" width="320" height="240"></canvas>
+        </div>
+
+        <div class="meta-card" id="partMetaCard">
+          <h4>Selected Layer Contract (Read-Only)</h4>
+          <div class="meta-kv"><span>ID</span><span id="mId">-</span></div>
+          <div class="meta-kv"><span>Draw Order</span><span id="mZ">-</span></div>
+          <div class="meta-kv"><span>Clip Mask</span><span id="mClip">none</span></div>
+          <div class="meta-kv"><span>Logical Bounds</span><span id="mBounds">-</span></div>
+          <div class="meta-kv"><span>Texture Pixels</span><span id="mDims">-</span></div>
+          <div class="meta-kv"><span>Effective Scale</span><span id="mScale">-</span></div>
+          <div class="meta-kv"><span>State</span><span id="mState">On disk</span></div>
+        </div>
+
+        <div class="action-stack">
+          <label class="btn primary" style="justify-content:center;cursor:pointer">
+            Stage Replacement PNG (In Memory)
+            <input type="file" id="stagePngInput" accept="image/png" hidden />
+          </label>
+          <button class="btn ok" id="savePartBtn" disabled>Save Selected to Disk</button>
+          <button class="btn" id="downloadPngBtn">Download PNG</button>
+          <button class="btn danger" id="discardPartBtn" disabled>Discard Selected</button>
+          <button class="btn danger" id="discardAllBtn" style="display:none">Discard All Staged</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {
+  MAX_TEXTURE_DIM,
+  checkAspectAndScale,
+  createStagingStore,
+  hasPngSignature,
+} from '/model.mjs';
+
+const staging = createStagingStore({
+  onRevoke: (url) => {
+    try { URL.revokeObjectURL(url); } catch {}
+  },
+});
+
+const state = {
+  charId: new URLSearchParams(location.search).get('char') || '',
+  studioUrl: 'http://localhost:5173',
+  pack: null,
+  schema: 1,
+  canvasSize: { width: 864, height: 1152 },
+  parts: [],
+  diskImages: new Map(),
+  visible: new Map(),
+  selectedId: '',
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  bg: 'checker',
+  chan: 'rgba',
+  showPivot: true,
+  showGrid: true,
+  showOriginal: false,
+  compMode: 'open',
+  cacheBust: Date.now(),
+  channelCache: new Map(),
+};
+
+let toastTimer = null;
+function toast(msg, isErr = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.toggle('err', isErr);
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Failed to decode image: ${src}`));
+    img.src = src;
+  });
+}
+
+function getSelectedPart() {
+  return state.parts.find((p) => p.id === state.selectedId) || null;
+}
+
+function getActiveImage(partId, forceDisk = false) {
+  if (!forceDisk) {
+    const st = staging.get(partId);
+    if (st && st.img) return st.img;
+  }
+  return state.diskImages.get(partId) || null;
+}
+
+function getActiveStats(part) {
+  const st = staging.get(part.id);
+  if (st) return { width: st.width, height: st.height, bytes: st.bytes.byteLength, staged: true };
+  if (part.stats) return { ...part.stats, staged: false };
+  const img = state.diskImages.get(part.id);
+  return { width: img?.naturalWidth || 0, height: img?.naturalHeight || 0, bytes: 0, staged: false };
+}
+
+function updateGlobalBadges() {
+  const n = staging.count();
+  const badge = document.getElementById('stagedBadge');
+  badge.style.display = n > 0 ? '' : 'none';
+  badge.textContent = `${n} unsaved`;
+  document.getElementById('discardAllBtn').style.display = n > 0 ? '' : 'none';
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderPartList() {
+  const list = document.getElementById('partList');
+  list.innerHTML = '';
+  document.getElementById('layerCountBadge').textContent = `${state.parts.length} / 6`;
+
+  for (const p of state.parts) {
+    const staged = staging.get(p.id);
+    const stats = getActiveStats(p);
+    const rel = String(p.src || '').replace(/^\.\//, '');
+    const thumbSrc = staged ? staged.url : `/assets/${encodeURI(rel)}?t=${state.cacheBust}`;
+    const isVis = state.visible.get(p.id) !== false;
+    const scaleInfo = checkAspectAndScale(stats.width, stats.height, p.bounds);
+
+    const item = document.createElement('div');
+    item.className = 'part-item' + (state.selectedId === p.id ? ' selected' : '');
+    item.dataset.partId = p.id;
+    item.innerHTML = `
+      <img class="part-thumb" src="${thumbSrc}" alt="${p.id}" />
+      <div class="part-meta">
+        <div class="part-row">
+          <span class="part-id">${p.id}</span>
+          ${staged ? '<span class="tag-staged">UNSAVED</span>' : ''}
+        </div>
+        <div class="part-sub">
+          <span>${stats.width}×${stats.height} (${scaleInfo.scaleX}×)</span>
+          <span>z:${p.zIndex}</span>
+        </div>
+        ${p.clipBy ? `<div class="part-clip">clipBy: ${escHtml(p.clipBy)}</div>` : ''}
+      </div>
+      <button class="vis-btn ${isVis ? '' : 'off'}" title="Toggle in composite preview">${isVis ? '👁' : '🚫'}</button>
+    `;
+    item.addEventListener('click', (e) => {
+      if (e.target.classList.contains('vis-btn')) {
+        state.visible.set(p.id, !isVis);
+        renderPartList();
+        renderComposite();
+        return;
+      }
+      state.selectedId = p.id;
+      state.showOriginal = false;
+      document.getElementById('compareChk').checked = false;
+      renderAll();
+      fitTextureView();
+    });
+    list.appendChild(item);
+  }
+}
+
+function renderMetaAndControls() {
+  const p = getSelectedPart();
+  const staged = p ? staging.get(p.id) : null;
+  for (const id of ['savePartBtn', 'bannerSaveBtn']) {
+    const button = document.getElementById(id);
+    button.disabled = !staged || !p?.canSavePng;
+    button.title = p && !p.canSavePng ? 'Preview only. Download the PNG separately to preserve the original format.' : '';
+  }
+  document.getElementById('discardPartBtn').disabled = !staged;
+  document.getElementById('compareWrap').style.display = staged ? 'inline-flex' : 'none';
+  document.getElementById('stagedBanner').classList.toggle('show', Boolean(staged));
+
+  const aspectBanner = document.getElementById('aspectBanner');
+  if (!p) {
+    aspectBanner.classList.remove('show');
+    return;
+  }
+
+  const stats = getActiveStats(p);
+  const scaleInfo = checkAspectAndScale(stats.width, stats.height, p.bounds);
+  const showAspectWarn = Boolean(staged && scaleInfo.aspectWarning);
+  aspectBanner.classList.toggle('show', showAspectWarn);
+  if (showAspectWarn) {
+    const pct = (scaleInfo.aspectDelta * 100).toFixed(1);
+    document.getElementById('aspectBannerText').textContent =
+      `Aspect ratio differs by ${pct}% from logical bounds (${p.bounds.w}×${p.bounds.h}). Studio will still keep logical bounds unchanged.`;
+  }
+
+  document.getElementById('mId').textContent = p.id;
+  document.getElementById('mZ').textContent = `zIndex ${p.zIndex}`;
+  document.getElementById('mClip').textContent = p.clipBy || 'none';
+  document.getElementById('mBounds').textContent = p.bounds
+    ? `${p.bounds.x}, ${p.bounds.y}, ${p.bounds.w}×${p.bounds.h}`
+    : '-';
+  document.getElementById('mDims').textContent = `${stats.width}×${stats.height} (${(stats.bytes / 1024).toFixed(1)} KB)`;
+  document.getElementById('mScale').textContent = `${scaleInfo.scaleX}× / ${scaleInfo.scaleY}×`;
+  document.getElementById('mState').textContent = staged ? 'Staged in memory' : 'On disk';
+
+  document.getElementById('infoLeft').textContent =
+    `${p.id} · z:${p.zIndex}${p.clipBy ? ` · clipBy:${p.clipBy}` : ''} · ${stats.width}×${stats.height}` +
+    (staged ? ' [STAGED]' : ' [DISK]');
+}
+
+function getChannelImage(img, key, mode) {
+  if (mode === 'rgba') return img;
+  const cacheKey = `${key}:${mode}`;
+  if (state.channelCache.has(cacheKey)) return state.channelCache.get(cacheKey);
+  const off = document.createElement('canvas');
+  off.width = img.naturalWidth;
+  off.height = img.naturalHeight;
+  const ctx = off.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const idata = ctx.getImageData(0, 0, off.width, off.height);
+  const d = idata.data;
+  if (mode === 'alpha') {
+    for (let i = 0; i < d.length; i += 4) {
+      const a = d[i + 3];
+      d[i] = a; d[i + 1] = a; d[i + 2] = a; d[i + 3] = 255;
+    }
+  } else if (mode === 'rgb') {
+    for (let i = 0; i < d.length; i += 4) d[i + 3] = 255;
+  }
+  ctx.putImageData(idata, 0, 0);
+  state.channelCache.set(cacheKey, off);
+  return off;
+}
+
+function fitTextureView() {
+  const p = getSelectedPart();
+  if (!p) return;
+  const img = getActiveImage(p.id, state.showOriginal);
+  if (!img) return;
+  const wrap = document.getElementById('canvasWrap');
+  const pad = 40;
+  const sx = (wrap.clientWidth - pad * 2) / Math.max(1, img.naturalWidth);
+  const sy = (wrap.clientHeight - pad * 2) / Math.max(1, img.naturalHeight);
+  state.zoom = Math.max(0.25, Math.min(12, Math.min(sx, sy)));
+  state.panX = 0;
+  state.panY = 0;
+  renderTextureCanvas();
+}
+
+function renderTextureCanvas() {
+  const p = getSelectedPart();
+  const wrap = document.getElementById('canvasWrap');
+  const canvas = document.getElementById('texCanvas');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = wrap.clientWidth;
+  const ch = wrap.clientHeight;
+  if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+
+  if (state.bg === 'dark') { ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, cw, ch); }
+  else if (state.bg === 'light') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch); }
+  else if (state.bg === 'green') { ctx.fillStyle = '#00b140'; ctx.fillRect(0, 0, cw, ch); }
+  else if (state.bg === 'red') { ctx.fillStyle = '#ff1744'; ctx.fillRect(0, 0, cw, ch); }
+  else {
+    const s = 14;
+    for (let y = 0; y < ch; y += s) {
+      for (let x = 0; x < cw; x += s) {
+        ctx.fillStyle = ((x / s + y / s) | 0) % 2 === 0 ? '#1b2436' : '#26324a';
+        ctx.fillRect(x, y, s, s);
+      }
+    }
+  }
+
+  if (!p) return;
+  const rawImg = getActiveImage(p.id, state.showOriginal);
+  if (!rawImg) return;
+  const staged = staging.get(p.id);
+  const cacheKey = `${p.id}:${state.showOriginal || !staged ? 'disk' : staged.stagedAt}`;
+  const srcImg = getChannelImage(rawImg, cacheKey, state.chan);
+
+  const iw = rawImg.naturalWidth;
+  const ih = rawImg.naturalHeight;
+  const zw = iw * state.zoom;
+  const zh = ih * state.zoom;
+  const dx = Math.round((cw - zw) / 2 + state.panX);
+  const dy = Math.round((ch - zh) / 2 + state.panY);
+
+  ctx.imageSmoothingEnabled = state.zoom < 2;
+  ctx.drawImage(srcImg, dx, dy, zw, zh);
+
+  ctx.strokeStyle = staged && !state.showOriginal ? 'rgba(245, 158, 11, 0.85)' : 'rgba(99, 102, 241, 0.7)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(dx + 0.5, dy + 0.5, zw, zh);
+
+  if (state.showGrid && state.zoom >= 4) {
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+    ctx.beginPath();
+    for (let x = 1; x < iw; x++) {
+      const px = dx + x * state.zoom;
+      ctx.moveTo(px, dy); ctx.lineTo(px, dy + zh);
+    }
+    for (let y = 1; y < ih; y++) {
+      const py = dy + y * state.zoom;
+      ctx.moveTo(dx, py); ctx.lineTo(dx + zw, py);
+    }
+    ctx.stroke();
+  }
+
+  if (state.showPivot && p.bounds && Array.isArray(p.pivot)) {
+    const pxCanvas = state.schema === 2 || p.pivot[0] > 1.5 ? p.pivot[0] : p.pivot[0] * state.canvasSize.width;
+    const pyCanvas = state.schema === 2 || p.pivot[1] > 1.5 ? p.pivot[1] : p.pivot[1] * state.canvasSize.height;
+    const ux = (pxCanvas - p.bounds.x) / Math.max(1e-6, p.bounds.w);
+    const uy = (pyCanvas - p.bounds.y) / Math.max(1e-6, p.bounds.h);
+    const px = dx + ux * zw;
+    const py = dy + uy * zh;
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(px - 10, py); ctx.lineTo(px + 10, py);
+    ctx.moveTo(px, py - 10); ctx.lineTo(px, py + 10);
+    ctx.stroke();
+  }
+
+  document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+}
+
+/**
+ * Composite preview proving logical bounds, zIndex draw order, and `clipBy: "mouth_cavity"`
+ * stencil clipping remain intact even when swapping in higher-resolution PNGs.
+ */
+function renderComposite() {
+  const canvas = document.getElementById('compCanvas');
+  const ctx = canvas.getContext('2d');
+  const cw = canvas.width;
+  const ch = canvas.height;
+  ctx.clearRect(0, 0, cw, ch);
+
+  const visibleIds = new Set();
+  if (state.compMode === 'open') {
+    ['mouth_cavity', 'mouth_tongue', 'mouth_teeth', 'mouth_lip_open'].forEach((id) => visibleIds.add(id));
+  } else if (state.compMode === 'pout') {
+    visibleIds.add('mouth_pout');
+  } else {
+    visibleIds.add('mouth_closed');
+  }
+
+  const activeParts = state.parts.filter(
+    (p) => p.bounds && visibleIds.has(p.id) && state.visible.get(p.id) !== false && getActiveImage(p.id)
+  );
+  if (!activeParts.length) return;
+
+  // Union logical bounds across all 6 mouth layers so switching modes stays aligned
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const p of state.parts) {
+    if (!p.bounds) continue;
+    minX = Math.min(minX, p.bounds.x);
+    minY = Math.min(minY, p.bounds.y);
+    maxX = Math.max(maxX, p.bounds.x + p.bounds.w);
+    maxY = Math.max(maxY, p.bounds.y + p.bounds.h);
+  }
+  const bw = Math.max(1, maxX - minX);
+  const bh = Math.max(1, maxY - minY);
+  const pad = 28;
+  const scale = Math.min((cw - pad * 2) / bw, (ch - pad * 2) / bh);
+  const ox = (cw - bw * scale) / 2 - minX * scale;
+  const oy = (ch - bh * scale) / 2 - minY * scale;
+
+  const cavityPart = state.parts.find((p) => p.id === 'mouth_cavity');
+  const cavityImg = cavityPart ? getActiveImage('mouth_cavity') : null;
+
+  for (const p of activeParts) {
+    const img = getActiveImage(p.id);
+    const rx = ox + p.bounds.x * scale;
+    const ry = oy + p.bounds.y * scale;
+    const rw = p.bounds.w * scale;
+    const rh = p.bounds.h * scale;
+
+    if (p.clipBy === 'mouth_cavity' && cavityPart && cavityPart.bounds && cavityImg) {
+      const off = document.createElement('canvas');
+      off.width = cw;
+      off.height = ch;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, rx, ry, rw, rh);
+      octx.globalCompositeOperation = 'destination-in';
+      octx.drawImage(
+        cavityImg,
+        ox + cavityPart.bounds.x * scale,
+        oy + cavityPart.bounds.y * scale,
+        cavityPart.bounds.w * scale,
+        cavityPart.bounds.h * scale
+      );
+      ctx.drawImage(off, 0, 0);
+    } else {
+      ctx.drawImage(img, rx, ry, rw, rh);
+    }
+  }
+}
+
+function renderAll() {
+  updateGlobalBadges();
+  renderPartList();
+  renderMetaAndControls();
+  renderTextureCanvas();
+  renderComposite();
+}
+
+async function stageReplacementFile(file) {
+  const p = getSelectedPart();
+  if (!p || !file) return;
+  try {
+    const buf = new Uint8Array(await file.arrayBuffer());
+    if (!hasPngSignature(buf)) {
+      toast('Rejected: file does not have a valid PNG signature. Original left intact.', true);
+      return;
+    }
+    const blob = new Blob([buf], { type: 'image/png' });
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(blob);
+    } catch {
+      toast('Rejected: corrupted or truncated PNG could not be decoded. Original left intact.', true);
+      return;
+    }
+    const width = bitmap.width;
+    const height = bitmap.height;
+    bitmap.close();
+    if (width > MAX_TEXTURE_DIM || height > MAX_TEXTURE_DIM) {
+      toast(`Rejected: ${width}×${height} exceeds ${MAX_TEXTURE_DIM}×${MAX_TEXTURE_DIM} WebGL limit.`, true);
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    let img;
+    try {
+      img = await loadImage(url);
+    } catch {
+      URL.revokeObjectURL(url);
+      toast('Rejected: browser failed to decode PNG. Original left intact.', true);
+      return;
+    }
+
+    staging.stage(p.id, { bytes: buf, width, height, url, img, name: file.name });
+    state.showOriginal = false;
+    document.getElementById('compareChk').checked = false;
+    state.channelCache.clear();
+    renderAll();
+    fitTextureView();
+    toast(`Staged ${p.id}.png in memory (${width}×${height}). Click Save to Disk to apply.`);
+  } catch (err) {
+    toast(err instanceof Error ? err.message : String(err), true);
+  }
+}
+
+async function saveSelectedPart() {
+  const p = getSelectedPart();
+  if (!p) return;
+  const staged = staging.get(p.id);
+  if (!staged) return;
+
+  const btn = document.getElementById('savePartBtn');
+  btn.disabled = true;
+  try {
+    const res = await fetch(
+      `/api/save-part?char=${encodeURIComponent(state.charId)}&part=${encodeURIComponent(p.id)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/png' },
+        body: staged.bytes,
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) {
+      toast(data.error || 'Save rejected by server. Original left intact.', true);
+      return;
+    }
+    staging.markSaved(p.id);
+    state.cacheBust = Date.now();
+    const rel = String(p.src || '').replace(/^\.\//, '');
+    const freshImg = await loadImage(`/assets/${encodeURI(rel)}?t=${state.cacheBust}`);
+    state.diskImages.set(p.id, freshImg);
+    p.stats = { ...data.stats, relPath: rel };
+    state.channelCache.clear();
+    renderAll();
+    fitTextureView();
+    toast(`Saved ${p.id}.png (${data.stats.width}×${data.stats.height}) — backup created, rig.json unchanged.`);
+  } catch (err) {
+    toast(`Save failed: ${err instanceof Error ? err.message : String(err)}`, true);
+  } finally {
+    renderMetaAndControls();
+  }
+}
+
+function downloadSelectedPng() {
+  const p = getSelectedPart();
+  if (!p) return;
+  const staged = staging.get(p.id);
+  const a = document.createElement('a');
+  if (staged) {
+    a.href = staged.url;
+  } else {
+    const rel = String(p.src || '').replace(/^\.\//, '');
+    a.href = `/assets/${encodeURI(rel)}?t=${state.cacheBust}`;
+  }
+  a.download = `${p.id}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function loadCharacter(charId) {
+  staging.discardAll();
+  state.charId = charId;
+  state.cacheBust = Date.now();
+  state.channelCache.clear();
+  document.getElementById('openStudioLink').href = `${state.studioUrl}/?char=${encodeURIComponent(charId)}`;
+
+  const res = await fetch(`/api/mouth?char=${encodeURIComponent(charId)}`);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Failed to load mouth layers');
+
+  state.pack = data.pack;
+  state.schema = data.schema;
+  state.canvasSize = data.canvas;
+  state.parts = data.parts;
+  state.visible = new Map(data.parts.map((p) => [p.id, true]));
+  state.diskImages.clear();
+
+  document.getElementById('packBadge').textContent =
+    `${data.pack.name} · ${data.parts.length} mouth layers · schema ${data.schema}`;
+
+  await Promise.all(
+    data.parts.map(async (p) => {
+      const rel = String(p.src || '').replace(/^\.\//, '');
+      const img = await loadImage(`/assets/${encodeURI(rel)}?t=${state.cacheBust}`);
+      state.diskImages.set(p.id, img);
+    })
+  );
+
+  state.selectedId = data.parts.find((p) => p.id === 'mouth_pout')?.id || data.parts[0]?.id || '';
+  state.showOriginal = false;
+  document.getElementById('compareChk').checked = false;
+  renderAll();
+  fitTextureView();
+}
+
+// Wire events
+document.getElementById('charSelect').addEventListener('change', (e) => loadCharacter(e.target.value));
+document.getElementById('reloadBtn').addEventListener('click', async () => {
+  await loadCharacter(state.charId);
+  toast('Reloaded mouth textures from disk.');
+});
+document.getElementById('fitBtn').addEventListener('click', fitTextureView);
+document.querySelectorAll('[data-zoom]').forEach((b) => {
+  b.addEventListener('click', () => {
+    state.zoom = Number(b.dataset.zoom);
+    state.panX = 0;
+    state.panY = 0;
+    renderTextureCanvas();
+  });
+});
+document.getElementById('bgSelect').addEventListener('change', (e) => { state.bg = e.target.value; renderTextureCanvas(); });
+document.getElementById('chanSelect').addEventListener('change', (e) => { state.chan = e.target.value; renderTextureCanvas(); });
+document.getElementById('pivotChk').addEventListener('change', (e) => { state.showPivot = e.target.checked; renderTextureCanvas(); });
+document.getElementById('gridChk').addEventListener('change', (e) => { state.showGrid = e.target.checked; renderTextureCanvas(); });
+document.getElementById('compareChk').addEventListener('change', (e) => { state.showOriginal = e.target.checked; renderTextureCanvas(); });
+
+document.querySelectorAll('[data-mode]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.compMode = btn.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active-chip', b === btn));
+    renderComposite();
+  });
+});
+
+document.getElementById('stagePngInput').addEventListener('change', (e) => {
+  if (e.target.files?.[0]) stageReplacementFile(e.target.files[0]);
+  e.target.value = '';
+});
+document.getElementById('savePartBtn').addEventListener('click', saveSelectedPart);
+document.getElementById('bannerSaveBtn').addEventListener('click', saveSelectedPart);
+document.getElementById('downloadPngBtn').addEventListener('click', downloadSelectedPng);
+
+function discardSelected() {
+  const p = getSelectedPart();
+  if (!p) return;
+  if (staging.discard(p.id)) {
+    state.showOriginal = false;
+    document.getElementById('compareChk').checked = false;
+    state.channelCache.clear();
+    renderAll();
+    fitTextureView();
+    toast(`Discarded staged replacement for ${p.id}.png.`);
+  }
+}
+document.getElementById('discardPartBtn').addEventListener('click', discardSelected);
+document.getElementById('bannerDiscardBtn').addEventListener('click', discardSelected);
+document.getElementById('discardAllBtn').addEventListener('click', () => {
+  const n = staging.discardAll();
+  if (n > 0) {
+    state.showOriginal = false;
+    document.getElementById('compareChk').checked = false;
+    state.channelCache.clear();
+    renderAll();
+    fitTextureView();
+    toast(`Discarded ${n} staged replacement(s).`);
+  }
+});
+
+// Pan, wheel zoom, and drag-and-drop PNG staging
+const wrap = document.getElementById('canvasWrap');
+let dragging = false, lx = 0, ly = 0;
+wrap.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('mouseup', () => { dragging = false; });
+window.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  state.panX += e.clientX - lx;
+  state.panY += e.clientY - ly;
+  lx = e.clientX;
+  ly = e.clientY;
+  renderTextureCanvas();
+});
+wrap.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+  state.zoom = Math.max(0.25, Math.min(16, state.zoom * factor));
+  renderTextureCanvas();
+}, { passive: false });
+wrap.addEventListener('dragover', (e) => { e.preventDefault(); wrap.classList.add('dragover'); });
+wrap.addEventListener('dragleave', () => wrap.classList.remove('dragover'));
+wrap.addEventListener('drop', (e) => {
+  e.preventDefault();
+  wrap.classList.remove('dragover');
+  const f = e.dataTransfer?.files?.[0];
+  if (f) stageReplacementFile(f);
+});
+
+window.addEventListener('beforeunload', (e) => {
+  if (staging.count() > 0) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+window.addEventListener('resize', () => renderTextureCanvas());
+
+// Bootstrap
+const packsRes = await fetch('/api/packs');
+const { packs, studioUrl } = await packsRes.json();
+if (studioUrl) state.studioUrl = studioUrl;
+const sel = document.getElementById('charSelect');
+for (const p of packs) {
+  const opt = document.createElement('option');
+  opt.value = p.id;
+  opt.textContent = `${p.name} (${p.id})`;
+  sel.appendChild(opt);
+}
+const initId = packs.some((p) => p.id === state.charId) ? state.charId : packs[0]?.id;
+if (initId) {
+  sel.value = initId;
+  await loadCharacter(initId);
+}
+</script>
+</body>
+</html>

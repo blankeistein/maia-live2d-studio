@@ -1,0 +1,1021 @@
+{
+  "schema": 2,
+  "modelName": "ai-claude-work-nb3-native-rgba",
+  "version": "1.0.0",
+  "headPivot": [
+    575,
+    326.56
+  ],
+  "neckPivot": [
+    575,
+    341.68
+  ],
+  "eyeLCenter": [
+    601.76,
+    249.87
+  ],
+  "eyeRCenter": [
+    542.85,
+    279.49
+  ],
+  "mouthCenter": [
+    580.72,
+    295.76
+  ],
+  "bust": false,
+  "canvasWidth": 1152,
+  "canvasHeight": 1536,
+  "parts": [
+    {
+      "id": "dragon_tail",
+      "name": "Dragon Tail",
+      "nameZh": "龙尾",
+      "group": "body",
+      "zIndex": 0,
+      "pivot": [
+        666,
+        679
+      ],
+      "meshCols": 14,
+      "meshRows": 18,
+      "src": "./characters/ai-claude-work/parts/dragon_tail.png",
+      "bounds": {
+        "x": 640,
+        "y": 661,
+        "w": 281,
+        "h": 795
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "dragon_wings",
+      "name": "Dragon Wings",
+      "nameZh": "龙翼",
+      "group": "accessory",
+      "zIndex": 1,
+      "pivot": [
+        580,
+        435
+      ],
+      "meshCols": 18,
+      "meshRows": 10,
+      "src": "./characters/ai-claude-work/parts/dragon_wings.png",
+      "bounds": {
+        "x": 204,
+        "y": 341,
+        "w": 772,
+        "h": 266
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "zIndex": 2,
+      "pivot": [
+        575,
+        245
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/back_hair.png",
+      "bounds": {
+        "x": 256,
+        "y": 133,
+        "w": 635,
+        "h": 741
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body Inner",
+      "nameZh": "内搭身体",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        575,
+        625
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/ai-claude-work/parts/body_inner.png",
+      "bounds": {
+        "x": 349,
+        "y": 257,
+        "w": 461,
+        "h": 1224
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        575,
+        341.68
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/neck_shadow.png",
+      "bounds": {
+        "x": 533,
+        "y": 257,
+        "w": 123,
+        "h": 120
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Skirt",
+      "nameZh": "裙摆",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        597.5,
+        603
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 401,
+        "y": 600,
+        "w": 393,
+        "h": 682
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Top",
+      "nameZh": "上衣",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        572,
+        372.25
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/ai-claude-work/parts/jacket_torso.png",
+      "bounds": {
+        "x": 445,
+        "y": 323,
+        "w": 253,
+        "h": 319
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "collar_front",
+      "name": "Front Accessory",
+      "nameZh": "胸前饰品",
+      "group": "accessory",
+      "zIndex": 7,
+      "pivot": [
+        585.5,
+        623.5
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/ai-claude-work/parts/collar_front.png",
+      "bounds": {
+        "x": 438,
+        "y": 344,
+        "w": 294,
+        "h": 558
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "held_cable",
+      "name": "Cable Coil",
+      "nameZh": "盘绕电缆",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        446,
+        531
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/held_cable.png",
+      "bounds": {
+        "x": 310,
+        "y": 468,
+        "w": 243,
+        "h": 316
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm",
+      "nameZh": "左臂",
+      "group": "body",
+      "zIndex": 9,
+      "pivot": [
+        660,
+        387
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/arm_L.png",
+      "bounds": {
+        "x": 358,
+        "y": 350,
+        "w": 350,
+        "h": 320
+      },
+      "visible": true,
+      "opacity": 1,
+      "grip": {
+        "part": "held_cable",
+        "at": [
+          392,
+          629
+        ]
+      }
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm",
+      "nameZh": "右臂",
+      "group": "body",
+      "zIndex": 10,
+      "pivot": [
+        496,
+        400
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/arm_R.png",
+      "bounds": {
+        "x": 372,
+        "y": 372,
+        "w": 186,
+        "h": 235
+      },
+      "visible": true,
+      "opacity": 1,
+      "grip": {
+        "part": "held_cable",
+        "at": [
+          500,
+          553
+        ]
+      }
+    },
+    {
+      "id": "cable_front",
+      "name": "Upper Cable Loop",
+      "nameZh": "电缆上沿",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        453,
+        465
+      ],
+      "meshCols": 12,
+      "meshRows": 6,
+      "src": "./characters/ai-claude-work/parts/cable_front.png",
+      "bounds": {
+        "x": 337,
+        "y": 382,
+        "w": 210,
+        "h": 94
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        521,
+        292.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/ear_R.png",
+      "bounds": {
+        "x": 503,
+        "y": 281,
+        "w": 37,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        666.5,
+        273
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/ear_L.png",
+      "bounds": {
+        "x": 641,
+        "y": 242,
+        "w": 50,
+        "h": 63
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底图",
+      "group": "head",
+      "zIndex": 14,
+      "pivot": [
+        575,
+        326.56
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/face_base.png",
+      "bounds": {
+        "x": 509,
+        "y": 181,
+        "w": 132,
+        "h": 152
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        563.5,
+        279.5
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/nose.png",
+      "bounds": {
+        "x": 558,
+        "y": 272,
+        "w": 12,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera",
+      "nameZh": "右眼白",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 529,
+        "y": 270,
+        "w": 30,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-claude-work/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 534,
+        "y": 267,
+        "w": 23,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Highlight",
+      "nameZh": "右高光",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 543,
+        "y": 272,
+        "w": 9,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Eye",
+      "nameZh": "右星星眼",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 534,
+        "y": 264,
+        "w": 26,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 533,
+        "y": 277,
+        "w": 20,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 517,
+        "y": 268,
+        "w": 41,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Crease",
+      "nameZh": "右双眼皮",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 527,
+        "y": 264,
+        "w": 25,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右闭眼",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        542.85,
+        279.49
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 524,
+        "y": 267,
+        "w": 34,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera",
+      "nameZh": "左眼白",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 584,
+        "y": 240,
+        "w": 37,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-claude-work/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 588,
+        "y": 237,
+        "w": 27,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Highlight",
+      "nameZh": "左高光",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 596,
+        "y": 243,
+        "w": 10,
+        "h": 8
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Eye",
+      "nameZh": "左星星眼",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 588,
+        "y": 236,
+        "w": 27,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 595,
+        "y": 248,
+        "w": 22,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 578,
+        "y": 232,
+        "w": 53,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Crease",
+      "nameZh": "左双眼皮",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 577,
+        "y": 236,
+        "w": 21,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左闭眼",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        601.76,
+        249.87
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 580,
+        "y": 238,
+        "w": 45,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        580.72,
+        295.76
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/ai-claude-work/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 566,
+        "y": 287,
+        "w": 28,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        580.72,
+        295.76
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 566,
+        "y": 287,
+        "w": 28,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Teeth",
+      "nameZh": "牙齿",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        580.72,
+        295.76
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 568,
+        "y": 288,
+        "w": 24,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lips",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        580.72,
+        295.76
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/ai-claude-work/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 565,
+        "y": 287,
+        "w": 29,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout",
+      "nameZh": "嘟嘴",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        580.72,
+        295.76
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/ai-claude-work/parts/mouth_pout.png",
+      "bounds": {
+        "x": 573,
+        "y": 291,
+        "w": 14,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "闭嘴微笑",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        580.72,
+        295.76
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/ai-claude-work/parts/mouth_closed.png",
+      "bounds": {
+        "x": 566,
+        "y": 288,
+        "w": 28,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Brow",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        526.5,
+        250
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/brow_R.png",
+      "bounds": {
+        "x": 514,
+        "y": 240,
+        "w": 25,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Brow",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        589,
+        223.5
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/ai-claude-work/parts/brow_L.png",
+      "bounds": {
+        "x": 564,
+        "y": 215,
+        "w": 52,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "右侧发",
+      "group": "hair",
+      "zIndex": 40,
+      "pivot": [
+        513.5,
+        161
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/hair_side_R.png",
+      "bounds": {
+        "x": 434,
+        "y": 159,
+        "w": 159,
+        "h": 260
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "左侧发",
+      "group": "hair",
+      "zIndex": 41,
+      "pivot": [
+        613.5,
+        197
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/ai-claude-work/parts/hair_side_L.png",
+      "bounds": {
+        "x": 570,
+        "y": 195,
+        "w": 87,
+        "h": 193
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs",
+      "nameZh": "刘海",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        561,
+        173.4
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/ai-claude-work/parts/hair_bangs.png",
+      "bounds": {
+        "x": 449,
+        "y": 134,
+        "w": 223,
+        "h": 192
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "headdress_main",
+      "name": "Headwear",
+      "nameZh": "头饰",
+      "group": "accessory",
+      "zIndex": 43,
+      "pivot": [
+        579.5,
+        162
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/ai-claude-work/parts/headdress_main.png",
+      "bounds": {
+        "x": 429,
+        "y": 46,
+        "w": 301,
+        "h": 232
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "ai-claude-work",
+  "creator": {
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/artworks/150718881"
+  },
+  "order": 101,
+  "collection": "ai-girls",
+  "accent": "#574173",
+  "assetBase": "./characters/ai-claude-work",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    }
+  },
+  "license": "ZipZipPipe open-sharing statement (non-commercial)",
+  "i18n": {
+    "zh-CN": {
+      "name": "ComfyUI 娘",
+      "studioTitle": "ComfyUI 娘 Studio",
+      "tagline": "AI 娘合集 · 44 件",
+      "featureHint": "龙翼工装，支持眨眼、口型同步与星星眼",
+      "keywords": "ComfyUI 娘 龙翼工装 comfyui comfy ui AI娘 ai girls collection 合集 switch character"
+    },
+    "zh-TW": {
+      "name": "ComfyUI 娘",
+      "studioTitle": "ComfyUI 娘 Studio",
+      "tagline": "AI 娘合集 · 44 件",
+      "featureHint": "龍翼工裝，支援眨眼、口型同步與星星眼",
+      "keywords": "ComfyUI 娘 龍翼工裝 comfyui comfy ui AI娘 ai girls collection 合集 switch character"
+    },
+    "en": {
+      "name": "ComfyUI-chan",
+      "studioTitle": "ComfyUI-chan Studio",
+      "tagline": "AI Girls · 44 Parts",
+      "featureHint": "Dragon-wing workwear with blinking, lip sync and starry eyes",
+      "keywords": "ComfyUI-chan Dragon-Wing Workwear comfyui comfy ui AI娘 ai girls collection 合集 switch character"
+    },
+    "ja": {
+      "name": "ComfyUI娘",
+      "studioTitle": "ComfyUI娘 Studio",
+      "tagline": "AI娘コレクション · 44パーツ",
+      "featureHint": "竜翼の作業着。まばたき・リップシンク・星目に対応",
+      "keywords": "ComfyUI娘 竜翼の作業着 comfyui comfy ui AI娘 ai girls collection 合集 switch character"
+    },
+    "ko": {
+      "name": "ComfyUI 소녀",
+      "studioTitle": "ComfyUI 소녀 Studio",
+      "tagline": "AI 소녀 컬렉션 · 44파츠",
+      "featureHint": "용날개 작업복. 눈 깜빡임, 립싱크, 별눈을 지원합니다",
+      "keywords": "ComfyUI 소녀 용날개 작업복 comfyui comfy ui AI娘 ai girls collection 合集 switch character"
+    }
+  }
+}

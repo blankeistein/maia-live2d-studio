@@ -11,8 +11,8 @@ function subscribe(channel, callback) {
 }
 
 contextBridge.exposeInMainWorld('petAPI', {
-  setMousePassthrough(passthrough) {
-    ipcRenderer.send('pet:set-passthrough', Boolean(passthrough));
+  setMousePassthrough(passthrough, ctrlUnlockArmed) {
+    ipcRenderer.send('pet:set-passthrough', Boolean(passthrough), Boolean(ctrlUnlockArmed));
   },
   startDrag() {
     ipcRenderer.send('pet:drag-start');
@@ -43,6 +43,9 @@ contextBridge.exposeInMainWorld('petAPI', {
   },
   setClickThroughLocked(locked) {
     ipcRenderer.send('pet:set-locked', Boolean(locked));
+  },
+  getMainState() {
+    return ipcRenderer.invoke('pet:get-main-state');
   },
   showContextMenu() {
     ipcRenderer.send('pet:show-context-menu');

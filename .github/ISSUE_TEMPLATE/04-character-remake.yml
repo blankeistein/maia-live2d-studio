@@ -7,6 +7,7 @@ body:
     attributes:
       value: |
         This issue type is for **tracked remake work**. Finished showcases belong in [Discussions › Show and tell](https://github.com/Misakago/langcore-live2d-studio/discussions/categories/show-and-tell).
+        Describe the blocker and the steps that reproduce it.
         已完成的作品请发讨论区 Show and tell；这里只跟踪卡点和可复现的流程问题。
   - type: textarea
     id: goal

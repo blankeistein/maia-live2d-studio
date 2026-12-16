@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "xiaoxiao",
+  "creator": {
+    "name": "xuep-137",
+    "url": "https://github.com/Misakago/langcore-live2d-studio/issues/271"
+  },
+  "order": 13,
+  "accent": "#9333EA",
+  "assetBase": "./characters/xiaoxiao",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": ["avatar.png", "parts/face_base.png"],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 8
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "宵宵",
+      "studioTitle": "宵宵 Studio",
+      "tagline": "赛博猫耳耳机 · 53 件 2× 高清精模",
+      "featureHint": "猫耳与耳机霓虹灯效随参数呼吸发光，支持完全熄灯形态",
+      "keywords": "宵宵 换宵宵 xiaoxiao cyber cat 赛博 猫耳 耳机 霓虹 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "宵宵",
+      "studioTitle": "宵宵 Studio",
+      "tagline": "賽博貓耳耳機 · 53 件 2× 高清精模",
+      "featureHint": "貓耳與耳機霓虹燈效隨參數呼吸發光，支援完全熄燈形態",
+      "keywords": "宵宵 換宵宵 xiaoxiao cyber cat 賽博 貓耳 耳機 霓虹 換角色 switch character"
+    },
+    "en": {
+      "name": "XiaoXiao",
+      "studioTitle": "XiaoXiao Studio",
+      "tagline": "Cyber Cat-Ear Headphones · 53-Part 2× HD Rig",
+      "featureHint": "Dual unlit/neon cat ears & cyber headphones with breathing LED glow",
+      "keywords": "xiaoxiao cyber cat ears headphones neon glow switch character"
+    },
+    "ja": {
+      "name": "シャオシャオ",
+      "studioTitle": "シャオシャオ Studio",
+      "tagline": "サイバー猫耳ヘッドホン · 53パーツ 2× 高精細",
+      "featureHint": "消灯・発光対応のネオン猫耳＆ヘッドホンLEDパルス演出",
+      "keywords": "シャオシャオ xiaoxiao サイバー 猫耳 ヘッドホン ネオン キャラ切替"
+    },
+    "ko": {
+      "name": "샤오샤오",
+      "studioTitle": "샤오샤오 Studio",
+      "tagline": "사이버 고양이 귀 헤드폰 · 53파츠 2× 고화질",
+      "featureHint": "소등·발광 전환 가능한 네온 고양이 귀 및 헤드폰 LED 브리딩 효과",
+      "keywords": "샤오샤오 xiaoxiao 사이버 고양이 귀 헤드폰 네온 캐릭터 전환"
+    }
+  }
+}

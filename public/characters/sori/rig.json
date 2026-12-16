@@ -1,0 +1,1067 @@
+{
+  "schema": 2,
+  "modelName": "sori-voice-wave-idol-codex-rgba",
+  "version": "1.0.0",
+  "headPivot": [
+    433,
+    366
+  ],
+  "neckPivot": [
+    433,
+    396
+  ],
+  "eyeLCenter": [
+    495,
+    261
+  ],
+  "eyeRCenter": [
+    371,
+    261
+  ],
+  "mouthCenter": [
+    433,
+    328
+  ],
+  "bust": {
+    "left": [
+      474,
+      522
+    ],
+    "right": [
+      392,
+      522
+    ],
+    "radius": [
+      44,
+      40
+    ],
+    "amount": 0.35
+  },
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        433,
+        180
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/sori/parts/back_hair.png",
+      "bounds": {
+        "x": 241,
+        "y": 5,
+        "w": 378,
+        "h": 387
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body Inner",
+      "nameZh": "内搭身体",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        433,
+        560
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/sori/parts/body_inner.png",
+      "bounds": {
+        "x": 248,
+        "y": 354,
+        "w": 367,
+        "h": 798
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        433,
+        380
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/neck_shadow.png",
+      "bounds": {
+        "x": 387,
+        "y": 349,
+        "w": 93,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Skirt",
+      "nameZh": "百褶裙",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        433,
+        722
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/sori/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 184,
+        "y": 708,
+        "w": 495,
+        "h": 347
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_zipper_R",
+      "name": "Zipper Pull R",
+      "nameZh": "拉链坠 右",
+      "group": "accessory",
+      "zIndex": 4,
+      "pivot": [
+        310,
+        900
+      ],
+      "meshCols": 4,
+      "meshRows": 8,
+      "src": "./characters/sori/parts/strap_zipper_R.png",
+      "bounds": {
+        "x": 283,
+        "y": 887,
+        "w": 43,
+        "h": 93
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_zipper_L",
+      "name": "Zipper Pull L",
+      "nameZh": "拉链坠 左",
+      "group": "accessory",
+      "zIndex": 5,
+      "pivot": [
+        557,
+        900
+      ],
+      "meshCols": 4,
+      "meshRows": 8,
+      "src": "./characters/sori/parts/strap_zipper_L.png",
+      "bounds": {
+        "x": 539,
+        "y": 887,
+        "w": 48,
+        "h": 94
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Windbreaker",
+      "nameZh": "防风夹克",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        433,
+        480
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/sori/parts/jacket_torso.png",
+      "bounds": {
+        "x": 196,
+        "y": 405,
+        "w": 472,
+        "h": 519
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Arm R",
+      "nameZh": "右臂",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        298,
+        486
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/sori/parts/arm_R.png",
+      "bounds": {
+        "x": 36,
+        "y": 456,
+        "w": 289,
+        "h": 637
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Arm L",
+      "nameZh": "左臂",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        568,
+        486
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/sori/parts/arm_L.png",
+      "bounds": {
+        "x": 539,
+        "y": 458,
+        "w": 289,
+        "h": 635
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "collar_headphones",
+      "name": "Headphones",
+      "nameZh": "颈挂耳机",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        433,
+        420
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/sori/parts/collar_headphones.png",
+      "bounds": {
+        "x": 333,
+        "y": 373,
+        "w": 196,
+        "h": 116
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Ear R",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 10,
+      "pivot": [
+        318,
+        288
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/ear_R.png",
+      "bounds": {
+        "x": 301,
+        "y": 259,
+        "w": 25,
+        "h": 52
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Ear L",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 11,
+      "pivot": [
+        548,
+        288
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/ear_L.png",
+      "bounds": {
+        "x": 538,
+        "y": 260,
+        "w": 25,
+        "h": 51
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底图",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        433,
+        366
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/sori/parts/face_base.png",
+      "bounds": {
+        "x": 319,
+        "y": 108,
+        "w": 213,
+        "h": 266
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        433,
+        294
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/nose.png",
+      "bounds": {
+        "x": 422,
+        "y": 280,
+        "w": 23,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Eye R Sclera",
+      "nameZh": "右眼白",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 344,
+        "y": 238,
+        "w": 61,
+        "h": 48
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Eye R Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/sori/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 361,
+        "y": 239,
+        "w": 44,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Eye R Sub Highlight",
+      "nameZh": "右副高光",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 371,
+        "y": 268,
+        "w": 24,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Eye R Main Highlight",
+      "nameZh": "右主高光",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 375,
+        "y": 242,
+        "w": 16,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Eye R Starry",
+      "nameZh": "右星星眼",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 369,
+        "y": 246,
+        "w": 28,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Eye R Lower Lash",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 337,
+        "y": 261,
+        "w": 85,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Eye R Upper Lash",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 324,
+        "y": 221,
+        "w": 97,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Eye R Crease",
+      "nameZh": "右双眼皮",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 345,
+        "y": 221,
+        "w": 57,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Eye R Closed",
+      "nameZh": "右闭眼",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        371,
+        261
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 334,
+        "y": 256,
+        "w": 73,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Eye L Sclera",
+      "nameZh": "左眼白",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 461,
+        "y": 238,
+        "w": 58,
+        "h": 48
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Eye L Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/sori/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 462,
+        "y": 239,
+        "w": 44,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Eye L Sub Highlight",
+      "nameZh": "左副高光",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 471,
+        "y": 268,
+        "w": 24,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Eye L Main Highlight",
+      "nameZh": "左主高光",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 475,
+        "y": 242,
+        "w": 16,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Eye L Starry",
+      "nameZh": "左星星眼",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 470,
+        "y": 246,
+        "w": 28,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Eye L Lower Lash",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 448,
+        "y": 262,
+        "w": 76,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Eye L Upper Lash",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 446,
+        "y": 222,
+        "w": 82,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Eye L Crease",
+      "nameZh": "左双眼皮",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 465,
+        "y": 221,
+        "w": 53,
+        "h": 32
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Eye L Closed",
+      "nameZh": "左闭眼",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        495,
+        261
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 458,
+        "y": 256,
+        "w": 70,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        433,
+        328
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/sori/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 414,
+        "y": 323,
+        "w": 38,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        433,
+        328
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 420,
+        "y": 332,
+        "w": 26,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Teeth",
+      "nameZh": "牙齿",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        433,
+        328
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 418,
+        "y": 323,
+        "w": 30,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lips",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        433,
+        328
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/sori/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 414,
+        "y": 323,
+        "w": 38,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout",
+      "nameZh": "嘟嘴",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        433,
+        328
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/sori/parts/mouth_pout.png",
+      "bounds": {
+        "x": 424,
+        "y": 321,
+        "w": 18,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "闭嘴微笑",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        433,
+        328
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/sori/parts/mouth_closed.png",
+      "bounds": {
+        "x": 405,
+        "y": 317,
+        "w": 52,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Brow R",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        372,
+        202
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/brow_R.png",
+      "bounds": {
+        "x": 340,
+        "y": 194,
+        "w": 64,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Brow L",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        494,
+        202
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/sori/parts/brow_L.png",
+      "bounds": {
+        "x": 462,
+        "y": 194,
+        "w": 64,
+        "h": 18
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Side Lock R",
+      "nameZh": "右侧发",
+      "group": "hair",
+      "zIndex": 40,
+      "pivot": [
+        352,
+        168
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/sori/parts/hair_side_R.png",
+      "bounds": {
+        "x": 244,
+        "y": 168,
+        "w": 113,
+        "h": 196
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Side Lock L",
+      "nameZh": "左侧发",
+      "group": "hair",
+      "zIndex": 41,
+      "pivot": [
+        514,
+        168
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/sori/parts/hair_side_L.png",
+      "bounds": {
+        "x": 510,
+        "y": 168,
+        "w": 109,
+        "h": 196
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "twintail_R",
+      "name": "Twin Tail R",
+      "nameZh": "右双马尾",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        330,
+        342
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/sori/parts/twintail_R.png",
+      "bounds": {
+        "x": 279,
+        "y": 326,
+        "w": 97,
+        "h": 167
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "twintail_L",
+      "name": "Twin Tail L",
+      "nameZh": "左双马尾",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        535,
+        342
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/sori/parts/twintail_L.png",
+      "bounds": {
+        "x": 488,
+        "y": 326,
+        "w": 98,
+        "h": 167
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs",
+      "nameZh": "刘海",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        433,
+        112
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/sori/parts/hair_bangs.png",
+      "bounds": {
+        "x": 269,
+        "y": 45,
+        "w": 325,
+        "h": 293
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge",
+      "nameZh": "呆毛",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        440,
+        52
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/sori/parts/ahoge.png",
+      "bounds": {
+        "x": 394,
+        "y": 7,
+        "w": 98,
+        "h": 51
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

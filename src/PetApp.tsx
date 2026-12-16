@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   createDefaultParams,
+  createDefaultTrackingConfig,
+  mergeTrackingConfig,
   type FaceTrackingConfig,
   type ParamId,
   type ParamValues,
@@ -16,18 +18,28 @@ import {
   getCharacterPack,
   resolvePackCopy,
 } from './characters/registry';
+import { listExpressionPresets, resolveExpressionPreset } from './characters/expressions';
+import { composePartStates, resolveEffectivePartVisibility } from './characters/partVisibility';
 import { parseRigManifest } from './characters/parseRig';
-import type {
-  PetBridgeMessage,
-  PetCharacterOption,
-  PetLiveFrame,
-  PetMainAction,
-  PetPartStateMap,
-  PetSyncState,
+import type { CharacterPack } from './characters/types';
+import {
+  shouldSuppressPetContextMenu,
+  type PetBridgeMessage,
+  type PetCharacterOption,
+  type PetLiveFrame,
+  type PetMainAction,
+  type PetPartStateMap,
+  type PetSyncState,
 } from './types/petBridge';
 import { Live2DPhysicsEngine } from './engine/physics';
 import { Live2DWebGLRenderer } from './engine/webglRenderer';
+import {
+  applyCursorGazeParams,
+  computeCursorGazeTargets,
+  stepCursorGaze,
+} from './engine/cursorGaze';
 import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
+import { AgentDriverEngine } from './engine/agentDriver';
 import { PetBridgeSocket } from './bridge/petBridgeClient';
 import { useI18n } from './i18n/translations';
 
@@ -48,22 +60,15 @@ const DEFAULT_PHYSICS: PhysicsConfig = {
   ledPulse: true,
 };
 
-const DEFAULT_TRACKING_CONFIG: FaceTrackingConfig = {
-  mode: 'cursor',
-  mirror: true,
-  privacyMode: false,
-  smoothing: 0.35,
-  headSensitivity: 1.15,
-  eyeSensitivity: 1.15,
-  mouthSensitivity: 1.15,
+const DEFAULT_TRACKING_CONFIG: FaceTrackingConfig = createDefaultTrackingConfig({
   showLandmarks: false,
-  audioLipSync: false,
-};
+});
 
 const PET_RENDER_OPTIONS: RenderOptions = {
   showMeshWireframe: false,
   showPivots: false,
   showBounds: false,
+  head9AxisEnabled: true,
   backgroundStyle: 'transparent',
   zoom: 1.06,
   panX: 0,
@@ -128,6 +133,11 @@ export function PetApp() {
   const [trackingMode, setTrackingMode] = useState<TrackingMode>('cursor');
   const [visible, setVisible] = useState(true);
   const [clickThroughLocked, setClickThroughLocked] = useState(false);
+  const [captureProtected, setCaptureProtected] = useState(false);
+  const [captureProtectionSupported, setCaptureProtectionSupported] = useState(true);
+  const [mainStateHydrated, setMainStateHydrated] = useState<boolean>(
+    () => typeof window === 'undefined' || !window.petAPI?.getMainState
+  );
   const [ctrlUnlockReady, setCtrlUnlockReady] = useState(false);
   const [petToast, setPetToast] = useState<string | null>(null);
   const [webcamActive, setWebcamActive] = useState(false);
@@ -144,16 +154,26 @@ export function PetApp() {
   const trackerRef = useRef<WebcamFaceTracker>(new WebcamFaceTracker());
   const audioRef = useRef<AudioLipSyncAnalyzer>(new AudioLipSyncAnalyzer());
   const socketRef = useRef<PetBridgeSocket | null>(null);
+  const agentDriverRef = useRef<AgentDriverEngine | null>(null);
+  const characterIdRef = useRef(characterId);
+  characterIdRef.current = characterId;
 
   const manualParamsRef = useRef<ParamValues>(createDefaultParams());
   const targetParamsRef = useRef<ParamValues | null>(null);
   const trackingModeRef = useRef<TrackingMode>('cursor');
+  const cursorEyesOnlyRef = useRef<boolean>(false);
   const trackingConfigRef = useRef<FaceTrackingConfig>(DEFAULT_TRACKING_CONFIG);
   const physicsConfigRef = useRef<PhysicsConfig>(DEFAULT_PHYSICS);
+  const petRenderOptionsRef = useRef<RenderOptions>({ ...PET_RENDER_OPTIONS });
   const partStatesRef = useRef<PetPartStateMap>({});
+  const exprPartOverridesRef = useRef<Record<string, boolean>>({});
+  const rigDefaultsRef = useRef<Record<string, boolean>>({});
+  const rigOpacitiesRef = useRef<Record<string, number>>({});
+  const activeExpressionIdRef = useRef<string>('default');
   const remoteFrameRef = useRef<PetLiveFrame | null>(null);
   const cursorTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const cursorSmoothRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const cursorEyeSmoothRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
   const webcamActiveRef = useRef(false);
   webcamActiveRef.current = webcamActive;
@@ -163,15 +183,20 @@ export function PetApp() {
   clickThroughLockedRef.current = clickThroughLocked;
   const hoveredRef = useRef(false);
   hoveredRef.current = hovered;
+  const visibleRef = useRef(true);
+  visibleRef.current = visible;
   const ctrlPressedRef = useRef(false);
+  const hasNativeCtrlPollingRef = useRef(true);
   const ctrlUnlockReadyRef = useRef(false);
   ctrlUnlockReadyRef.current = ctrlUnlockReady;
+  const suppressContextMenuUntilRef = useRef(0);
 
   const isDraggingRef = useRef(false);
   const isResizingRef = useRef(false);
   const hoverHideTimerRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const lastPassthroughRef = useRef<boolean>(true);
+  const lastPassthroughCtrlArmedRef = useRef<boolean>(false);
   const lastPointerHitCheckRef = useRef<number>(0);
   const webcamStartPromiseRef = useRef<Promise<void> | null>(null);
   const audioStartPromiseRef = useRef<Promise<void> | null>(null);
@@ -196,12 +221,14 @@ export function PetApp() {
     (overrides?: {
       visible?: boolean;
       clickThroughLocked?: boolean;
+      captureProtected?: boolean;
       characterId?: string;
       webcamActive?: boolean;
       audioActive?: boolean;
     }) => {
       const nextVisible = overrides?.visible ?? visible;
       const nextLocked = overrides?.clickThroughLocked ?? clickThroughLocked;
+      const nextCaptureProtected = overrides?.captureProtected ?? captureProtected;
       const nextChar = overrides?.characterId ?? characterId;
       const nextWebcam = overrides?.webcamActive ?? webcamActive;
       const nextAudio = overrides?.audioActive ?? audioActive;
@@ -213,6 +240,8 @@ export function PetApp() {
         audioActive: nextAudio,
       });
 
+      if (!mainStateHydrated) return;
+
       socketRef.current?.send({
         type: 'pet:status',
         status: {
@@ -220,6 +249,8 @@ export function PetApp() {
           open: true,
           visible: nextVisible,
           clickThroughLocked: nextLocked,
+          captureProtected: nextCaptureProtected,
+          captureProtectionSupported,
           characterId: nextChar,
           webcamActive: nextWebcam,
           audioActive: nextAudio,
@@ -227,7 +258,17 @@ export function PetApp() {
         },
       });
     },
-    [audioActive, characterId, characters, clickThroughLocked, visible, webcamActive]
+    [
+      audioActive,
+      captureProtected,
+      captureProtectionSupported,
+      characterId,
+      characters,
+      clickThroughLocked,
+      mainStateHydrated,
+      visible,
+      webcamActive,
+    ]
   );
 
   publishStatusRef.current = publishStatus;
@@ -297,7 +338,50 @@ export function PetApp() {
     }
   }, []);
 
+  const computeEffectivePetParts = useCallback((packOverride?: CharacterPack): PetPartStateMap => {
+    const pack =
+      packOverride ??
+      findCharacterPack(characterIdRef.current) ??
+      getCharacterPack(DEFAULT_CHARACTER_ID);
+    const baseVisibility: Record<string, boolean> = {};
+    for (const [id, st] of Object.entries(partStatesRef.current)) {
+      baseVisibility[id] = st.visible;
+    }
+    const activePreset = resolveExpressionPreset(activeExpressionIdRef.current, pack);
+    const effectiveVis = resolveEffectivePartVisibility({
+      rigDefaults: rigDefaultsRef.current,
+      baseVisibility,
+      expressionVisibility: activePreset?.partVisibility,
+      exprPartOverrides: exprPartOverridesRef.current,
+      props: pack.props,
+    });
+    return composePartStates(partStatesRef.current, effectiveVis, rigOpacitiesRef.current);
+  }, []);
+
+  const syncEffectivePetParts = useCallback(
+    (packOverride?: CharacterPack): PetPartStateMap => {
+      const composed = computeEffectivePetParts(packOverride);
+      rendererRef.current?.updatePartState(composed);
+      return composed;
+    },
+    [computeEffectivePetParts]
+  );
+
   const handleSelectCharacterLocal = useCallback((nextId: string) => {
+    if (nextId !== characterIdRef.current) {
+      const prevPack =
+        findCharacterPack(characterIdRef.current) ?? getCharacterPack(DEFAULT_CHARACTER_ID);
+      const nextPack = findCharacterPack(nextId) ?? getCharacterPack(DEFAULT_CHARACTER_ID);
+      const resetFacialParams = {
+        ...resolveExpressionPreset('default', prevPack)?.params,
+        ...resolveExpressionPreset('default', nextPack)?.params,
+      };
+      Object.assign(manualParamsRef.current, resetFacialParams);
+      targetParamsRef.current = null;
+      activeExpressionIdRef.current = 'default';
+      exprPartOverridesRef.current = {};
+      partStatesRef.current = {};
+    }
     setCharacterId(nextId);
     socketRef.current?.send({ type: 'pet:character-changed', characterId: nextId });
   }, []);
@@ -340,11 +424,19 @@ export function PetApp() {
         const rawJson: unknown = await res.json();
         const data = parseRigManifest(rawJson, pack.id);
         if (cancelled) return;
+        const defaults: Record<string, boolean> = {};
+        const opacities: Record<string, number> = {};
+        for (const p of data.parts) {
+          defaults[p.id] = p.visible;
+          opacities[p.id] = p.opacity;
+        }
+        rigDefaultsRef.current = defaults;
+        rigOpacitiesRef.current = opacities;
         physicsRef.current.reset();
         if (rendererRef.current) {
           await rendererRef.current.loadRig(data, pack.render);
-          if (!cancelled && Object.keys(partStatesRef.current).length > 0) {
-            rendererRef.current.updatePartState(partStatesRef.current);
+          if (!cancelled) {
+            syncEffectivePetParts(pack);
           }
         }
       } catch {
@@ -358,7 +450,7 @@ export function PetApp() {
     return () => {
       cancelled = true;
     };
-  }, [activeRigUrl, characterId]);
+  }, [activeRigUrl, characterId, syncEffectivePetParts]);
 
   // Apply synced state from Studio WebUI
   const applySyncState = useCallback(
@@ -366,25 +458,58 @@ export function PetApp() {
       if (Array.isArray(state.characters) && state.characters.length > 0) {
         setCharacters((prev) => (charactersEqual(prev, state.characters) ? prev : state.characters));
       }
+      const charChanged = Boolean(state.characterId && state.characterId !== characterIdRef.current);
       if (state.characterId) {
         setCharacterId((prev) => (prev === state.characterId ? prev : state.characterId));
+      }
+      let shouldSyncParts = false;
+      if (charChanged) {
+        exprPartOverridesRef.current = {};
+        if (!state.partStates) {
+          partStatesRef.current = {};
+        }
+      }
+      if (state.activeExpressionId) {
+        const exprChanged = state.activeExpressionId !== activeExpressionIdRef.current;
+        activeExpressionIdRef.current = state.activeExpressionId;
+        if (exprChanged && !state.exprPartOverrides) {
+          exprPartOverridesRef.current = {};
+        }
+        shouldSyncParts = true;
+      }
+      if (state.exprPartOverrides && typeof state.exprPartOverrides === 'object') {
+        exprPartOverridesRef.current = { ...state.exprPartOverrides };
+        shouldSyncParts = true;
       }
       if (state.trackingMode) {
         trackingModeRef.current = state.trackingMode;
         setTrackingMode(state.trackingMode);
       }
+      if (typeof state.cursorEyesOnly === 'boolean') {
+        cursorEyesOnlyRef.current = state.cursorEyesOnly;
+      }
       if (state.trackingConfig) {
-        trackingConfigRef.current = state.trackingConfig;
+        trackingConfigRef.current = mergeTrackingConfig(
+          trackingConfigRef.current,
+          state.trackingConfig
+        );
       }
       if (state.physicsConfig) {
         physicsConfigRef.current = state.physicsConfig;
       }
       if (state.partStates) {
         partStatesRef.current = state.partStates;
-        rendererRef.current?.updatePartState(state.partStates);
+        shouldSyncParts = true;
+      }
+      if (shouldSyncParts) {
+        const targetPack = state.characterId ? findCharacterPack(state.characterId) : undefined;
+        syncEffectivePetParts(targetPack);
       }
       if (state.manualParams) {
         targetParamsRef.current = { ...createDefaultParams(), ...state.manualParams };
+      }
+      if (typeof state.head9AxisEnabled === 'boolean') {
+        petRenderOptionsRef.current.head9AxisEnabled = state.head9AxisEnabled;
       }
       // Only honor explicit handoff booleans (initial boot/reconnect); runtime toggles use tracking:command
       if (typeof state.webcamEnabled === 'boolean') {
@@ -402,7 +527,7 @@ export function PetApp() {
         }
       }
     },
-    [startPetAudio, startPetWebcam, stopPetAudio, stopPetWebcam]
+    [startPetAudio, startPetWebcam, stopPetAudio, stopPetWebcam, syncEffectivePetParts]
   );
 
   // Connect to local Vite bridge WebSocket (role=pet)
@@ -459,11 +584,87 @@ export function PetApp() {
     };
   }, [applySyncState, showPetToast, startPetAudio, startPetWebcam, stopPetAudio, stopPetWebcam, t.toastCalibrated]);
 
+  // Local dev Agent Driver WebSocket bridge (role=pet)
+  useEffect(() => {
+    const engine = new AgentDriverEngine({
+      role: 'pet',
+      getCanvas: () => canvasRef.current,
+      getCapabilities: () => {
+        const pack =
+          findCharacterPack(characterIdRef.current) ?? getCharacterPack(DEFAULT_CHARACTER_ID);
+        const effectiveStates = computeEffectivePetParts(pack);
+        return {
+          role: 'pet',
+          characterId: pack.id,
+          availableCharacters: CHARACTER_PACKS.map((p) => p.id),
+          expressions: listExpressionPresets(pack).map((e) => e.id),
+          props: pack.props.map((prop) => ({
+            id: prop.id,
+            label: prop.label.en,
+            labelZh: prop.label['zh-CN'],
+            visible: Boolean(effectiveStates[prop.id]?.visible),
+          })),
+          canRecord: typeof MediaRecorder !== 'undefined',
+        };
+      },
+      onExpression: (expressionId) => {
+        const pack =
+          findCharacterPack(characterIdRef.current) ?? getCharacterPack(DEFAULT_CHARACTER_ID);
+        const preset = resolveExpressionPreset(expressionId, pack);
+        if (!preset) return;
+        activeExpressionIdRef.current = preset.id;
+        exprPartOverridesRef.current = {};
+        targetParamsRef.current = { ...manualParamsRef.current, ...preset.params };
+        syncEffectivePetParts(pack);
+      },
+      onProps: (propsPatch) => {
+        const pack =
+          findCharacterPack(characterIdRef.current) ?? getCharacterPack(DEFAULT_CHARACTER_ID);
+        const next: PetPartStateMap = { ...partStatesRef.current };
+        const activePreset = resolveExpressionPreset(activeExpressionIdRef.current, pack);
+        const nextOverrides: Record<string, boolean> = { ...exprPartOverridesRef.current };
+        for (const [partId, isVisible] of Object.entries(propsPatch)) {
+          next[partId] = { ...(next[partId] ?? { visible: false, opacity: 1 }), visible: isVisible };
+          if (activePreset?.partVisibility && partId in activePreset.partVisibility) {
+            nextOverrides[partId] = isVisible;
+          }
+        }
+        partStatesRef.current = next;
+        exprPartOverridesRef.current = nextOverrides;
+        syncEffectivePetParts(pack);
+      },
+      onCharacter: (charId) => {
+        const matched = findCharacterPack(charId);
+        if (!matched) return;
+        handleSelectCharacterLocal(matched.id);
+      },
+    });
+
+    agentDriverRef.current = engine;
+    engine.connect();
+    return () => {
+      engine.dispose();
+      if (agentDriverRef.current === engine) {
+        agentDriverRef.current = null;
+      }
+    };
+  }, [computeEffectivePetParts, handleSelectCharacterLocal, syncEffectivePetParts]);
+
+  useEffect(() => {
+    agentDriverRef.current?.notifyCapabilitiesChanged();
+  }, [characterId]);
+
   // Dual-insured pixel-accurate passthrough evaluation + Ctrl-unlock readiness
-  const setPassthrough = useCallback((passthrough: boolean) => {
-    if (lastPassthroughRef.current === passthrough) return;
+  const setPassthrough = useCallback((passthrough: boolean, ctrlUnlockArmed = false) => {
+    if (
+      lastPassthroughRef.current === passthrough &&
+      lastPassthroughCtrlArmedRef.current === ctrlUnlockArmed
+    ) {
+      return;
+    }
     lastPassthroughRef.current = passthrough;
-    window.petAPI?.setMousePassthrough(passthrough);
+    lastPassthroughCtrlArmedRef.current = ctrlUnlockArmed;
+    window.petAPI?.setMousePassthrough(passthrough, ctrlUnlockArmed);
   }, []);
 
   const scheduleHoverHide = useCallback(() => {
@@ -497,16 +698,16 @@ export function PetApp() {
         // Only arm Ctrl+Click unlock when Ctrl is held AND cursor is over opaque character pixels
         if (!insideBounds || !ctrlPressed) {
           if (ctrlUnlockReadyRef.current) setCtrlUnlockReady(false);
-          setPassthrough(true);
+          setPassthrough(true, false);
           return;
         }
         const overChar = Boolean(rendererRef.current?.isOpaqueAtClientPoint(x, y, 12));
         if (overChar) {
           if (!ctrlUnlockReadyRef.current) setCtrlUnlockReady(true);
-          setPassthrough(false);
+          setPassthrough(false, true);
         } else {
           if (ctrlUnlockReadyRef.current) setCtrlUnlockReady(false);
-          setPassthrough(true);
+          setPassthrough(true, false);
         }
         return;
       }
@@ -559,14 +760,25 @@ export function PetApp() {
 
     const offCursor = api.onCursorTick((tick) => {
       cursorTargetRef.current = tick.normalized;
-      ctrlPressedRef.current = Boolean(tick.ctrlPressed);
+      const pollingAvailable = tick.ctrlPollingAvailable !== false;
+      hasNativeCtrlPollingRef.current = pollingAvailable;
+      if (pollingAvailable) {
+        ctrlPressedRef.current = Boolean(tick.ctrlPressed);
+      } else if (!tick.local.insideBounds) {
+        ctrlPressedRef.current = false;
+      }
       evaluatePointerAt(
         tick.local.x,
         tick.local.y,
         tick.local.insideBounds,
-        Boolean(tick.ctrlPressed)
+        ctrlPressedRef.current
       );
     });
+
+    let cancelled = false;
+    let liveVisibleReceived = false;
+    let liveLockReceived = false;
+    let liveCaptureProtectedReceived = false;
 
     const offAction = api.onMainAction((action: PetMainAction) => {
       if (action.type === 'select-character') {
@@ -587,8 +799,11 @@ export function PetApp() {
           void startPetAudio();
         }
       } else if (action.type === 'lock-changed') {
+        liveLockReceived = true;
         cancelActiveGestures();
+        ctrlPressedRef.current = false;
         lastPassthroughRef.current = true;
+        lastPassthroughCtrlArmedRef.current = false;
         setCtrlUnlockReady(false);
         setClickThroughLocked(action.locked);
         if (action.locked) {
@@ -597,9 +812,23 @@ export function PetApp() {
         } else {
           showPetToast('已解除穿透 · 可拖动/右键菜单');
         }
+      } else if (action.type === 'capture-protection-changed') {
+        liveCaptureProtectedReceived = true;
+        setCaptureProtected(action.captureProtected);
+        showPetToast(
+          action.captureProtected
+            ? t.petCaptureProtectedToastOn
+            : t.petCaptureProtectedToastOff
+        );
       } else if (action.type === 'visibility-changed') {
+        liveVisibleReceived = true;
         if (!action.visible) {
           cancelActiveGestures();
+          if (clickThroughLockedRef.current) {
+            ctrlPressedRef.current = false;
+            lastPassthroughRef.current = true;
+            lastPassthroughCtrlArmedRef.current = false;
+          }
           setHovered(false);
           setCtrlUnlockReady(false);
         }
@@ -611,7 +840,26 @@ export function PetApp() {
       }
     });
 
+    if (api.getMainState) {
+      void api
+        .getMainState()
+        .then((snapshot) => {
+          if (cancelled || !snapshot) return;
+          if (!liveVisibleReceived) setVisible(Boolean(snapshot.visible));
+          if (!liveLockReceived) setClickThroughLocked(Boolean(snapshot.clickThroughLocked));
+          if (!liveCaptureProtectedReceived) {
+            setCaptureProtected(Boolean(snapshot.captureProtected));
+          }
+          setCaptureProtectionSupported(Boolean(snapshot.captureProtectionSupported));
+          setMainStateHydrated(true);
+        })
+        .catch(() => {
+          if (!cancelled) setMainStateHydrated(true);
+        });
+    }
+
     return () => {
+      cancelled = true;
       offCursor();
       offAction();
       cancelHoverHide();
@@ -626,6 +874,8 @@ export function PetApp() {
     startPetWebcam,
     stopPetAudio,
     stopPetWebcam,
+    t.petCaptureProtectedToastOff,
+    t.petCaptureProtectedToastOn,
     t.toastCalibrated,
   ]);
 
@@ -706,30 +956,14 @@ export function PetApp() {
             talkGate * 0.6
           );
         } else if (mode !== 'manual') {
-          const cAlpha = 1 - Math.exp(-8.5 * dt);
-          cursorSmoothRef.current.x = lerp(
-            cursorSmoothRef.current.x,
-            cursorTargetRef.current.x,
-            cAlpha
-          );
-          cursorSmoothRef.current.y = lerp(
-            cursorSmoothRef.current.y,
-            cursorTargetRef.current.y,
-            cAlpha
-          );
-          const cx = cursorSmoothRef.current.x;
-          const cy = cursorSmoothRef.current.y;
-
-          working.ParamAngleX = cx * 24;
-          working.ParamAngleY = cy * 18;
-          working.ParamAngleZ = cx * -7.5;
-          working.ParamBodyAngleX = cx * 9.5;
-          working.ParamBodyAngleY = cy * 4.5;
-          working.ParamBodyAngleZ = cx * -5.5;
-          working.ParamEyeBallX = cx * 0.88;
-          working.ParamEyeBallY = cy * 0.75;
-          working.ParamArmL = -cx * 0.14 + cy * 0.08;
-          working.ParamArmR = cx * 0.14 + cy * 0.08;
+          const targets = computeCursorGazeTargets({
+            cursorTarget: cursorTargetRef.current,
+            pointerClient: null,
+            eyeAnchor: null,
+            eyesOnly: cursorEyesOnlyRef.current,
+          });
+          stepCursorGaze(cursorEyeSmoothRef.current, cursorSmoothRef.current, targets, dt);
+          applyCursorGazeParams(working, cursorEyeSmoothRef.current, cursorSmoothRef.current);
         }
       }
 
@@ -757,8 +991,30 @@ export function PetApp() {
           if (typeof remote.params.ParamMouthPucker === 'number') {
             working.ParamMouthPucker = remote.params.ParamMouthPucker;
           }
+          if (typeof remote.params.ParamMouthTongueOut === 'number') {
+            working.ParamMouthTongueOut = remote.params.ParamMouthTongueOut;
+          }
+          if (typeof remote.params.ParamMouthPress === 'number') {
+            working.ParamMouthPress = remote.params.ParamMouthPress;
+          }
+          if (typeof remote.params.ParamMouthShrug === 'number') {
+            working.ParamMouthShrug = remote.params.ParamMouthShrug;
+          }
+          if (typeof remote.params.ParamMouthUpperUp === 'number') {
+            working.ParamMouthUpperUp = remote.params.ParamMouthUpperUp;
+          }
+          if (typeof remote.params.ParamMouthLowerDown === 'number') {
+            working.ParamMouthLowerDown = remote.params.ParamMouthLowerDown;
+          }
         } else {
           Object.assign(working, remote.params);
+        }
+      }
+
+      // 5. Autonomous AI Agent driver (keyframes, lip-sync, semantic idle motion, blend-out)
+      if (agentDriverRef.current?.sample(working, dt)) {
+        if (agentDriverRef.current.isControllingEyes()) {
+          allowAutoBlink = false;
         }
       }
 
@@ -768,7 +1024,9 @@ export function PetApp() {
         physicsConfigRef.current,
         allowAutoBlink
       );
-      rendererRef.current?.render(finalParams, PET_RENDER_OPTIONS);
+      if (visibleRef.current) {
+        rendererRef.current?.render(finalParams, petRenderOptionsRef.current);
+      }
     };
 
     rafId = requestAnimationFrame(frame);
@@ -781,9 +1039,10 @@ export function PetApp() {
     const isCtrl = e.ctrlKey || ctrlPressedRef.current;
     const overChar = Boolean(rendererRef.current?.isOpaqueAtClientPoint(e.clientX, e.clientY, 12));
 
-    // Ctrl + Left Click toggles click-through lock without triggering a drag
+    // Ctrl + Left Click toggles click-through lock without triggering a drag or macOS context menu
     if (isCtrl && overChar) {
       e.preventDefault();
+      suppressContextMenuUntilRef.current = performance.now() + 500;
       window.petAPI?.setClickThroughLocked(!clickThroughLockedRef.current);
       return;
     }
@@ -804,8 +1063,12 @@ export function PetApp() {
       return;
     }
     const now = performance.now();
-    if (now - lastPointerHitCheckRef.current < 20) return;
+    const ctrlChanged = !hasNativeCtrlPollingRef.current && e.ctrlKey !== ctrlPressedRef.current;
+    if (!ctrlChanged && now - lastPointerHitCheckRef.current < 20) return;
     lastPointerHitCheckRef.current = now;
+    if (!hasNativeCtrlPollingRef.current) {
+      ctrlPressedRef.current = e.ctrlKey;
+    }
     evaluatePointerAt(e.clientX, e.clientY, true, e.ctrlKey || ctrlPressedRef.current);
   };
 
@@ -823,6 +1086,15 @@ export function PetApp() {
 
   const handleStageContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
+    if (
+      shouldSuppressPetContextMenu({
+        ctrlKey: e.ctrlKey,
+        nowMs: performance.now(),
+        suppressUntilMs: suppressContextMenuUntilRef.current,
+      })
+    ) {
+      return;
+    }
     if (clickThroughLockedRef.current) return;
     if (!rendererRef.current?.isOpaqueAtClientPoint(e.clientX, e.clientY, 12)) return;
     window.petAPI?.showContextMenu();
@@ -906,7 +1178,7 @@ export function PetApp() {
         onPointerUp={handleResizePointerUp}
         onPointerCancel={handleResizePointerUp}
         onLostPointerCapture={handleResizePointerUp}
-        title={t.petResizeHint}
+        data-tooltip={t.petResizeHint}
         className={`fixed bottom-1.5 right-1.5 z-30 w-4 h-4 rounded flex items-end justify-end p-0.5 cursor-nwse-resize transition-opacity duration-200 ${
           showResizeGrip ? 'opacity-65 hover:opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}

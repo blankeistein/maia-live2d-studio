@@ -14,9 +14,6 @@
   },
   "migrations": [{ "tag": "v1-presence", "new_sqlite_classes": ["PresenceRoom"] }],
   "observability": {
-    "enabled": true,
-    "traces": {
-      "enabled": true
-    }
+    "enabled": false
   }
 }

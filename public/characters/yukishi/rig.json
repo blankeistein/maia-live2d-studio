@@ -1,0 +1,931 @@
+{
+  "schema": 2,
+  "modelName": "yukishi-snow-night-native-rgba",
+  "version": "1.0.0",
+  "headPivot": [
+    432,
+    352
+  ],
+  "neckPivot": [
+    432,
+    376
+  ],
+  "eyeLCenter": [
+    483,
+    272
+  ],
+  "eyeRCenter": [
+    381,
+    272
+  ],
+  "mouthCenter": [
+    432,
+    326
+  ],
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "冰蓝波浪背发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432,
+        230
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/yukishi/parts/back_hair.png",
+      "bounds": {
+        "x": 167,
+        "y": 67,
+        "w": 526,
+        "h": 569
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "右手臂与针织袖",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        330,
+        415
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yukishi/parts/arm_R.png",
+      "bounds": {
+        "x": 184,
+        "y": 368,
+        "w": 170,
+        "h": 349
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "左手臂与针织袖",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        534,
+        415
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yukishi/parts/arm_L.png",
+      "bounds": {
+        "x": 511,
+        "y": 368,
+        "w": 169,
+        "h": 349
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body, Neck & Socks",
+      "nameZh": "躯干、延伸颈与白长袜",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        432,
+        560
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/yukishi/parts/body_inner.png",
+      "bounds": {
+        "x": 327,
+        "y": 320,
+        "w": 211,
+        "h": 814
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部投影",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432,
+        353
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/neck_shadow.png",
+      "bounds": {
+        "x": 400,
+        "y": 338,
+        "w": 65,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Skirt",
+      "nameZh": "冰蓝百褶裙",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432,
+        568
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/yukishi/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 288,
+        "y": 556,
+        "w": 288,
+        "h": 224
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Knit Hooded Cardigan",
+      "nameZh": "白色针织连帽开衫",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432,
+        480
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/yukishi/parts/jacket_torso.png",
+      "bounds": {
+        "x": 289,
+        "y": 360,
+        "w": 287,
+        "h": 376
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底模",
+      "group": "head",
+      "zIndex": 7,
+      "pivot": [
+        432,
+        275
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/yukishi/parts/face_base.png",
+      "bounds": {
+        "x": 326,
+        "y": 107,
+        "w": 211,
+        "h": 253
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻尖",
+      "group": "face",
+      "zIndex": 8,
+      "pivot": [
+        432,
+        304
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/nose.png",
+      "bounds": {
+        "x": 428,
+        "y": 300,
+        "w": 9,
+        "h": 9
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera",
+      "nameZh": "右眼白",
+      "group": "face",
+      "zIndex": 9,
+      "pivot": [
+        381,
+        272
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 352,
+        "y": 251,
+        "w": 59,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 10,
+      "pivot": [
+        381,
+        272
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/yukishi/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 360,
+        "y": 251,
+        "w": 43,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub Highlight",
+      "nameZh": "右眼副高光",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        381,
+        272
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 381,
+        "y": 278,
+        "w": 13,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        381,
+        272
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 365,
+        "y": 258,
+        "w": 31,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Eye",
+      "nameZh": "右星星眼",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        381,
+        272
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 373,
+        "y": 261,
+        "w": 24,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        381,
+        294
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 360,
+        "y": 289,
+        "w": 43,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        381,
+        258
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 342,
+        "y": 251,
+        "w": 70,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右双眼皮线",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        381,
+        248
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 358,
+        "y": 244,
+        "w": 45,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右闭眼线",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        381,
+        272
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 351,
+        "y": 266,
+        "w": 61,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera",
+      "nameZh": "左眼白",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        483,
+        272
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 454,
+        "y": 251,
+        "w": 59,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        483,
+        272
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/yukishi/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 462,
+        "y": 251,
+        "w": 43,
+        "h": 47
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub Highlight",
+      "nameZh": "左眼副高光",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        483,
+        272
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 471,
+        "y": 278,
+        "w": 13,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        483,
+        272
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 469,
+        "y": 258,
+        "w": 31,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Eye",
+      "nameZh": "左星星眼",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        483,
+        272
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 470,
+        "y": 261,
+        "w": 25,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        483,
+        294
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 462,
+        "y": 289,
+        "w": 43,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        483,
+        258
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 453,
+        "y": 251,
+        "w": 70,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左双眼皮线",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        483,
+        248
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 462,
+        "y": 244,
+        "w": 45,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左闭眼线",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        483,
+        272
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 453,
+        "y": 266,
+        "w": 61,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉毛",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        382,
+        220
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/brow_R.png",
+      "bounds": {
+        "x": 352,
+        "y": 216,
+        "w": 61,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉毛",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        482,
+        220
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/brow_L.png",
+      "bounds": {
+        "x": 452,
+        "y": 216,
+        "w": 61,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔内壁",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        432,
+        325
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/yukishi/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 410,
+        "y": 310,
+        "w": 45,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        432,
+        331
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 415,
+        "y": 320,
+        "w": 35,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        432,
+        316
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 415,
+        "y": 310,
+        "w": 35,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Line",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        432,
+        324
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 410,
+        "y": 312,
+        "w": 45,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout Mouth",
+      "nameZh": "嘟嘴口型",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        432,
+        326
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/yukishi/parts/mouth_pout.png",
+      "bounds": {
+        "x": 422,
+        "y": 318,
+        "w": 21,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "闭嘴唇线",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        432,
+        327
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/yukishi/parts/mouth_closed.png",
+      "bounds": {
+        "x": 421,
+        "y": 324,
+        "w": 21,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "右侧鬓发",
+      "group": "hair",
+      "zIndex": 35,
+      "pivot": [
+        345,
+        290
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yukishi/parts/hair_side_R.png",
+      "bounds": {
+        "x": 310,
+        "y": 276,
+        "w": 66,
+        "h": 208
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "左侧鬓发",
+      "group": "hair",
+      "zIndex": 36,
+      "pivot": [
+        519,
+        290
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yukishi/parts/hair_side_L.png",
+      "bounds": {
+        "x": 487,
+        "y": 276,
+        "w": 82,
+        "h": 209
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs & Braid",
+      "nameZh": "前刘海与侧编发",
+      "group": "hair",
+      "zIndex": 37,
+      "pivot": [
+        432,
+        165
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/yukishi/parts/hair_bangs.png",
+      "bounds": {
+        "x": 254,
+        "y": 72,
+        "w": 349,
+        "h": 233
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "bow_head_R",
+      "name": "Blue Satin Ribbon Bow",
+      "nameZh": "侧编发蓝蝴蝶结",
+      "group": "accessory",
+      "zIndex": 38,
+      "pivot": [
+        288,
+        260
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/yukishi/parts/bow_head_R.png",
+      "bounds": {
+        "x": 209,
+        "y": 217,
+        "w": 108,
+        "h": 138
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge",
+      "nameZh": "头顶呆毛",
+      "group": "hair",
+      "zIndex": 39,
+      "pivot": [
+        432,
+        78
+      ],
+      "meshCols": 6,
+      "meshRows": 8,
+      "src": "./characters/yukishi/parts/ahoge.png",
+      "bounds": {
+        "x": 388,
+        "y": 25,
+        "w": 110,
+        "h": 63
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "prop_sleeping_cat",
+      "name": "Sleeping White Cat",
+      "nameZh": "趴肩小白猫",
+      "group": "accessory",
+      "zIndex": 40,
+      "pivot": [
+        604,
+        418
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/yukishi/parts/prop_sleeping_cat.png",
+      "bounds": {
+        "x": 524,
+        "y": 353,
+        "w": 167,
+        "h": 90
+      },
+      "visible": false,
+      "opacity": 1
+    }
+  ]
+}
