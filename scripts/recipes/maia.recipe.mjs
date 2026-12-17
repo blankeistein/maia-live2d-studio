@@ -636,7 +636,12 @@ function loadVariant(file) {
   return loadRequiredPng(VARIANTS_DIR, file, W, H);
 }
 
-// Load mapped full-body wardrobe & accessory variant layers (Bondol hairstyle, Casual & Streetwear outfits, 4 head props)
+function loadOptionalVariant(file) {
+  const full = path.join(VARIANTS_DIR, file);
+  return fs.existsSync(full) ? loadRequiredPng(VARIANTS_DIR, file, W, H) : null;
+}
+
+// Load mapped full-body wardrobe & accessory variant layers (Bondol hairstyle, Casual, Sporty & Streetwear outfits, 4 head props)
 const backHairBondol = loadVariant('mapped_back_hair_bondol.png');
 const hairBangsBondol = loadVariant('mapped_hair_bangs_bondol.png');
 
@@ -644,6 +649,10 @@ const bodyCasualInner = loadVariant('fb_body_casual_inner.png');
 const armRCasual = loadVariant('mapped_arm_R_casual.png');
 const armLCasual = loadVariant('mapped_arm_L_casual.png');
 const skirtFlannelCasual = loadVariant('mapped_skirt_flannel_casual.png');
+
+const bodySportyInner = loadOptionalVariant('fb_body_sporty_inner.png');
+const armRSporty = loadOptionalVariant('mapped_arm_R_sporty.png');
+const armLSporty = loadOptionalVariant('mapped_arm_L_sporty.png');
 
 const bodyHoodBackStreetwear = loadVariant('mapped_body_hood_back_streetwear.png');
 const armRStreetwear = loadVariant('mapped_arm_R_streetwear.png');
@@ -796,8 +805,20 @@ try {
     id: 'arm_L_casual', name: 'Left Arm (Casual Tee)', nameZh: '左臂（白T恤）', group: 'body',
     png: armLCasual, pivotPx: [494.9, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
   });
+  if (armRSporty) {
+    writer.registerPart({
+      id: 'arm_R_sporty', name: 'Right Arm (Sporty Crop)', nameZh: '右臂（运动短袖）', group: 'body',
+      png: armRSporty, pivotPx: [355.2, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
+  if (armLSporty) {
+    writer.registerPart({
+      id: 'arm_L_sporty', name: 'Left Arm (Sporty Crop)', nameZh: '左臂（运动短袖）', group: 'body',
+      png: armLSporty, pivotPx: [494.9, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
 
-  // 7-9: Full-body inner torsos (Cardigan/Streetwear base + Casual) & neck shadow
+  // 7-11: Full-body inner torsos (Cardigan/Streetwear base + Casual + Sporty) & neck shadow
   writer.registerPart({
     id: 'body_inner', name: 'Inner Body, Stockings & Sneakers', nameZh: '内搭躯干、过膝袜与运动鞋', group: 'body',
     png: bodyInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36,
@@ -806,6 +827,12 @@ try {
     id: 'body_casual_inner', name: 'Casual White Tee & Wide Pants', nameZh: '休闲白T恤与白阔腿裤', group: 'body',
     png: bodyCasualInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
   });
+  if (bodySportyInner) {
+    writer.registerPart({
+      id: 'body_sporty_inner', name: 'Sporty Black Crop Top & Grey Sweatpants', nameZh: '运动黑短T与灰卫裤', group: 'body',
+      png: bodySportyInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
+    });
+  }
   writer.registerPart({
     id: 'neck_shadow', name: 'Neck Jaw Shadow', nameZh: '下颌投影', group: 'body',
     png: neckShadow, pivotPx: [426.5, 265], meshCols: 6, meshRows: 4, clipBy: 'body_inner',

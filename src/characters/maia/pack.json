@@ -75,6 +75,9 @@
         "arm_R_casual",
         "arm_L_casual",
         "skirt_flannel_casual",
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty",
         "body_hood_back_streetwear",
         "arm_R_streetwear",
         "arm_L_streetwear",
@@ -99,6 +102,9 @@
         "skirt_pleated",
         "jacket_torso",
         "neck_shadow",
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty",
         "body_hood_back_streetwear",
         "arm_R_streetwear",
         "arm_L_streetwear",
@@ -132,7 +138,38 @@
         "body_casual_inner",
         "arm_R_casual",
         "arm_L_casual",
-        "skirt_flannel_casual"
+        "skirt_flannel_casual",
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty"
+      ]
+    },
+    {
+      "id": "sporty",
+      "label": {
+        "zh-CN": "运动休闲",
+        "zh-TW": "運動休閒",
+        "en": "Sporty Crop",
+        "ja": "スポーティ",
+        "ko": "스포티 크롭"
+      },
+      "showParts": ["body_sporty_inner", "arm_R_sporty", "arm_L_sporty"],
+      "hideParts": [
+        "body_inner",
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "neck_shadow",
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear"
       ]
     }
   ],
@@ -244,37 +281,37 @@
     "zh-CN": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身 3D 转向 · 2发型 · 3服饰 · 64 件精模 v2",
-      "featureHint": "银框圆眼镜、独立瞳孔蓝眼、腮红吐舌、2套发型与3套全身穿搭",
-      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 9轴 吐舌 换装 发型 换角色 switch character"
+      "tagline": "全身 3D 转向 · 2发型 · 4服饰 · 67 件精模 v2",
+      "featureHint": "银框圆眼镜、独立瞳孔蓝眼、腮红吐舌、2套发型与4套全身穿搭",
+      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 运动休闲 卫裤 9轴 吐舌 换装 发型 换角色 switch character"
     },
     "zh-TW": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身 3D 轉向 · 2髮型 · 3服飾 · 64 件精模 v2",
-      "featureHint": "銀框圓眼鏡、獨立瞳孔藍眼、腮紅吐舌、2套髮型與3套全身穿搭",
-      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 9軸 吐舌 換裝 髮型 換角色 switch character"
+      "tagline": "全身 3D 轉向 · 2髮型 · 4服飾 · 67 件精模 v2",
+      "featureHint": "銀框圓眼鏡、獨立瞳孔藍眼、腮紅吐舌、2套髮型與4套全身穿搭",
+      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 運動休閒 衛褲 9軸 吐舌 換裝 髮型 換角色 switch character"
     },
     "en": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "Full-Body 3D · 2 Hairstyles · 3 Outfits · 64 Parts v2",
-      "featureHint": "Round silver glasses, 3D sapphire eyes, blep tongue, 2 hairstyles & 3 full-body outfits",
-      "keywords": "maia cheerful kind glasses cardigan casual streetwear hairstyles 9-axis blep switch character"
+      "tagline": "Full-Body 3D · 2 Hairstyles · 4 Outfits · 67 Parts v2",
+      "featureHint": "Round silver glasses, 3D sapphire eyes, blep tongue, 2 hairstyles & 4 full-body outfits",
+      "keywords": "maia cheerful kind glasses cardigan casual streetwear sporty crop sweatpants hairstyles 9-axis blep switch character"
     },
     "ja": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身3D回転・髪型2種・衣装3種・64パーツ v2",
-      "featureHint": "丸メガネ・独立瞳孔の青い瞳・べー表情・2種ヘアスタイル＆3種全身コーデ",
-      "keywords": "maia マイア メガネ カーディガン パーカー 髪型 衣装 9軸 べー キャラ切替"
+      "tagline": "全身3D回転・髪型2種・衣装4種・67パーツ v2",
+      "featureHint": "丸メガネ・独立瞳孔の青い瞳・べー表情・2種ヘアスタイル＆4種全身コーデ",
+      "keywords": "maia マイア メガネ カーディガン パーカー スポーティ 髪型 衣装 9軸 べー キャラ切替"
     },
     "ko": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "전신 3D 회전 · 헤어 2종 · 의상 3종 · 64파츠 v2",
-      "featureHint": "은테 안경·독립 동공 사파이어 눈·메롱 표정·2종 헤어스타일 & 3종 전신 의상",
-      "keywords": "maia 마이아 안경 가디건 후디 헤어 의상 9축 메롱 캐릭터 전환"
+      "tagline": "전신 3D 회전 · 헤어 2종 · 의상 4종 · 67파츠 v2",
+      "featureHint": "은테 안경·독립 동공 사파이어 눈·메롱 표정·2종 헤어스타일 & 4종 전신 의상",
+      "keywords": "maia 마이아 안경 가디건 후디 스포티 헤어 의상 9축 메롱 캐릭터 전환"
     }
   }
 }
