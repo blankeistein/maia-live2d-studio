@@ -10,7 +10,10 @@
   "assetBase": "./characters/maia",
   "rig": "rig.json",
   "avatar": {
-    "candidates": ["avatar.png", "parts/face_base.png"],
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
     "badgeStyle": "portrait"
   },
   "render": {
@@ -43,8 +46,17 @@
         "ja": "ロング",
         "ko": "긴 웨이브"
       },
-      "showParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "hair_bangs_ribbon_L"],
-      "hideParts": ["back_hair_bondol", "hair_bangs_bondol"]
+      "showParts": [
+        "back_hair",
+        "hair_side_R",
+        "hair_side_L",
+        "hair_bangs",
+        "hair_bangs_ribbon_L"
+      ],
+      "hideParts": [
+        "back_hair_bondol",
+        "hair_bangs_bondol"
+      ]
     },
     {
       "id": "bondol",
@@ -55,8 +67,17 @@
         "ja": "ボブショート",
         "ko": "단발 보브"
       },
-      "showParts": ["back_hair_bondol", "hair_bangs_bondol"],
-      "hideParts": ["back_hair", "hair_side_R", "hair_side_L", "hair_bangs", "hair_bangs_ribbon_L"]
+      "showParts": [
+        "back_hair_bondol",
+        "hair_bangs_bondol"
+      ],
+      "hideParts": [
+        "back_hair",
+        "hair_side_R",
+        "hair_side_L",
+        "hair_bangs",
+        "hair_bangs_ribbon_L"
+      ]
     }
   ],
   "outfits": [
@@ -69,7 +90,14 @@
         "ja": "カーディガン",
         "ko": "가디건"
       },
-      "showParts": ["body_inner", "arm_R", "arm_L", "skirt_pleated", "jacket_torso", "neck_shadow"],
+      "showParts": [
+        "body_inner",
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "neck_shadow"
+      ],
       "hideParts": [
         "body_casual_inner",
         "arm_R_casual",
@@ -78,11 +106,19 @@
         "body_sporty_inner",
         "arm_R_sporty",
         "arm_L_sporty",
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa",
         "body_hood_back_streetwear",
         "arm_R_streetwear",
         "arm_L_streetwear",
         "skirt_streetwear",
-        "jacket_torso_streetwear"
+        "jacket_torso_streetwear",
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach"
       ]
     },
     {
@@ -94,7 +130,12 @@
         "ja": "カジュアルT",
         "ko": "캐주얼 티"
       },
-      "showParts": ["body_casual_inner", "arm_R_casual", "arm_L_casual", "skirt_flannel_casual"],
+      "showParts": [
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual"
+      ],
       "hideParts": [
         "body_inner",
         "arm_R",
@@ -105,11 +146,19 @@
         "body_sporty_inner",
         "arm_R_sporty",
         "arm_L_sporty",
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa",
         "body_hood_back_streetwear",
         "arm_R_streetwear",
         "arm_L_streetwear",
         "skirt_streetwear",
-        "jacket_torso_streetwear"
+        "jacket_torso_streetwear",
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach"
       ]
     },
     {
@@ -141,7 +190,15 @@
         "skirt_flannel_casual",
         "body_sporty_inner",
         "arm_R_sporty",
-        "arm_L_sporty"
+        "arm_L_sporty",
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa",
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach"
       ]
     },
     {
@@ -153,7 +210,92 @@
         "ja": "スポーティ",
         "ko": "스포티 크롭"
       },
-      "showParts": ["body_sporty_inner", "arm_R_sporty", "arm_L_sporty"],
+      "showParts": [
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty"
+      ],
+      "hideParts": [
+        "body_inner",
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "neck_shadow",
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual",
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear",
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach"
+      ]
+    },
+    {
+      "id": "santa",
+      "label": {
+        "zh-CN": "圣诞红裙",
+        "zh-TW": "聖誕紅裙",
+        "en": "Santa Dress",
+        "ja": "サンタドレス",
+        "ko": "산타 드레스"
+      },
+      "showParts": [
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa"
+      ],
+      "hideParts": [
+        "body_inner",
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "neck_shadow",
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual",
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear",
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach"
+      ]
+    },
+    {
+      "id": "beach",
+      "label": {
+        "zh-CN": "海滩泳装",
+        "zh-TW": "海灘泳裝",
+        "en": "Beachwear",
+        "ja": "ビーチウェア",
+        "ko": "비치웨어"
+      },
+      "showParts": [
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach"
+      ],
       "hideParts": [
         "body_inner",
         "arm_R",
@@ -169,7 +311,14 @@
         "arm_R_streetwear",
         "arm_L_streetwear",
         "skirt_streetwear",
-        "jacket_torso_streetwear"
+        "jacket_torso_streetwear",
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty",
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa"
       ]
     }
   ],
@@ -188,6 +337,19 @@
       "keywords": "glasses kacamata 眼镜 メガネ 안경"
     },
     {
+      "id": "glasses_sunglasses",
+      "icon": "🕶️",
+      "attach": "head",
+      "label": {
+        "zh-CN": "海滩墨镜",
+        "zh-TW": "海灘墨鏡",
+        "en": "Sunglasses",
+        "ja": "サングラス",
+        "ko": "선글라스"
+      },
+      "keywords": "sunglasses beach shades kacamata pantai hitam 墨镜 太阳镜 サングラス 선글라스"
+    },
+    {
       "id": "face_mole",
       "icon": "✨",
       "attach": "head",
@@ -199,19 +361,6 @@
         "ko": "미인점"
       },
       "keywords": "mole beauty mark tahi lalat 痣 ほくろ 점"
-    },
-    {
-      "id": "prop_head_headphones",
-      "icon": "🎧",
-      "attach": "head",
-      "label": {
-        "zh-CN": "头戴耳机",
-        "zh-TW": "頭戴耳機",
-        "en": "Headphones",
-        "ja": "ヘッドホン",
-        "ko": "헤드폰"
-      },
-      "keywords": "headphones headset 耳机 ヘッドホン 헤드폰"
     },
     {
       "id": "prop_head_cat_ears",
@@ -227,6 +376,19 @@
       "keywords": "cat ears bando kucing 猫耳 ねこみみ 고양이 귀"
     },
     {
+      "id": "prop_head_santa_ears",
+      "icon": "🐰",
+      "attach": "head",
+      "label": {
+        "zh-CN": "圣诞兔耳",
+        "zh-TW": "聖誕兔耳",
+        "en": "Santa Ears",
+        "ja": "サンタうさ耳",
+        "ko": "산타 토끼귀"
+      },
+      "keywords": "santa bunny ears headband christmas natal bando kelinci 圣诞 兔耳 サンタ うさ耳 산타 토끼귀"
+    },
+    {
       "id": "prop_hat_beret",
       "icon": "🎨",
       "attach": "head",
@@ -238,19 +400,6 @@
         "ko": "베레모"
       },
       "keywords": "beret hat topi 贝雷帽 ベレー帽 베레모"
-    },
-    {
-      "id": "prop_hat_beanie",
-      "icon": "🧶",
-      "attach": "head",
-      "label": {
-        "zh-CN": "针织冷帽",
-        "zh-TW": "針織冷帽",
-        "en": "Beanie",
-        "ja": "ニット帽",
-        "ko": "비니"
-      },
-      "keywords": "beanie kupluk topi 冷帽 ニット帽 비니"
     }
   ],
   "expressions": [
@@ -281,37 +430,37 @@
     "zh-CN": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身 3D 转向 · 2发型 · 4服饰 · 67 件精模 v2",
-      "featureHint": "银框圆眼镜、独立瞳孔蓝眼、腮红吐舌、2套发型与4套全身穿搭",
-      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 运动休闲 卫裤 9轴 吐舌 换装 发型 换角色 switch character"
+      "tagline": "全身 3D 转向 · 2发型 · 6服饰 · 75 件精模 v2",
+      "featureHint": "银框圆眼镜、独立瞳孔蓝眼、腮红吐舌、2套发型与6套全身穿搭",
+      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 运动休闲 卫裤 圣诞红裙 兔耳 9轴 吐舌 换装 发型 换角色 switch character 海滩 泳装 夏日"
     },
     "zh-TW": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身 3D 轉向 · 2髮型 · 4服飾 · 67 件精模 v2",
-      "featureHint": "銀框圓眼鏡、獨立瞳孔藍眼、腮紅吐舌、2套髮型與4套全身穿搭",
-      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 運動休閒 衛褲 9軸 吐舌 換裝 髮型 換角色 switch character"
+      "tagline": "全身 3D 轉向 · 2髮型 · 6服飾 · 75 件精模 v2",
+      "featureHint": "銀框圓眼鏡、獨立瞳孔藍眼、腮紅吐舌、2套髮型與6套全身穿搭",
+      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 運動休閒 衛褲 聖誕紅裙 兔耳 9軸 吐舌 換裝 髮型 換角色 switch character 海灘 泳裝 夏日"
     },
     "en": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "Full-Body 3D · 2 Hairstyles · 4 Outfits · 67 Parts v2",
-      "featureHint": "Round silver glasses, 3D sapphire eyes, blep tongue, 2 hairstyles & 4 full-body outfits",
-      "keywords": "maia cheerful kind glasses cardigan casual streetwear sporty crop sweatpants hairstyles 9-axis blep switch character"
+      "tagline": "Full-Body 3D · 2 Hairstyles · 6 Outfits · 75 Parts v2",
+      "featureHint": "Round silver glasses, 3D sapphire eyes, blep tongue, 2 hairstyles & 6 full-body outfits",
+      "keywords": "maia cheerful kind glasses cardigan casual streetwear sporty crop santa christmas velvet dress bunny ears hairstyles 9-axis blep switch character beach beachwear swimsuit summer pantai"
     },
     "ja": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身3D回転・髪型2種・衣装4種・67パーツ v2",
-      "featureHint": "丸メガネ・独立瞳孔の青い瞳・べー表情・2種ヘアスタイル＆4種全身コーデ",
-      "keywords": "maia マイア メガネ カーディガン パーカー スポーティ 髪型 衣装 9軸 べー キャラ切替"
+      "tagline": "全身3D回転・髪型2種・衣装6種・75パーツ v2",
+      "featureHint": "丸メガネ・独立瞳孔の青い瞳・べー表情・2種ヘアスタイル＆6種全身コーデ",
+      "keywords": "maia マイア メガネ カーディガン パーカー スポーティ サンタ クリスマス 髪型 衣装 9軸 べー キャラ切替 ビーチ 水着 夏"
     },
     "ko": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "전신 3D 회전 · 헤어 2종 · 의상 4종 · 67파츠 v2",
-      "featureHint": "은테 안경·독립 동공 사파이어 눈·메롱 표정·2종 헤어스타일 & 4종 전신 의상",
-      "keywords": "maia 마이아 안경 가디건 후디 스포티 헤어 의상 9축 메롱 캐릭터 전환"
+      "tagline": "전신 3D 회전 · 헤어 2종 · 의상 6종 · 75파츠 v2",
+      "featureHint": "은테 안경·독립 동공 사파이어 눈·메롱 표정·2종 헤어스타일 & 6종 전신 의상",
+      "keywords": "maia 마이아 안경 가디건 후디 스포티 산타 크리스마스 헤어 의상 9축 메롱 캐릭터 전환 비치웨어 수영복 여름"
     }
   }
 }

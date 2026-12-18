@@ -654,16 +654,25 @@ const bodySportyInner = loadOptionalVariant('fb_body_sporty_inner.png');
 const armRSporty = loadOptionalVariant('mapped_arm_R_sporty.png');
 const armLSporty = loadOptionalVariant('mapped_arm_L_sporty.png');
 
+const bodySantaInner = loadOptionalVariant('fb_body_santa_inner.png');
+const armRSanta = loadOptionalVariant('mapped_arm_R_santa.png');
+const armLSanta = loadOptionalVariant('mapped_arm_L_santa.png');
+const skirtSanta = loadOptionalVariant('mapped_skirt_santa.png');
+const bodyBeachInner = loadOptionalVariant('fb_body_beach_inner.png');
+const armRBeach = loadOptionalVariant('mapped_arm_R_beach.png');
+const armLBeach = loadOptionalVariant('mapped_arm_L_beach.png');
+const skirtBeach = loadOptionalVariant('mapped_skirt_beach.png');
+const propHeadSantaEars = loadOptionalVariant('mapped_prop_head_santa_ears.png');
+const glassesSunglasses = loadOptionalVariant('mapped_glasses_sunglasses.png');
+
 const bodyHoodBackStreetwear = loadVariant('mapped_body_hood_back_streetwear.png');
 const armRStreetwear = loadVariant('mapped_arm_R_streetwear.png');
 const armLStreetwear = loadVariant('mapped_arm_L_streetwear.png');
 const skirtStreetwear = loadVariant('mapped_skirt_streetwear.png');
 const jacketTorsoStreetwear = loadVariant('mapped_jacket_torso_streetwear.png');
 
-const propHeadHeadphones = loadVariant('mapped_prop_head_headphones.png');
 const propHeadCatEars = loadVariant('mapped_prop_head_cat_ears.png');
 const propHatBeret = loadVariant('mapped_prop_hat_beret.png');
-const propHatBeanie = loadVariant('mapped_prop_hat_beanie.png');
 
 const cropEyesBrows = loadNative('fb_crop_eyes_brows.png', 1024, 1024);
 const cropClosedEyes = loadNative('fb_crop_closed_eyes.png', 1024, 1024);
@@ -817,8 +826,32 @@ try {
       png: armLSporty, pivotPx: [494.9, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
     });
   }
+  if (armRSanta) {
+    writer.registerPart({
+      id: 'arm_R_santa', name: 'Right Arm (Santa Dress)', nameZh: '右臂（圣诞红裙）', group: 'body',
+      png: armRSanta, pivotPx: [348, 315], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
+  if (armLSanta) {
+    writer.registerPart({
+      id: 'arm_L_santa', name: 'Left Arm (Santa Dress)', nameZh: '左臂（圣诞红裙）', group: 'body',
+      png: armLSanta, pivotPx: [502, 315], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
+  if (armRBeach) {
+    writer.registerPart({
+      id: 'arm_R_beach', name: 'Right Arm (Beachwear & Bracelet)', nameZh: '右臂（海滩装与手链）', group: 'body',
+      png: armRBeach, pivotPx: [348, 312], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
+  if (armLBeach) {
+    writer.registerPart({
+      id: 'arm_L_beach', name: 'Left Arm (Beachwear)', nameZh: '左臂（海滩装）', group: 'body',
+      png: armLBeach, pivotPx: [502, 312], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
 
-  // 7-11: Full-body inner torsos (Cardigan/Streetwear base + Casual + Sporty) & neck shadow
+  // 7-14: Full-body inner torsos (Cardigan/Streetwear base + Casual + Sporty + Santa) & neck shadow
   writer.registerPart({
     id: 'body_inner', name: 'Inner Body, Stockings & Sneakers', nameZh: '内搭躯干、过膝袜与运动鞋', group: 'body',
     png: bodyInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36,
@@ -831,6 +864,18 @@ try {
     writer.registerPart({
       id: 'body_sporty_inner', name: 'Sporty Black Crop Top & Grey Sweatpants', nameZh: '运动黑短T与灰卫裤', group: 'body',
       png: bodySportyInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
+    });
+  }
+  if (bodySantaInner) {
+    writer.registerPart({
+      id: 'body_santa_inner', name: 'Santa Velvet Corset & Lace-Up Boots', nameZh: '圣诞丝绒紧身裙身与长靴', group: 'body',
+      png: bodySantaInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
+    });
+  }
+  if (bodyBeachInner) {
+    writer.registerPart({
+      id: 'body_beach_inner', name: 'Beachwear Halter Top & Sandals', nameZh: '海滩挂脖泳衣与凉鞋', group: 'body',
+      png: bodyBeachInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
     });
   }
   writer.registerPart({
@@ -848,7 +893,7 @@ try {
     png: armLStreetwear, pivotPx: [494.9, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
   });
 
-  // 12-16: Skirts & outerwear torso panels
+  // 12-17: Skirts & outerwear torso panels
   writer.registerPart({
     id: 'skirt_pleated', name: 'Plaid Pleated Skirt & Belt', nameZh: '格纹百褶裙与皮带', group: 'body',
     png: skirtSheet, pivotPx: [426.5, 468], meshCols: 16, meshRows: 14,
@@ -861,6 +906,18 @@ try {
     id: 'skirt_streetwear', name: 'Streetwear Pleated Mini Skirt', nameZh: '街头百褶短裙', group: 'body',
     png: skirtStreetwear, pivotPx: [424.4, 579.0], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
   });
+  if (skirtSanta) {
+    writer.registerPart({
+      id: 'skirt_santa', name: 'Santa Ruffled Velvet Mini Skirt', nameZh: '圣诞丝绒荷叶边短裙', group: 'body',
+      png: skirtSanta, pivotPx: [426.5, 470], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
+  if (skirtBeach) {
+    writer.registerPart({
+      id: 'skirt_beach', name: 'Sheer Chiffon Beach Sarong', nameZh: '薄纱海滩围裙', group: 'body',
+      png: skirtBeach, pivotPx: [426.5, 485], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
   writer.registerPart({
     id: 'jacket_torso', name: 'Cable-Knit Cardigan Panels', nameZh: '米白麻花针织开衫', group: 'body',
     png: cardiganTorso, pivotPx: [426.5, 360], meshCols: 14, meshRows: 12,
@@ -1031,16 +1088,24 @@ try {
     id: 'glasses', name: 'Round Silver Glasses', nameZh: '银框圆眼镜', group: 'accessory',
     png: glasses, pivotPx: [426.5, 206], meshCols: 8, meshRows: 4,
   });
+  if (glassesSunglasses) {
+    writer.registerPart({
+      id: 'glasses_sunglasses', name: 'Beach Sunglasses', nameZh: '海滩墨镜', group: 'accessory',
+      png: glassesSunglasses, pivotPx: [426.5, 206], meshCols: 8, meshRows: 4, visible: false, includeInSanity: false,
+    });
+  }
 
   // Under-bangs head accessories (tucked naturally behind side locks & front bangs)
-  writer.registerPart({
-    id: 'prop_head_headphones', name: 'Wireless Headphones', nameZh: '头戴耳机', group: 'accessory',
-    png: propHeadHeadphones, pivotPx: [426.6, 171.7], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
-  });
   writer.registerPart({
     id: 'prop_head_cat_ears', name: 'Cat Ears Headband', nameZh: '猫耳发箍', group: 'accessory',
     png: propHeadCatEars, pivotPx: [426.6, 142.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
   });
+  if (propHeadSantaEars) {
+    writer.registerPart({
+      id: 'prop_head_santa_ears', name: 'Santa Bunny Ears Headband', nameZh: '圣诞兔耳发箍', group: 'accessory',
+      png: propHeadSantaEars, pivotPx: [426.6, 139.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
+    });
+  }
 
   // Side hair, front bangs (long + Bondol) & braid-locked ribbon
   writer.registerPart({
@@ -1068,10 +1133,6 @@ try {
   writer.registerPart({
     id: 'prop_hat_beret', name: 'Star Beret', nameZh: '星星贝雷帽', group: 'accessory',
     png: propHatBeret, pivotPx: [426.6, 139.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
-  });
-  writer.registerPart({
-    id: 'prop_hat_beanie', name: 'Streetwear Beanie', nameZh: '针织冷帽', group: 'accessory',
-    png: propHatBeanie, pivotPx: [426.6, 142.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
   });
 
   writer.writeAvatar(createAvatar(master));
@@ -1117,10 +1178,9 @@ try {
     hair_bangs_ribbon_L: { neg: 0, pos: dropBehindFace('hair_bangs_ribbon_L') - 2, threshold: 18 },
   };
   const headAttachIds = new Set([
-    'prop_head_headphones',
     'prop_head_cat_ears',
+    'prop_head_santa_ears',
     'prop_hat_beret',
-    'prop_hat_beanie',
   ]);
   for (const part of rig.parts) {
     if (zShifts[part.id]) {
