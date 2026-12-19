@@ -118,7 +118,14 @@
         "body_beach_inner",
         "arm_R_beach",
         "arm_L_beach",
-        "skirt_beach"
+        "skirt_beach",
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono",
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
       ]
     },
     {
@@ -158,7 +165,14 @@
         "body_beach_inner",
         "arm_R_beach",
         "arm_L_beach",
-        "skirt_beach"
+        "skirt_beach",
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono",
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
       ]
     },
     {
@@ -198,7 +212,14 @@
         "body_beach_inner",
         "arm_R_beach",
         "arm_L_beach",
-        "skirt_beach"
+        "skirt_beach",
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono",
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
       ]
     },
     {
@@ -238,7 +259,14 @@
         "body_beach_inner",
         "arm_R_beach",
         "arm_L_beach",
-        "skirt_beach"
+        "skirt_beach",
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono",
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
       ]
     },
     {
@@ -278,7 +306,14 @@
         "body_beach_inner",
         "arm_R_beach",
         "arm_L_beach",
-        "skirt_beach"
+        "skirt_beach",
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono",
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
       ]
     },
     {
@@ -318,7 +353,108 @@
         "body_santa_inner",
         "arm_R_santa",
         "arm_L_santa",
-        "skirt_santa"
+        "skirt_santa",
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono",
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
+      ]
+    },
+    {
+      "id": "kimono",
+      "label": {
+        "zh-CN": "振袖和服",
+        "zh-TW": "振袖和服",
+        "en": "Kyoto Kimono",
+        "ja": "京友禅振袖",
+        "ko": "교토 기모노"
+      },
+      "showParts": [
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono"
+      ],
+      "hideParts": [
+        "body_inner",
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "neck_shadow",
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear",
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty",
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa",
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach",
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
+      ]
+    },
+    {
+      "id": "maid",
+      "label": {
+        "zh-CN": "经典女仆装",
+        "zh-TW": "經典女僕裝",
+        "en": "Classic Maid",
+        "ja": "メイド服",
+        "ko": "클래식 메이드"
+      },
+      "showParts": [
+        "body_maid_inner",
+        "arm_R_maid",
+        "arm_L_maid",
+        "skirt_maid"
+      ],
+      "hideParts": [
+        "body_inner",
+        "arm_R",
+        "arm_L",
+        "skirt_pleated",
+        "jacket_torso",
+        "neck_shadow",
+        "body_casual_inner",
+        "arm_R_casual",
+        "arm_L_casual",
+        "skirt_flannel_casual",
+        "body_hood_back_streetwear",
+        "arm_R_streetwear",
+        "arm_L_streetwear",
+        "skirt_streetwear",
+        "jacket_torso_streetwear",
+        "body_sporty_inner",
+        "arm_R_sporty",
+        "arm_L_sporty",
+        "body_santa_inner",
+        "arm_R_santa",
+        "arm_L_santa",
+        "skirt_santa",
+        "body_beach_inner",
+        "arm_R_beach",
+        "arm_L_beach",
+        "skirt_beach",
+        "body_kimono_inner",
+        "arm_R_kimono",
+        "arm_L_kimono"
       ]
     }
   ],
@@ -376,6 +512,19 @@
       "keywords": "santa bunny ears headband christmas natal bando kelinci 圣诞 兔耳 サンタ うさ耳 산타 토끼귀"
     },
     {
+      "id": "prop_head_maid_headband",
+      "icon": "🎀",
+      "attach": "head",
+      "label": {
+        "zh-CN": "女仆发箍",
+        "zh-TW": "女僕髮箍",
+        "en": "Maid Headband",
+        "ja": "メイドカチューシャ",
+        "ko": "메이드 머리띠"
+      },
+      "keywords": "maid headband headdress lace bando pelayan 女仆发箍 女仆头饰 メイド カチューシャ 메이드 머리띠"
+    },
+    {
       "id": "prop_hat_beret",
       "icon": "🎨",
       "attach": "head",
@@ -417,37 +566,37 @@
     "zh-CN": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身 3D 转向 · 2发型 · 6服饰 · 75 件精模 v2",
-      "featureHint": "银框圆眼镜、独立瞳孔蓝眼、腮红吐舌、2套发型与6套全身穿搭",
-      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 运动休闲 卫裤 圣诞红裙 兔耳 9轴 吐舌 换装 发型 换角色 switch character 海滩 泳装 夏日"
+      "tagline": "全身 3D 转向 · 2发型 · 8服饰 · 83 件精模 v2",
+      "featureHint": "银框圆眼镜、独立瞳孔蓝眼、腮红吐舌、2套发型与8套全身穿搭",
+      "keywords": "maia 玛雅 开朗 善良 眼镜 针织开衫 格纹裙 运动休闲 卫裤 圣诞红裙 兔耳 9轴 吐舌 换装 发型 换角色 switch character 海滩 泳装 夏日 和服 振袖 浴衣 女仆装 蕾丝发箍 黑丝"
     },
     "zh-TW": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身 3D 轉向 · 2髮型 · 6服飾 · 75 件精模 v2",
-      "featureHint": "銀框圓眼鏡、獨立瞳孔藍眼、腮紅吐舌、2套髮型與6套全身穿搭",
-      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 運動休閒 衛褲 聖誕紅裙 兔耳 9軸 吐舌 換裝 髮型 換角色 switch character 海灘 泳裝 夏日"
+      "tagline": "全身 3D 轉向 · 2髮型 · 8服飾 · 83 件精模 v2",
+      "featureHint": "銀框圓眼鏡、獨立瞳孔藍眼、腮紅吐舌、2套髮型與8套全身穿搭",
+      "keywords": "maia 瑪雅 開朗 善良 眼鏡 針織開衫 格紋裙 運動休閒 衛褲 聖誕紅裙 兔耳 9軸 吐舌 換裝 髮型 換角色 switch character 海灘 泳裝 夏日 和服 振袖 浴衣 女僕裝 蕾絲髮箍 黑絲"
     },
     "en": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "Full-Body 3D · 2 Hairstyles · 6 Outfits · 75 Parts v2",
-      "featureHint": "Round silver glasses, 3D sapphire eyes, blep tongue, 2 hairstyles & 6 full-body outfits",
-      "keywords": "maia cheerful kind glasses cardigan casual streetwear sporty crop santa christmas velvet dress bunny ears hairstyles 9-axis blep switch character beach beachwear swimsuit summer pantai"
+      "tagline": "Full-Body 3D · 2 Hairstyles · 8 Outfits · 83 Parts v2",
+      "featureHint": "Round silver glasses, 3D sapphire eyes, blep tongue, 2 hairstyles & 8 full-body outfits",
+      "keywords": "maia cheerful kind glasses cardigan casual streetwear sporty crop santa christmas velvet dress bunny ears hairstyles 9-axis blep switch character beach beachwear swimsuit summer pantai kimono furisode yukata kyoto maid dress cafe apron headband tights pelayan"
     },
     "ja": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "全身3D回転・髪型2種・衣装6種・75パーツ v2",
-      "featureHint": "丸メガネ・独立瞳孔の青い瞳・べー表情・2種ヘアスタイル＆6種全身コーデ",
-      "keywords": "maia マイア メガネ カーディガン パーカー スポーティ サンタ クリスマス 髪型 衣装 9軸 べー キャラ切替 ビーチ 水着 夏"
+      "tagline": "全身3D回転・髪型2種・衣装8種・83パーツ v2",
+      "featureHint": "丸メガネ・独立瞳孔の青い瞳・べー表情・2種ヘアスタイル＆8種全身コーデ",
+      "keywords": "maia マイア メガネ カーディガン パーカー スポーティ サンタ クリスマス 髪型 衣装 9軸 べー キャラ切替 ビーチ 水着 夏 着物 振袖 浴衣 京友禅 メイド服 カチューシャ 黒タイツ"
     },
     "ko": {
       "name": "Maia",
       "studioTitle": "Maia Studio",
-      "tagline": "전신 3D 회전 · 헤어 2종 · 의상 6종 · 75파츠 v2",
-      "featureHint": "은테 안경·독립 동공 사파이어 눈·메롱 표정·2종 헤어스타일 & 6종 전신 의상",
-      "keywords": "maia 마이아 안경 가디건 후디 스포티 산타 크리스마스 헤어 의상 9축 메롱 캐릭터 전환 비치웨어 수영복 여름"
+      "tagline": "전신 3D 회전 · 헤어 2종 · 의상 8종 · 83파츠 v2",
+      "featureHint": "은테 안경·독립 동공 사파이어 눈·메롱 표정·2종 헤어스타일 & 8종 전신 의상",
+      "keywords": "maia 마이아 안경 가디건 후디 스포티 산타 크리스마스 헤어 의상 9축 메롱 캐릭터 전환 비치웨어 수영복 여름 기모노 후리소데 유카타 교토 메이드복 머리띠 스타킹"
     }
   }
 }

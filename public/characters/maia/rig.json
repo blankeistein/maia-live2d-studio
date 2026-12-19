@@ -330,11 +330,99 @@
       "opacity": 1
     },
     {
+      "id": "arm_R_kimono",
+      "name": "Right Arm & Furisode Sleeve (Kimono)",
+      "nameZh": "\u53f3\u81c2\u4e0e\u632f\u8896\u548c\u670d\u8896",
+      "group": "body",
+      "zIndex": 13,
+      "pivot": [
+        348,
+        315
+      ],
+      "meshCols": 12,
+      "meshRows": 20,
+      "src": "./characters/maia/parts/arm_R_kimono.png",
+      "bounds": {
+        "x": 219,
+        "y": 295,
+        "w": 159,
+        "h": 608
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L_kimono",
+      "name": "Left Arm & Furisode Sleeve (Kimono)",
+      "nameZh": "\u5de6\u81c2\u4e0e\u632f\u8896\u548c\u670d\u8896",
+      "group": "body",
+      "zIndex": 14,
+      "pivot": [
+        502,
+        315
+      ],
+      "meshCols": 12,
+      "meshRows": 20,
+      "src": "./characters/maia/parts/arm_L_kimono.png",
+      "bounds": {
+        "x": 475,
+        "y": 296,
+        "w": 155,
+        "h": 607
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R_maid",
+      "name": "Right Arm & Puff Sleeve (Maid)",
+      "nameZh": "\u53f3\u81c2\u4e0e\u6ce1\u6ce1\u8896\uff08\u5973\u4ec6\u88c5\uff09",
+      "group": "body",
+      "zIndex": 15,
+      "pivot": [
+        348,
+        312
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/maia/parts/arm_R_maid.png",
+      "bounds": {
+        "x": 219,
+        "y": 280,
+        "w": 154,
+        "h": 364
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L_maid",
+      "name": "Left Arm & Puff Sleeve (Maid)",
+      "nameZh": "\u5de6\u81c2\u4e0e\u6ce1\u6ce1\u8896\uff08\u5973\u4ec6\u88c5\uff09",
+      "group": "body",
+      "zIndex": 16,
+      "pivot": [
+        502,
+        312
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/maia/parts/arm_L_maid.png",
+      "bounds": {
+        "x": 481,
+        "y": 280,
+        "w": 149,
+        "h": 364
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
       "id": "body_inner",
       "name": "Inner Body, Stockings & Sneakers",
       "nameZh": "\u5185\u642d\u8eaf\u5e72\u3001\u8fc7\u819d\u889c\u4e0e\u8fd0\u52a8\u978b",
       "group": "body",
-      "zIndex": 13,
+      "zIndex": 17,
       "pivot": [
         426.5,
         580
@@ -356,7 +444,7 @@
       "name": "Casual White Tee & Wide Pants",
       "nameZh": "\u4f11\u95f2\u767dT\u6064\u4e0e\u767d\u9614\u817f\u88e4",
       "group": "body",
-      "zIndex": 14,
+      "zIndex": 18,
       "pivot": [
         426.5,
         580
@@ -378,7 +466,7 @@
       "name": "Sporty Black Crop Top & Grey Sweatpants",
       "nameZh": "\u8fd0\u52a8\u9ed1\u77edT\u4e0e\u7070\u536b\u88e4",
       "group": "body",
-      "zIndex": 15,
+      "zIndex": 19,
       "pivot": [
         426.5,
         580
@@ -400,7 +488,7 @@
       "name": "Santa Velvet Corset & Lace-Up Boots",
       "nameZh": "\u5723\u8bde\u4e1d\u7ed2\u7d27\u8eab\u88d9\u8eab\u4e0e\u957f\u9774",
       "group": "body",
-      "zIndex": 16,
+      "zIndex": 20,
       "pivot": [
         426.5,
         580
@@ -422,7 +510,7 @@
       "name": "Beachwear Halter Top & Sandals",
       "nameZh": "\u6d77\u6ee9\u6302\u8116\u6cf3\u8863\u4e0e\u51c9\u978b",
       "group": "body",
-      "zIndex": 17,
+      "zIndex": 21,
       "pivot": [
         426.5,
         580
@@ -440,11 +528,55 @@
       "opacity": 1
     },
     {
+      "id": "body_kimono_inner",
+      "name": "Kyoto Furisode Kimono, Obi & Zori",
+      "nameZh": "\u4eac\u53cb\u7985\u632f\u8896\u548c\u670d\u3001\u8170\u5e26\u4e0e\u8349\u5c65",
+      "group": "body",
+      "zIndex": 22,
+      "pivot": [
+        426.5,
+        580
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/maia/parts/body_kimono_inner.png",
+      "bounds": {
+        "x": 328,
+        "y": 244,
+        "w": 197,
+        "h": 871
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "body_maid_inner",
+      "name": "Classic Maid Bodice, Full Tights & Mary Janes",
+      "nameZh": "\u7ecf\u5178\u5973\u4ec6\u4e0a\u8863\u3001\u9ed1\u4e1d\u8fde\u88e4\u889c\u4e0e\u739b\u4e3d\u73cd\u978b",
+      "group": "body",
+      "zIndex": 23,
+      "pivot": [
+        426.5,
+        580
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/maia/parts/body_maid_inner.png",
+      "bounds": {
+        "x": 325,
+        "y": 244,
+        "w": 203,
+        "h": 871
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
       "id": "neck_shadow",
       "name": "Neck Jaw Shadow",
       "nameZh": "\u4e0b\u988c\u6295\u5f71",
       "group": "body",
-      "zIndex": 18,
+      "zIndex": 24,
       "pivot": [
         426.5,
         265
@@ -467,7 +599,7 @@
       "name": "Right Arm & Hoodie Sleeve",
       "nameZh": "\u53f3\u81c2\u4e0e\u536b\u8863\u8896",
       "group": "body",
-      "zIndex": 19,
+      "zIndex": 25,
       "pivot": [
         355.2,
         304.5
@@ -489,7 +621,7 @@
       "name": "Left Arm & Hoodie Sleeve",
       "nameZh": "\u5de6\u81c2\u4e0e\u536b\u8863\u8896",
       "group": "body",
-      "zIndex": 20,
+      "zIndex": 26,
       "pivot": [
         494.9,
         304.5
@@ -511,7 +643,7 @@
       "name": "Plaid Pleated Skirt & Belt",
       "nameZh": "\u683c\u7eb9\u767e\u8936\u88d9\u4e0e\u76ae\u5e26",
       "group": "body",
-      "zIndex": 21,
+      "zIndex": 27,
       "pivot": [
         426.5,
         468
@@ -533,7 +665,7 @@
       "name": "Waist-Tied Plaid Flannel",
       "nameZh": "\u7cfb\u8170\u683c\u7eb9\u6cd5\u5170\u7ed2\u886c\u886b",
       "group": "body",
-      "zIndex": 22,
+      "zIndex": 28,
       "pivot": [
         424.4,
         462.6
@@ -555,7 +687,7 @@
       "name": "Streetwear Pleated Mini Skirt",
       "nameZh": "\u8857\u5934\u767e\u8936\u77ed\u88d9",
       "group": "body",
-      "zIndex": 23,
+      "zIndex": 29,
       "pivot": [
         424.4,
         579
@@ -577,7 +709,7 @@
       "name": "Santa Ruffled Velvet Mini Skirt",
       "nameZh": "\u5723\u8bde\u4e1d\u7ed2\u8377\u53f6\u8fb9\u77ed\u88d9",
       "group": "body",
-      "zIndex": 24,
+      "zIndex": 30,
       "pivot": [
         426.5,
         470
@@ -599,7 +731,7 @@
       "name": "Sheer Chiffon Beach Sarong",
       "nameZh": "\u8584\u7eb1\u6d77\u6ee9\u56f4\u88d9",
       "group": "body",
-      "zIndex": 25,
+      "zIndex": 31,
       "pivot": [
         426.5,
         485
@@ -617,11 +749,33 @@
       "opacity": 1
     },
     {
+      "id": "skirt_maid",
+      "name": "Classic Maid Flared Skirt & Lace Apron",
+      "nameZh": "\u7ecf\u5178\u5973\u4ec6\u84ec\u84ec\u88d9\u4e0e\u857e\u4e1d\u56f4\u88d9",
+      "group": "body",
+      "zIndex": 32,
+      "pivot": [
+        426.5,
+        458
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/maia/parts/skirt_maid.png",
+      "bounds": {
+        "x": 274,
+        "y": 443,
+        "w": 303,
+        "h": 238
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
       "id": "jacket_torso",
       "name": "Cable-Knit Cardigan Panels",
       "nameZh": "\u7c73\u767d\u9ebb\u82b1\u9488\u7ec7\u5f00\u886b",
       "group": "body",
-      "zIndex": 26,
+      "zIndex": 33,
       "pivot": [
         426.5,
         360
@@ -643,7 +797,7 @@
       "name": "Oversized Streetwear Hoodie",
       "nameZh": "\u5bbd\u677e\u8857\u5934\u536b\u8863",
       "group": "body",
-      "zIndex": 27,
+      "zIndex": 34,
       "pivot": [
         424.4,
         352.3
@@ -665,7 +819,7 @@
       "name": "Right Ear",
       "nameZh": "\u53f3\u8033",
       "group": "head",
-      "zIndex": 28,
+      "zIndex": 35,
       "pivot": [
         378,
         210
@@ -692,7 +846,7 @@
       "name": "Left Ear",
       "nameZh": "\u5de6\u8033",
       "group": "head",
-      "zIndex": 29,
+      "zIndex": 36,
       "pivot": [
         476,
         210
@@ -719,7 +873,7 @@
       "name": "Right Star Earring",
       "nameZh": "\u53f3\u661f\u661f\u8033\u5760",
       "group": "head",
-      "zIndex": 30,
+      "zIndex": 37,
       "pivot": [
         378,
         224
@@ -746,7 +900,7 @@
       "name": "Left Star Earring",
       "nameZh": "\u5de6\u661f\u661f\u8033\u5760",
       "group": "head",
-      "zIndex": 31,
+      "zIndex": 38,
       "pivot": [
         476,
         224
@@ -773,7 +927,7 @@
       "name": "Face Base",
       "nameZh": "\u65e0\u8033\u8138\u5e95",
       "group": "head",
-      "zIndex": 32,
+      "zIndex": 39,
       "pivot": [
         426.5,
         200
@@ -795,7 +949,7 @@
       "name": "Beauty Mark",
       "nameZh": "\u7f8e\u4eba\u75e3",
       "group": "face",
-      "zIndex": 33,
+      "zIndex": 40,
       "pivot": [
         412.5,
         245.5
@@ -818,7 +972,7 @@
       "name": "Cheek Blush",
       "nameZh": "\u816e\u7ea2",
       "group": "face",
-      "zIndex": 34,
+      "zIndex": 41,
       "pivot": [
         426.5,
         218
@@ -840,7 +994,7 @@
       "name": "Nose",
       "nameZh": "\u9f3b\u5c16",
       "group": "face",
-      "zIndex": 35,
+      "zIndex": 42,
       "pivot": [
         426.5,
         220
@@ -862,7 +1016,7 @@
       "name": "Right Eye Sclera",
       "nameZh": "\u53f3\u773c\u773c\u767d",
       "group": "face",
-      "zIndex": 36,
+      "zIndex": 43,
       "pivot": [
         400.38,
         202.07
@@ -884,7 +1038,7 @@
       "name": "Left Eye Sclera",
       "nameZh": "\u5de6\u773c\u773c\u767d",
       "group": "face",
-      "zIndex": 37,
+      "zIndex": 44,
       "pivot": [
         453.05,
         201.98
@@ -906,7 +1060,7 @@
       "name": "Right Eye Iris",
       "nameZh": "\u53f3\u773c\u84dd\u5b9d\u77f3\u8679\u819c",
       "group": "face",
-      "zIndex": 38,
+      "zIndex": 45,
       "pivot": [
         400.38,
         202.07
@@ -929,7 +1083,7 @@
       "name": "Left Eye Iris",
       "nameZh": "\u5de6\u773c\u84dd\u5b9d\u77f3\u8679\u819c",
       "group": "face",
-      "zIndex": 39,
+      "zIndex": 46,
       "pivot": [
         453.05,
         201.98
@@ -952,7 +1106,7 @@
       "name": "Right Eye Pupil",
       "nameZh": "\u53f3\u773c\u77b3\u5b54",
       "group": "face",
-      "zIndex": 40,
+      "zIndex": 47,
       "pivot": [
         400.38,
         202.07
@@ -975,7 +1129,7 @@
       "name": "Left Eye Pupil",
       "nameZh": "\u5de6\u773c\u77b3\u5b54",
       "group": "face",
-      "zIndex": 41,
+      "zIndex": 48,
       "pivot": [
         453.05,
         201.98
@@ -998,7 +1152,7 @@
       "name": "Right Eye Sub Highlight",
       "nameZh": "\u53f3\u773c\u526f\u9ad8\u5149",
       "group": "face",
-      "zIndex": 42,
+      "zIndex": 49,
       "pivot": [
         400.38,
         202.07
@@ -1021,7 +1175,7 @@
       "name": "Left Eye Sub Highlight",
       "nameZh": "\u5de6\u773c\u526f\u9ad8\u5149",
       "group": "face",
-      "zIndex": 43,
+      "zIndex": 50,
       "pivot": [
         453.05,
         201.98
@@ -1044,7 +1198,7 @@
       "name": "Right Eye Main Highlight",
       "nameZh": "\u53f3\u773c\u4e3b\u9ad8\u5149",
       "group": "face",
-      "zIndex": 44,
+      "zIndex": 51,
       "pivot": [
         400.38,
         202.07
@@ -1067,7 +1221,7 @@
       "name": "Left Eye Main Highlight",
       "nameZh": "\u5de6\u773c\u4e3b\u9ad8\u5149",
       "group": "face",
-      "zIndex": 45,
+      "zIndex": 52,
       "pivot": [
         453.05,
         201.98
@@ -1090,7 +1244,7 @@
       "name": "Right Eye Starry Overlay",
       "nameZh": "\u53f3\u773c\u661f\u8292\u9ad8\u5149",
       "group": "face",
-      "zIndex": 46,
+      "zIndex": 53,
       "pivot": [
         400.38,
         202.07
@@ -1113,7 +1267,7 @@
       "name": "Left Eye Starry Overlay",
       "nameZh": "\u5de6\u773c\u661f\u8292\u9ad8\u5149",
       "group": "face",
-      "zIndex": 47,
+      "zIndex": 54,
       "pivot": [
         453.05,
         201.98
@@ -1136,7 +1290,7 @@
       "name": "Right Lower Lashes",
       "nameZh": "\u53f3\u773c\u4e0b\u776b\u6bdb",
       "group": "face",
-      "zIndex": 48,
+      "zIndex": 55,
       "pivot": [
         400.38,
         202.07
@@ -1158,7 +1312,7 @@
       "name": "Left Lower Lashes",
       "nameZh": "\u5de6\u773c\u4e0b\u776b\u6bdb",
       "group": "face",
-      "zIndex": 49,
+      "zIndex": 56,
       "pivot": [
         453.05,
         201.98
@@ -1180,7 +1334,7 @@
       "name": "Right Upper Lashes",
       "nameZh": "\u53f3\u773c\u4e0a\u776b\u6bdb",
       "group": "face",
-      "zIndex": 50,
+      "zIndex": 57,
       "pivot": [
         400.38,
         202.07
@@ -1202,7 +1356,7 @@
       "name": "Left Upper Lashes",
       "nameZh": "\u5de6\u773c\u4e0a\u776b\u6bdb",
       "group": "face",
-      "zIndex": 51,
+      "zIndex": 58,
       "pivot": [
         453.05,
         201.98
@@ -1224,7 +1378,7 @@
       "name": "Right Eyelid Crease",
       "nameZh": "\u53f3\u773c\u53cc\u773c\u76ae",
       "group": "face",
-      "zIndex": 52,
+      "zIndex": 59,
       "pivot": [
         400.38,
         202.07
@@ -1246,7 +1400,7 @@
       "name": "Left Eyelid Crease",
       "nameZh": "\u5de6\u773c\u53cc\u773c\u76ae",
       "group": "face",
-      "zIndex": 53,
+      "zIndex": 60,
       "pivot": [
         453.05,
         201.98
@@ -1268,7 +1422,7 @@
       "name": "Right Closed Happy Eye",
       "nameZh": "\u53f3\u773c\u7b11\u772f\u773c",
       "group": "face",
-      "zIndex": 54,
+      "zIndex": 61,
       "pivot": [
         400.38,
         202.07
@@ -1290,7 +1444,7 @@
       "name": "Left Closed Happy Eye",
       "nameZh": "\u5de6\u773c\u7b11\u772f\u773c",
       "group": "face",
-      "zIndex": 55,
+      "zIndex": 62,
       "pivot": [
         453.05,
         201.98
@@ -1312,7 +1466,7 @@
       "name": "Mouth Cavity",
       "nameZh": "\u53e3\u8154\u5185\u58c1",
       "group": "face",
-      "zIndex": 56,
+      "zIndex": 63,
       "pivot": [
         426.5,
         239
@@ -1334,7 +1488,7 @@
       "name": "Mouth Tongue",
       "nameZh": "\u820c\u5934",
       "group": "face",
-      "zIndex": 57,
+      "zIndex": 64,
       "pivot": [
         426.5,
         239
@@ -1357,7 +1511,7 @@
       "name": "Mouth Upper Teeth",
       "nameZh": "\u4e0a\u6392\u7259\u9f7f",
       "group": "face",
-      "zIndex": 58,
+      "zIndex": 65,
       "pivot": [
         426.5,
         239
@@ -1380,7 +1534,7 @@
       "name": "Open Mouth Outline",
       "nameZh": "\u5f20\u5634\u5507\u7ebf",
       "group": "face",
-      "zIndex": 59,
+      "zIndex": 66,
       "pivot": [
         426.5,
         239
@@ -1402,7 +1556,7 @@
       "name": "Pout O/U Mouth",
       "nameZh": "\u561f\u5634 O/U \u53e3\u578b",
       "group": "face",
-      "zIndex": 60,
+      "zIndex": 67,
       "pivot": [
         426.5,
         239
@@ -1424,7 +1578,7 @@
       "name": "Closed Gentle Smile",
       "nameZh": "\u6e29\u67d4\u5fae\u7b11\u95ed\u53e3",
       "group": "face",
-      "zIndex": 61,
+      "zIndex": 68,
       "pivot": [
         426.5,
         239
@@ -1446,7 +1600,7 @@
       "name": "Protruding Tongue (Blep)",
       "nameZh": "\u5410\u820c\uff08\u4fcf\u76ae\uff09",
       "group": "face",
-      "zIndex": 62,
+      "zIndex": 69,
       "pivot": [
         426.5,
         240
@@ -1468,7 +1622,7 @@
       "name": "Right Eyebrow",
       "nameZh": "\u53f3\u7709\uff08\u900f\u7709\uff09",
       "group": "face",
-      "zIndex": 63,
+      "zIndex": 70,
       "pivot": [
         400.38,
         178.07
@@ -1490,7 +1644,7 @@
       "name": "Left Eyebrow",
       "nameZh": "\u5de6\u7709\uff08\u900f\u7709\uff09",
       "group": "face",
-      "zIndex": 64,
+      "zIndex": 71,
       "pivot": [
         453.05,
         177.98
@@ -1512,7 +1666,7 @@
       "name": "Round Silver Glasses",
       "nameZh": "\u94f6\u6846\u5706\u773c\u955c",
       "group": "accessory",
-      "zIndex": 65,
+      "zIndex": 72,
       "pivot": [
         426.5,
         206
@@ -1534,7 +1688,7 @@
       "name": "Beach Sunglasses",
       "nameZh": "\u6d77\u6ee9\u58a8\u955c",
       "group": "accessory",
-      "zIndex": 66,
+      "zIndex": 73,
       "pivot": [
         426.5,
         206
@@ -1556,7 +1710,7 @@
       "name": "Cat Ears Headband",
       "nameZh": "\u732b\u8033\u53d1\u7b8d",
       "group": "accessory",
-      "zIndex": 67,
+      "zIndex": 74,
       "pivot": [
         426.6,
         142.2
@@ -1579,7 +1733,7 @@
       "name": "Santa Bunny Ears Headband",
       "nameZh": "\u5723\u8bde\u5154\u8033\u53d1\u7b8d",
       "group": "accessory",
-      "zIndex": 68,
+      "zIndex": 75,
       "pivot": [
         426.6,
         139.2
@@ -1598,11 +1752,34 @@
       "attach": "head"
     },
     {
+      "id": "prop_head_maid_headband",
+      "name": "Maid Lace Headband",
+      "nameZh": "\u5973\u4ec6\u857e\u4e1d\u53d1\u7b8d",
+      "group": "accessory",
+      "zIndex": 76,
+      "pivot": [
+        426.6,
+        139.2
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/maia/parts/prop_head_maid_headband.png",
+      "bounds": {
+        "x": 334,
+        "y": 70,
+        "w": 186,
+        "h": 133
+      },
+      "visible": false,
+      "opacity": 1,
+      "attach": "head"
+    },
+    {
       "id": "hair_side_R",
       "name": "Right Side Hair Lock",
       "nameZh": "\u53f3\u4fa7\u9b13\u53d1",
       "group": "hair",
-      "zIndex": 69,
+      "zIndex": 77,
       "pivot": [
         368,
         175
@@ -1619,7 +1796,7 @@
       "visible": true,
       "opacity": 1,
       "zShiftByAngleX": {
-        "neg": -39,
+        "neg": -40,
         "pos": 0,
         "threshold": 16
       }
@@ -1629,7 +1806,7 @@
       "name": "Left Side Hair Lock",
       "nameZh": "\u5de6\u4fa7\u9b13\u53d1",
       "group": "hair",
-      "zIndex": 70,
+      "zIndex": 78,
       "pivot": [
         484,
         175
@@ -1647,7 +1824,7 @@
       "opacity": 1,
       "zShiftByAngleX": {
         "neg": 0,
-        "pos": -40,
+        "pos": -41,
         "threshold": 16
       }
     },
@@ -1656,7 +1833,7 @@
       "name": "Front Bangs & Hairclips",
       "nameZh": "\u524d\u5218\u6d77\u4e0e\u661f\u5f62\u53d1\u5939",
       "group": "hair",
-      "zIndex": 71,
+      "zIndex": 79,
       "pivot": [
         426.5,
         145
@@ -1678,7 +1855,7 @@
       "name": "Front Bangs (Bondol)",
       "nameZh": "\u77ed\u53d1\u6ce2\u6ce2\u5934\u5218\u6d77",
       "group": "hair",
-      "zIndex": 72,
+      "zIndex": 80,
       "pivot": [
         426.6,
         148.1
@@ -1700,7 +1877,7 @@
       "name": "Side Braid Ribbon",
       "nameZh": "\u4fa7\u7f16\u53d1\u8774\u8776\u7ed3",
       "group": "hair",
-      "zIndex": 73,
+      "zIndex": 81,
       "pivot": [
         500,
         190
@@ -1718,7 +1895,7 @@
       "opacity": 1,
       "zShiftByAngleX": {
         "neg": 0,
-        "pos": -45,
+        "pos": -46,
         "threshold": 18
       }
     },
@@ -1727,7 +1904,7 @@
       "name": "Star Beret",
       "nameZh": "\u661f\u661f\u8d1d\u96f7\u5e3d",
       "group": "accessory",
-      "zIndex": 74,
+      "zIndex": 82,
       "pivot": [
         426.6,
         139.2

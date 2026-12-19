@@ -662,6 +662,14 @@ const bodyBeachInner = loadOptionalVariant('fb_body_beach_inner.png');
 const armRBeach = loadOptionalVariant('mapped_arm_R_beach.png');
 const armLBeach = loadOptionalVariant('mapped_arm_L_beach.png');
 const skirtBeach = loadOptionalVariant('mapped_skirt_beach.png');
+const bodyKimonoInner = loadOptionalVariant('fb_body_kimono_inner.png');
+const armRKimono = loadOptionalVariant('mapped_arm_R_kimono.png');
+const armLKimono = loadOptionalVariant('mapped_arm_L_kimono.png');
+const bodyMaidInner = loadOptionalVariant('fb_body_maid_inner.png');
+const armRMaid = loadOptionalVariant('mapped_arm_R_maid.png');
+const armLMaid = loadOptionalVariant('mapped_arm_L_maid.png');
+const skirtMaid = loadOptionalVariant('mapped_skirt_maid.png');
+const propHeadMaidHeadband = loadOptionalVariant('mapped_prop_head_maid_headband.png');
 const propHeadSantaEars = loadOptionalVariant('mapped_prop_head_santa_ears.png');
 const glassesSunglasses = loadOptionalVariant('mapped_glasses_sunglasses.png');
 
@@ -890,8 +898,32 @@ try {
       png: armLBeach, pivotPx: [502, 312], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
     });
   }
+  if (armRKimono) {
+    writer.registerPart({
+      id: 'arm_R_kimono', name: 'Right Arm & Furisode Sleeve (Kimono)', nameZh: '右臂与振袖和服袖', group: 'body',
+      png: armRKimono, pivotPx: [348, 315], meshCols: 12, meshRows: 20, visible: false, includeInSanity: false,
+    });
+  }
+  if (armLKimono) {
+    writer.registerPart({
+      id: 'arm_L_kimono', name: 'Left Arm & Furisode Sleeve (Kimono)', nameZh: '左臂与振袖和服袖', group: 'body',
+      png: armLKimono, pivotPx: [502, 315], meshCols: 12, meshRows: 20, visible: false, includeInSanity: false,
+    });
+  }
+  if (armRMaid) {
+    writer.registerPart({
+      id: 'arm_R_maid', name: 'Right Arm & Puff Sleeve (Maid)', nameZh: '右臂与泡泡袖（女仆装）', group: 'body',
+      png: armRMaid, pivotPx: [348, 312], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
+  if (armLMaid) {
+    writer.registerPart({
+      id: 'arm_L_maid', name: 'Left Arm & Puff Sleeve (Maid)', nameZh: '左臂与泡泡袖（女仆装）', group: 'body',
+      png: armLMaid, pivotPx: [502, 312], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
 
-  // 7-14: Full-body inner torsos (Cardigan/Streetwear base + Casual + Sporty + Santa) & neck shadow
+  // 7-16: Full-body inner torsos (Cardigan/Streetwear base + Casual + Sporty + Santa + Beach + Kimono + Maid) & neck shadow
   writer.registerPart({
     id: 'body_inner', name: 'Inner Body, Stockings & Sneakers', nameZh: '内搭躯干、过膝袜与运动鞋', group: 'body',
     png: bodyInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36,
@@ -918,6 +950,18 @@ try {
       png: bodyBeachInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
     });
   }
+  if (bodyKimonoInner) {
+    writer.registerPart({
+      id: 'body_kimono_inner', name: 'Kyoto Furisode Kimono, Obi & Zori', nameZh: '京友禅振袖和服、腰带与草履', group: 'body',
+      png: bodyKimonoInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
+    });
+  }
+  if (bodyMaidInner) {
+    writer.registerPart({
+      id: 'body_maid_inner', name: 'Classic Maid Bodice, Full Tights & Mary Janes', nameZh: '经典女仆上衣、黑丝连裤袜与玛丽珍鞋', group: 'body',
+      png: bodyMaidInner, pivotPx: [426.5, 580], meshCols: 16, meshRows: 36, visible: false, includeInSanity: false,
+    });
+  }
   writer.registerPart({
     id: 'neck_shadow', name: 'Neck Jaw Shadow', nameZh: '下颌投影', group: 'body',
     png: neckShadow, pivotPx: [426.5, 265], meshCols: 6, meshRows: 4, clipBy: 'body_inner',
@@ -933,7 +977,7 @@ try {
     png: armLStreetwear, pivotPx: [494.9, 304.5], meshCols: 10, meshRows: 14, visible: false, includeInSanity: false,
   });
 
-  // 12-17: Skirts & outerwear torso panels
+  // 12-18: Skirts & outerwear torso panels
   writer.registerPart({
     id: 'skirt_pleated', name: 'Plaid Pleated Skirt & Belt', nameZh: '格纹百褶裙与皮带', group: 'body',
     png: skirtSheet, pivotPx: [426.5, 468], meshCols: 16, meshRows: 14,
@@ -956,6 +1000,12 @@ try {
     writer.registerPart({
       id: 'skirt_beach', name: 'Sheer Chiffon Beach Sarong', nameZh: '薄纱海滩围裙', group: 'body',
       png: skirtBeach, pivotPx: [426.5, 485], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
+    });
+  }
+  if (skirtMaid) {
+    writer.registerPart({
+      id: 'skirt_maid', name: 'Classic Maid Flared Skirt & Lace Apron', nameZh: '经典女仆蓬蓬裙与蕾丝围裙', group: 'body',
+      png: skirtMaid, pivotPx: [426.5, 458], meshCols: 16, meshRows: 14, visible: false, includeInSanity: false,
     });
   }
   writer.registerPart({
@@ -1147,6 +1197,12 @@ try {
       png: propHeadSantaEars, pivotPx: [426.6, 139.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
     });
   }
+  if (propHeadMaidHeadband) {
+    writer.registerPart({
+      id: 'prop_head_maid_headband', name: 'Maid Lace Headband', nameZh: '女仆蕾丝发箍', group: 'accessory',
+      png: propHeadMaidHeadband, pivotPx: [426.6, 139.2], meshCols: 8, meshRows: 8, visible: false, includeInSanity: false,
+    });
+  }
 
   // Side hair, front bangs (long + Bondol) & braid-locked ribbon
   writer.registerPart({
@@ -1221,6 +1277,7 @@ try {
   const headAttachIds = new Set([
     'prop_head_cat_ears',
     'prop_head_santa_ears',
+    'prop_head_maid_headband',
     'prop_hat_beret',
   ]);
   for (const part of rig.parts) {
