@@ -458,7 +458,9 @@ class SkullSurface {
     const dv = this.dv;
     const p = this.profile;
     // Blush is paint on the cheek: it narrows with the face instead of spilling past it.
-    const faceRole = role === PartRole.FACE_BASE || role === PartRole.FACE_EXTRA || role === PartRole.BLUSH;
+    // Crisp front-face details (FACE_EXTRA, e.g. beauty marks / tattoos) follow the 3D facial plane
+    // alongside eyes, nose, and mouth and rely on clipBy="face_base" at extreme turns.
+    const faceRole = role === PartRole.FACE_BASE || role === PartRole.BLUSH;
     if (p && this.yaw && (faceRole || role === PartRole.EAR)) {
       // Rotation alone slides a front-view face sideways. Reshape its outline row by
       // row into the turned silhouette and carry the interior along with each edge.
@@ -542,13 +544,15 @@ class SkullSurface {
     const cheek = temple + (1-rim)*(0.43 - 0.28*jaw);
     let z = temple;
     let curvature = 0;
-    const isFacePaint = role === PartRole.BLUSH || role === PartRole.FACE_EXTRA;
+    const isFaceExtra = role === PartRole.FACE_EXTRA;
+    const isFacePaint = role === PartRole.BLUSH || isFaceExtra;
+    const lowerFace = isFaceExtra ? this.smooth(v / Math.max(0.35, this.mouth)) : 0;
     if (feature || isFacePaint) {
       const lipsZ =
         (role >= PartRole.MOUTH_CLOSED && role <= PartRole.MOUTH_GENERIC) ||
         role === PartRole.MOUTH_TONGUE_OUT;
       z = 0.83 - 0.42*side*side - 0.12*jaw
-        + (role === PartRole.NOSE ? 0.12 : lipsZ ? 0.07 : 0);
+        + (role === PartRole.NOSE ? 0.12 : lipsZ ? 0.07 : isFaceExtra ? 0.03 * lowerFace : 0);
       curvature = 1;
     } else if (role === PartRole.FACE_BASE) {
       z = cheek;
@@ -587,8 +591,13 @@ class SkullSurface {
       if (feature) {
         const sway = sampleTable(nose ? NOSE_SWAY : lips ? MOUTH_SWAY : EYE_SWAY, (this.pitch+1)/2);
         du += dz*this.sinX*(sway-1);
+      } else if (isFaceExtra) {
+        const pitchT = (this.pitch + 1) / 2;
+        const swayE = sampleTable(EYE_SWAY, pitchT);
+        const swayM = sampleTable(MOUTH_SWAY, pitchT);
+        du += dz*this.sinX*((swayE + (swayM - swayE) * lowerFace) - 1);
       }
-      const center = lips ? this.mouth : nose ? this.mouth*0.5 : 0;
+      const center = lips ? this.mouth : nose ? this.mouth*0.5 : isFaceExtra ? this.mouth*lowerFace : 0;
       // The eyes keep their opening looking up and narrow looking down, as the lids close
       // over the eyeball; the rest of the face foreshortens both ways. Turned, the far eye
       // narrows looking up and keeps more of its opening looking down than the near one.
@@ -600,14 +609,14 @@ class SkullSurface {
       const foreshorten = (v-center)*(eye ? eyeOpen : 0.11*up*up + 0.095*down*down);
       // Preserve the contour of each eye; arc the entire eye line around the skull.
       const arc = Math.min(1,side*side);
-      const rise = nose ? 0.16 : lips ? 0.145 : 0.125;
-      const fall = nose ? 0.23 : lips ? 0.20 : 0.225;
+      const rise = nose ? 0.16 : lips ? 0.145 : isFaceExtra ? 0.125 + 0.02*lowerFace : 0.125;
+      const fall = nose ? 0.23 : lips ? 0.20 : isFaceExtra ? 0.225 - 0.025*lowerFace : 0.225;
       dv = depth*((fall - 0.066*arc)*down - (rise - 0.095*arc)*up)
            - foreshorten + cross - 0.07*chinLift;
       if (role >= PartRole.EYE_IRIS && role <= PartRole.EYE_STARRY) {
         dv += depth*(0.022*down - 0.012*up);
       }
-      du += turn*(nose ? 0.058 : lips ? 0.04 : 0.01);
+      du += turn*(nose ? 0.058 : lips ? 0.04 : isFaceExtra ? 0.01 + 0.018*lowerFace : 0.01);
       du -= u*(0.035*up*up + 0.018*down*down);
     } else if (role === PartRole.FACE_BASE || role === PartRole.EAR) {
       const cheekBand = this.smooth((v/depth+0.26)/0.70);
@@ -3811,6 +3820,11 @@ export class Live2DWebGLRenderer {
           if (part.meta.id.includes('glasses')) {
             this.applyHeadTransformInPlace(x, y, 0.88, 0.78, 0.055);
           } else {
+            const mouthY = this.manifest ? this.manifest.mouthCenter[1] : this.fHeadBase0Y;
+            if (by0 > mouthY && this.faceWarpDy[13] !== 0) {
+              const chinFollow = smoothstep01(mouthY, mouthY + Math.max(12, this.poseSpan * 0.45), by0) * 0.55;
+              y += this.faceWarpDy[13] * chinFollow;
+            }
             this.applyHeadTransformInPlace(x, y, 0.76, 0.70, 0.052);
           }
           x = this.tmpX;

@@ -697,20 +697,60 @@ const hairSideL = copyFiltered(sideHairRaw, (x, y, r, g, b, a) => {
   return [r, g, b, Math.round(a * k)];
 });
 
-// Split braid ribbon (cream-to-blue ribbon at viewer-right x>=496, y=180..242)
-// and trim lower hanging side locks from frontHairRaw (since hair_side_R/L own them!)
-const ribbonL = copyFiltered(frontHairRaw, (x, y, r, g, b) => {
-  const isRibbonColor = r > 110 || b > 125;
-  return x >= 496 && y >= 180 && y <= 244 && isRibbonColor;
-});
+// Split braid ribbon (including its dark outline at viewer-right x>=495, y=181..244)
+// and cleanly remove duplicated vertical side-hair trunks from frontHairRaw (hair_side_R/L own them!)
+const isRibbonRegion = (x, y, r, g, b) => {
+  if (x < 495 || y < 181 || y > 244) return false;
+  if (y >= 189) return true;
+  if (x >= 498 && (r > 110 || b > 125 || x >= 499)) return true;
+  return false;
+};
+const interpAnchorsX = (anchors, y) => {
+  if (y <= anchors[0][0]) return anchors[0][1];
+  if (y >= anchors[anchors.length - 1][0]) return anchors[anchors.length - 1][1];
+  for (let i = 0; i < anchors.length - 1; i++) {
+    const [y0, x0] = anchors[i];
+    const [y1, x1] = anchors[i + 1];
+    if (y0 <= y && y <= y1) {
+      return x0 + ((x1 - x0) * (y - y0)) / (y1 - y0);
+    }
+  }
+  return anchors[anchors.length - 1][1];
+};
+const rightTrunkCutAnchors = [
+  [191, 487], [193, 485], [196, 484], [200, 483], [206, 482],
+  [212, 479], [216, 478], [220, 475], [224, 472], [227, 467],
+  [229, 465], [230, 455],
+];
+const leftTrunkMinAnchors = [
+  [196, 363], [214, 363], [218, 364], [224, 365], [230, 360],
+];
+const leftTrunkMaxAnchors = [
+  [196, 369], [206, 370], [213, 371], [216, 372], [219, 374],
+  [222, 377], [225, 381], [227, 386], [229, 388], [230, 390], [231, 398],
+];
+const ribbonL = copyFiltered(frontHairRaw, (x, y, r, g, b) => isRibbonRegion(x, y, r, g, b));
 const hairBangs = copyFiltered(frontHairRaw, (x, y, r, g, b, a) => {
-  const isRibbonColor = r > 110 || b > 125;
-  if (x >= 496 && y >= 180 && y <= 244 && isRibbonColor) return false;
-  // Softly fade out lower hanging side locks below y=226..244 (side_hair owns them!)
-  if (y > 246) return false;
-  if (y > 224) {
-    const k = 1 - smoothstep(224, 246, y);
-    return [r, g, b, Math.round(a * k)];
+  if (isRibbonRegion(x, y, r, g, b)) return false;
+  if (y > 231) return false;
+  // Remove duplicated right-side hair trunk along the transparent gap behind the pointed cheek bangs
+  if (y >= 191 && x >= 455 && x <= 495) {
+    if (x >= interpAnchorsX(rightTrunkCutAnchors, y)) {
+      const fade = smoothstep(190, 196, y);
+      const na = Math.round(a * (1 - fade));
+      return na > 0 ? [r, g, b, na] : false;
+    }
+  }
+  // Remove duplicated left-side hair trunk along the transparent gap between outer wisp & cheek bangs
+  if (y >= 196 && x >= 358 && x <= 399) {
+    if (x >= interpAnchorsX(leftTrunkMinAnchors, y) && x <= interpAnchorsX(leftTrunkMaxAnchors, y)) {
+      const yStart = Math.min(206, 196 + Math.max(0, x - 363) * 1.4);
+      const fade = smoothstep(yStart, yStart + 6, y);
+      if (fade > 0) {
+        const na = Math.round(a * (1 - fade));
+        return na > 0 ? [r, g, b, na] : false;
+      }
+    }
   }
   return [r, g, b, a];
 });
@@ -950,7 +990,8 @@ try {
   });
   writer.registerPart({
     id: 'face_mole', name: 'Beauty Mark', nameZh: '美人痣', group: 'face',
-    png: faceMole, pivotPx: [412.5, 245.5], meshCols: 2, meshRows: 2, clipBy: 'face_base', visible: false, includeInSanity: false,
+    png: faceMole, pivotPx: [412.5, 245.5], meshCols: 2, meshRows: 2,
+    visible: true, clipBy: 'face_base', includeInSanity: true,
   });
   writer.registerPart({
     id: 'blush', name: 'Cheek Blush', nameZh: '腮红', group: 'face',

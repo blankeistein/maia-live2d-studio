@@ -350,19 +350,6 @@
       "keywords": "sunglasses beach shades kacamata pantai hitam 墨镜 太阳镜 サングラス 선글라스"
     },
     {
-      "id": "face_mole",
-      "icon": "✨",
-      "attach": "head",
-      "label": {
-        "zh-CN": "美人痣",
-        "zh-TW": "美人痣",
-        "en": "Beauty Mark",
-        "ja": "ほくろ",
-        "ko": "미인점"
-      },
-      "keywords": "mole beauty mark tahi lalat 痣 ほくろ 점"
-    },
-    {
       "id": "prop_head_cat_ears",
       "icon": "🐱",
       "attach": "head",
